@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 // Notifications automatiques AFA Tours : e-mail + WhatsApp, côté serveur.
 // Déclenchée par les triggers de la base (nouvelle demande) et par pg_cron (rappels quotidiens, 07h Bénin).
@@ -15,9 +16,21 @@ const url = env("SUPABASE_URL");
 const secret = (() => { try { return JSON.parse(env("SUPABASE_SECRET_KEYS") || "{}").default; } catch { return ""; } })() || env("SUPABASE_SERVICE_ROLE_KEY");
 const db = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
 
-const teamEmails = () => (env("TEAM_EMAILS") || "afatours23@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+const teamEmails = () => (env("TEAM_EMAILS") || "afatours23@gmail.com,affognonleonelmouidine@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+
+// Envoi par le Gmail d'AFA Tours (mot de passe d'application GMAIL_APP_PASSWORD), sinon par Resend.
+async function sendGmail(to: string[], subject: string, text: string): Promise<[boolean, string]> {
+  const user = env("GMAIL_USER") || "afatours23@gmail.com";
+  const client = new SMTPClient({ connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: user, password: env("GMAIL_APP_PASSWORD").replace(/\s+/g, "") } } });
+  try {
+    await client.send({ from: "AFA Tours <" + user + ">", to, replyTo: "afatours23@gmail.com", subject, content: text });
+    return [true, "sent (gmail)"];
+  } catch (e) { return [false, ("gmail: " + String(e)).slice(0, 200)]; }
+  finally { try { await client.close(); } catch (_) {} }
+}
 
 async function sendEmail(to: string[], subject: string, text: string): Promise<[boolean, string]> {
+  if (env("GMAIL_APP_PASSWORD")) return sendGmail(to, subject, text);
   const key = env("RESEND_API_KEY");
   if (!key) return [false, "not_configured"];
   try {
@@ -166,7 +179,7 @@ Deno.serve(async (req: Request) => {
     }
     if (p.kind === "daily") return json(await daily());
     if (p.kind === "status") {
-      return json({ email: !!env("RESEND_API_KEY"), whatsapp_cloud: !!(env("WA_TOKEN") && env("WA_PHONE_ID")), callmebot_fr: !!env("CALLMEBOT_KEY_FR"), callmebot_en: !!env("CALLMEBOT_KEY_EN"), client_mail: !!env("CLIENT_MAIL_ON") });
+      return json({ gmail: !!env("GMAIL_APP_PASSWORD"), email: !!env("RESEND_API_KEY"), whatsapp_cloud: !!(env("WA_TOKEN") && env("WA_PHONE_ID")), callmebot_fr: !!env("CALLMEBOT_KEY_FR"), callmebot_en: !!env("CALLMEBOT_KEY_EN"), client_mail: !!env("CLIENT_MAIL_ON") });
     }
     return json({ error: "unknown" }, 400);
   } catch (e) { return json({ error: String(e).slice(0, 200) }, 500); }
