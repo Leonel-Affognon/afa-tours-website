@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Notifications automatiques AFA Tours : e-mail + WhatsApp, côté serveur.
 // Déclenchée par les triggers de la base (nouvelle demande) et par pg_cron (rappels quotidiens, 07h Bénin).
-// Sécurité : seuls les appels qui portent l'en-tête x-afa-notify (secret NOTIFY_SECRET, aussi gardé dans le coffre de la base) sont acceptés.
+// Sécurité : seuls les appels qui portent l'en-tête x-afa-notify (secret « afa_notify_secret » du coffre de la base) sont acceptés.
 // Sans clés configurées, la fonction ne casse rien : elle journalise "non configuré".
 
 const NUM_FR = "2290197165646", NUM_EN = "2290161956804";
@@ -16,13 +16,6 @@ const secret = (() => { try { return JSON.parse(env("SUPABASE_SECRET_KEYS") || "
 const db = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
 
 const teamEmails = () => (env("TEAM_EMAILS") || "afatours23@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
-
-function sameSecret(a: string, b: string) {
-  if (!a || !b || a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
 
 async function sendEmail(to: string[], subject: string, text: string): Promise<[boolean, string]> {
   const key = env("RESEND_API_KEY");
@@ -161,9 +154,10 @@ async function daily() {
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
-  const expected = env("NOTIFY_SECRET");
-  if (!expected) return json({ error: "not configured" }, 503);
-  if (!sameSecret(req.headers.get("x-afa-notify") || "", expected)) return json({ error: "forbidden" }, 403);
+  const given = req.headers.get("x-afa-notify") || "";
+  if (given.length < 32) return json({ error: "forbidden" }, 403);
+  const { data: valid, error: vErr } = await db.rpc("notify_secret_ok", { p_secret: given });
+  if (vErr || valid !== true) return json({ error: "forbidden" }, 403);
   let p: any = {};
   try { p = await req.json(); } catch { return json({ error: "bad json" }, 400); }
   try {

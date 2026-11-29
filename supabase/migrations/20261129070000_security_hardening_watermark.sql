@@ -43,7 +43,14 @@ create policy "Content roles manage watermarks" on public.media_watermarks for a
 revoke all on public.media_watermarks from anon;
 
 -- 5. Fonction notify : appels signés par un secret gardé dans le coffre (vault) de la base.
---    (le secret « afa_notify_secret » est créé à part, avec la même valeur que NOTIFY_SECRET de la fonction.)
+--    (le secret « afa_notify_secret » est créé à part dans vault ; la fonction le vérifie via notify_secret_ok.)
+create or replace function public.notify_secret_ok(p_secret text)
+ returns boolean language sql stable security definer set search_path to ''
+as $function$
+  select exists(select 1 from vault.decrypted_secrets where name='afa_notify_secret' and decrypted_secret = p_secret);
+$function$;
+revoke execute on function public.notify_secret_ok(text) from public, anon, authenticated;
+grant execute on function public.notify_secret_ok(text) to service_role;
 create or replace function public.tg_notify_event()
  returns trigger language plpgsql security definer set search_path to 'public', 'extensions'
 as $function$
