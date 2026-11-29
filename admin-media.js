@@ -23,12 +23,14 @@ async function media(content,supabase){
  const names=Object.keys(by).sort((a,b)=>a==="Autres"?1:b==="Autres"?-1:a.localeCompare(b,"fr"));
  const tile=(i)=>'<figure class="am-t" data-id="'+i.id+'"><label class="am-ck"><input type="checkbox" data-pick="'+i.id+'" aria-label="Sélectionner"></label>'+(i.media_type==="video"?'<video src="'+esc(i.public_url)+'#t=0.1" preload="metadata" muted playsinline></video><span class="am-pl">▶</span>':'<img loading="lazy" alt="" src="'+esc(i.public_url)+'">')+'<figcaption><input data-cap="'+i.id+'" value="'+esc(i.caption||i.display_name||"")+'" placeholder="Légende" aria-label="Légende"></figcaption><div class="am-a"><button type="button" class="sx-btn" data-mv="-1:'+i.id+'" aria-label="Avancer">←</button><button type="button" class="sx-btn" data-mv="1:'+i.id+'" aria-label="Reculer">→</button><button type="button" class="sx-btn dg" data-del="'+i.id+'" aria-label="Supprimer">🗑</button></div></figure>';
  content.innerHTML='<div class="ad-head"><div><h2>Photos et vidéos <small>('+items.length+')</small></h2><p class="ad-intro">Ajoutez plusieurs fichiers d’un coup, choisissez l’album, et c’est en ligne. Sur le site, les photos sont rangées automatiquement par album (destination, thème…). Vous pouvez les déplacer d’un album à un autre.</p></div><button class="sx-btn pri big" type="button" id="am-new">+ Ajouter des photos ou vidéos</button></div>'+
+ '<section class="sx-form" id="am-wm"><div class="ad-fh"><h3 class="sx-h">Filigrane AFA TOURS</h3></div><p class="ad-intro">Chaque nouvelle photo reçoit automatiquement le filigrane discret « AFA TOURS » en bas à droite. Ce bouton l’ajoute une seule fois aux photos déjà en ligne (l’original est conservé en lieu sûr). Les vidéos ne sont pas concernées.</p><p class="sx-msg" id="am-wmm" aria-live="polite"></p><div class="sx-bar"><button class="sx-btn" type="button" id="am-wmg">Ajouter le filigrane aux photos déjà en ligne</button></div></section>'+
  '<section class="sx-form" id="am-up" hidden><div class="ad-fh"><h3 class="sx-h">Ajouter plusieurs fichiers</h3><button type="button" class="sx-btn" id="am-x">Fermer</button></div><div class="ad-grid"><label class="wide">Fichiers (photos et/ou vidéos, plusieurs possibles)<input id="am-f" type="file" accept="image/*,video/*" multiple><small class="ad-h">Astuce : sur téléphone ou ordinateur, sélectionnez toutes les photos d’un coup.</small></label><label>Album<select id="am-al">'+opt("Autres")+'<option value="__new">+ Nouvel album…</option></select></label><label id="am-nw" hidden>Nom du nouvel album<input id="am-nn" placeholder="Ex. Ganvié 2026"></label><label class="wide">Légende commune (facultatif)<input id="am-cp" placeholder="Ex. Pirogue sur le lac Nokoué"></label></div><div id="am-pv" class="am-pv"></div><div class="am-pg" id="am-pg" hidden><span></span></div><p class="sx-msg" id="am-m" aria-live="polite"></p><div class="sx-bar"><button class="sx-btn pri big" type="button" id="am-go" disabled>Mettre en ligne</button></div></section>'+
  (pending.length?'<h3 class="sx-h">À valider ('+pending.length+')</h3><p class="ad-intro">Photos envoyées par des visiteurs. Rien n’est visible tant que vous ne publiez pas.</p><div class="am-g" id="am-pd">'+pending.map(r=>'<figure class="am-t am-p" data-sid="'+r.id+'"><div class="am-ph" data-ph="'+r.id+'">Chargement…</div><figcaption><b>'+esc(r.display_name||"Visiteur")+'</b><small>'+esc(r.caption||"")+'</small><small>Publication autorisée : '+(r.consent_publication?"oui":"non")+'</small></figcaption><div class="am-a"><select data-sa="'+r.id+'" aria-label="Album">'+opt("Autres")+'</select><button type="button" class="sx-btn pri" data-ok="'+r.id+'">Publier</button><button type="button" class="sx-btn dg" data-no="'+r.id+'">Supprimer</button></div></figure>').join("")+"</div>":"")+
  '<div class="bk-bar am-bulk" id="am-bar" hidden><span class="bk-n" data-n>0 sélectionné</span><select id="am-mvs" aria-label="Déplacer vers">'+opt("Autres")+'</select><button type="button" class="sx-btn" id="am-mv">Déplacer vers cet album</button><button type="button" class="sx-btn dg" id="am-bd">Supprimer</button></div>'+
  trashBlock+(names.length?names.map(n=>'<section class="am-al" data-album="'+esc(n)+'"><div class="am-ah"><h3 class="sx-h">'+esc(n)+' <small>('+by[n].length+')</small></h3><div><button type="button" class="sx-btn" data-ren="'+esc(n)+'">Renommer l’album</button></div></div><div class="am-g">'+by[n].map(tile).join("")+"</div></section>").join(""):'<div class="ad-empty"><b>Aucune photo ni vidéo en ligne.</b><p>Cliquez sur « + Ajouter des photos ou vidéos ».</p></div>');
  const $=s=>content.querySelector(s),up=$("#am-up");let files=[];
- $("#am-new").onclick=()=>{up.hidden=false;up.scrollIntoView({behavior:"smooth"})};$("#am-x").onclick=()=>{up.hidden=true};
+ $("#am-new").onclick=()=>{up.hidden=false;up.scrollIntoView({behavior:"smooth"})};
+ $("#am-wmg").onclick=()=>watermarkExisting(supabase,$("#am-wmm"),$("#am-wmg"));$("#am-x").onclick=()=>{up.hidden=true};
  $("#am-al").onchange=e=>{$("#am-nw").hidden=e.target.value!=="__new"};
  $("#am-f").onchange=e=>{files=[...e.target.files];$("#am-go").disabled=!files.length;$("#am-pv").innerHTML=files.slice(0,40).map(f=>f.type.startsWith("image/")?'<img alt="" src="'+URL.createObjectURL(f)+'">':'<span class="am-vid">🎞 '+esc(f.name.slice(0,18))+"</span>").join("")+(files.length>40?"<span>+"+(files.length-40)+"</span>":"");$("#am-m").textContent=files.length+" fichier"+(files.length>1?"s":"")+" prêt"+(files.length>1?"s":"")+"."};
  $("#am-go").onclick=async()=>{
@@ -72,4 +74,27 @@ async function media(content,supabase){
  const picked=()=>[...content.querySelectorAll("[data-pick]:checked")].map(c=>c.dataset.pick);
  $("#am-mv").onclick=async()=>{const ids=picked(),a=$("#am-mvs").value;const {error}=await supabase.from("public_media").update({album:a}).in("id",ids);if(error){toast(error.message,1);return}toast(ids.length+" déplacé"+(ids.length>1?"s":"")+" vers « "+a+" »");media(content,supabase)};
  $("#am-bd").onclick=async()=>{const ids=picked();if(!confirm("Supprimer "+ids.length+" élément(s) ?"))return;const rows=items.filter(x=>ids.includes(x.id));const {error}=await supabase.from("public_media").update({deleted_at:new Date().toISOString()}).in("id",ids);if(error){toast(error.message,1);return}try{await rejectSources(rows)}catch(e){toast(e.message,1);return}toast("Mis à la corbeille");media(content,supabase)};
+}
+
+// Filigrane des photos déjà en ligne : une seule fois par photo (suivi dans la table media_watermarks).
+// L'original est d'abord copié dans le stockage privé (afa-submissions/originals/…).
+async function watermarkExisting(supabase,msg,btn){
+ if(!confirm("Ajouter le filigrane AFA TOURS aux photos déjà en ligne ? Les originaux seront conservés dans le stockage privé."))return;
+ btn.disabled=true;msg.textContent="Recherche des photos…";
+ try{
+  const wm=await import("./afa-watermark.js");
+  const walk=async prefix=>{const out=[];for(let off=0;;off+=100){const {data,error}=await supabase.storage.from(BUCKET).list(prefix,{limit:100,offset:off});if(error)throw error;for(const o of data||[]){const p=prefix?prefix+"/"+o.name:o.name;if(o.id===null)out.push(...await walk(p));else out.push({path:p,type:String(o.metadata?.mimetype||"")})}if(!data||data.length<100)break}return out};
+  const all=(await walk("")).filter(o=>wm.isWatermarkable(o.type));
+  const done=new Set();for(let f=0;;f+=1000){const {data,error}=await supabase.from("media_watermarks").select("path").range(f,f+999);if(error)throw error;(data||[]).forEach(r=>done.add(r.path));if(!data||data.length<1000)break}
+  const todo=all.filter(o=>!done.has(o.path));
+  if(!todo.length){msg.textContent="Toutes les photos en ligne portent déjà le filigrane.";return}
+  let ok=0,ko=0;
+  for(let i=0;i<todo.length;i++){const o=todo[i];msg.textContent="Filigrane "+(i+1)+"/"+todo.length+"…";
+   try{const {data:blob,error:dl}=await supabase.storage.from(BUCKET).download(o.path);if(dl)throw dl;
+    const bk=await supabase.storage.from("afa-submissions").upload("originals/"+o.path,blob,{upsert:true,contentType:o.type});if(bk.error)throw bk.error;
+    const out=await wm.watermarkBlob(blob,o.type);if(!out)throw new Error("format illisible");
+    const up=await supabase.storage.from(BUCKET).upload(o.path,out,{upsert:true,contentType:out.type,afaWatermark:false});if(up.error)throw up.error;ok++}
+   catch(e){ko++;console.warn("Filigrane",o.path,e)}}
+  msg.textContent=ok+" photo(s) filigranée(s)"+(ko?", "+ko+" en échec (voir la console).":".")+" L’affichage sur le site peut prendre jusqu’à une heure (cache).";
+ }catch(e){msg.textContent="Erreur : "+(e.message||e)}finally{btn.disabled=false}
 }
