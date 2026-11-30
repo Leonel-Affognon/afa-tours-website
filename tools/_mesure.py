@@ -24,3 +24,13 @@ with sync_playwright() as p:
     json.dump({'dcl':dcl,'log':log},open(f'out/{name}.json','w'),indent=0)
     c.close()
   b.close()
+for n in ['iphone-4g','pc']:
+  d=json.load(open(f'out/{n}.json')); L=d['log']
+  print('==',n,'DCL',d['dcl'],'requests',len(L))
+  tot={}
+  for t,ty,s,st,u in L: tot[ty]=tot.get(ty,0)+max(s,0)
+  print({k:round(v/1e6,2) for k,v in tot.items()})
+  for x in sorted([x for x in L if x[1] in('image','script','fetch','document')],key=lambda x:-x[2])[:15]: print('BIG',x[0],'s',x[1],x[2]//1024,'KB',x[3],x[4][:120])
+  for x in L:
+    if str(x[3]).startswith('FAIL') or (isinstance(x[3],int) and x[3]>=400): print('BAD',x)
+  for x in sorted([x for x in L if x[1]=='image'],key=lambda x:-x[0])[:8]: print('LATE',x[0],'s',x[2]//1024,'KB',x[4][:120])
