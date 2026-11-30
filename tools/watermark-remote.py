@@ -25,7 +25,12 @@ JS = """async ([b64, type]) => {
 def main():
     from playwright.sync_api import sync_playwright
     # originaux copiés temporairement dans afa-public-media/_wm-src/ (supprimés après le traitement)
-    items = [(l.strip(), BASE + "_wm-src/" + l.strip()) for l in open(os.path.join(ROOT, "tools", "storage-photos.txt")) if l.strip()]
+    # ligne « chemin » (original copié dans _wm-src/) ou « chemin<TAB>adresse de l'original »
+    items = []
+    for l in open(os.path.join(ROOT, "tools", "storage-photos.txt")):
+        if not l.strip(): continue
+        parts = l.rstrip("\n").split("\t")
+        items.append((parts[0].strip(), parts[1].strip() if len(parts) > 1 else BASE + "_wm-src/" + parts[0].strip()))
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     handler.log_message = lambda *a: None
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
