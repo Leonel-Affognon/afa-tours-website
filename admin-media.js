@@ -88,8 +88,10 @@ async function watermarkExisting(supabase,msg,btn){
   const done=new Set();for(let f=0;;f+=1000){const {data,error}=await supabase.from("media_watermarks").select("path").range(f,f+999);if(error)throw error;(data||[]).forEach(r=>done.add(r.path));if(!data||data.length<1000)break}
   const todo=all.filter(o=>!done.has(o.path));
   if(!todo.length){msg.textContent="Toutes les photos en ligne portent déjà le filigrane.";return}
+  msg.textContent="Préparation de la détection des visages (première fois : jusqu’à une minute)…";
+  await wm.prepareFaces();
   let ok=0,ko=0;
-  for(let i=0;i<todo.length;i++){const o=todo[i];msg.textContent="Filigrane "+(i+1)+"/"+todo.length+"…";
+  for(let i=0;i<todo.length;i++){const o=todo[i];msg.textContent="Filigrane "+(i+1)+"/"+todo.length+" — "+ok+" terminée(s)…";
    try{let {data:blob}=await supabase.storage.from("afa-submissions").download("originals/"+o.path);
     if(!blob){const r=await supabase.storage.from(BUCKET).download(o.path);if(r.error)throw r.error;blob=r.data;
      const bk=await supabase.storage.from("afa-submissions").upload("originals/"+o.path,blob,{upsert:false,contentType:o.type});if(bk.error)throw bk.error}

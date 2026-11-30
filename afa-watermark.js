@@ -13,32 +13,46 @@ export function isWatermarkable(type) {
 
 // Détection des visages (bibliothèque locale, chargée seulement au premier besoin).
 let faceApi = null;
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("délai dépassé")), ms))]);
 async function loadFaceApi() {
   if (!faceApi) faceApi = (async () => {
-    const fa = await import(FACE_LIB);
-    try { await fa.tf.setBackend("webgl"); } catch (_) { try { await fa.tf.setBackend("cpu"); } catch (__) {} }
-    await fa.tf.ready();
-    await fa.nets.ssdMobilenetv1.loadFromUri(FACE_MODEL);
+    const fa = await withTimeout(import(FACE_LIB), 60000);
+    let ok = false;
+    try { ok = await withTimeout(fa.tf.setBackend("webgl"), 8000); await withTimeout(fa.tf.ready(), 8000); } catch (_) { ok = false; }
+    if (!ok) { await fa.tf.setBackend("cpu"); await fa.tf.ready(); }
+    await withTimeout(fa.nets.ssdMobilenetv1.loadFromUri(FACE_MODEL), 90000);
     return fa;
-  })();
+  })().catch((e) => { faceApi = null; throw e; });
   return faceApi;
 }
 
 // Retourne les visages en fractions de l'image [{x,y,w,h}], ou null si la détection a échoué.
+export async function prepareFaces() { try { await loadFaceApi(); return true; } catch (e) { console.warn(e); return false; } }
+
 export async function findFaces(source, w, h) {
-  try {
-    const fa = await loadFaceApi();
-    const s = Math.min(1, 1024 / Math.max(w, h));
+  const run = async (fa) => {
+    const s = Math.min(1, 640 / Math.max(w, h));
     const c = document.createElement("canvas");
     c.width = Math.round(w * s); c.height = Math.round(h * s);
     c.getContext("2d").drawImage(source, 0, 0, c.width, c.height);
-    const dets = await fa.detectAllFaces(c, new fa.SsdMobilenetv1Options({ minConfidence: 0.3, maxResults: 50 }));
-    return dets.map((d) => ({ x: d.box.x / c.width, y: d.box.y / c.height, w: d.box.width / c.width, h: d.box.height / c.height }));
+    try {
+      const dets = await withTimeout(fa.detectAllFaces(c, new fa.SsdMobilenetv1Options({ minConfidence: 0.3, maxResults: 50 })), 20000);
+      return dets.map((d) => ({ x: d.box.x / c.width, y: d.box.y / c.height, w: d.box.width / c.width, h: d.box.height / c.height }));
+    } finally { c.width = c.height = 0; }
+  };
+  try {
+    const fa = await loadFaceApi();
+    try { return await run(fa); }
+    catch (e) {
+      if (fa.tf.getBackend() !== "cpu") { await fa.tf.setBackend("cpu"); await fa.tf.ready(); return await run(fa); }
+      throw e;
+    }
   } catch (e) { console.warn("Détection des visages indisponible :", e); return null; }
 }
 
 const BASE = (w, h) => Math.min(w * 0.085, h * 0.12);
 const SPACING = 0.18;
+const MAX_SIDE = 2400; // largeur maximale publiée : suffisante pour le site, plus légère à envoyer
 
 // Choisit la position (cx, cy en fractions) et l'échelle du texte pour ne toucher aucun visage.
 // textW / textH : taille du texte à l'échelle 1, en pixels. Même règle que la fonction serveur.
@@ -66,6 +80,8 @@ export function choosePlacement(w, h, faces, textW, textH) {
   }
   return best ? { cx: best.cx, cy: best.cy, scale: best.scale } : { cx: 0.5, cy: 0.5, scale: 1 };
 }
+// Si la détection échoue : texte réduit, tout en bas de la photo.
+const SAFE = { cx: 0.5, cy: 0.9, scale: 0.65 };
 
 function luminance(cv, x, y, bw, bh) {
   try {
@@ -106,7 +122,8 @@ export async function watermarkBlob(blob, type) {
   let bmp;
   try { bmp = await createImageBitmap(blob, { imageOrientation: "from-image" }); }
   catch { try { bmp = await createImageBitmap(blob); } catch { return null; } }
-  const w = bmp.width, h = bmp.height;
+  const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
   if (!w || !h) return null;
   const cv = document.createElement("canvas");
   cv.width = w; cv.height = h;
@@ -117,7 +134,7 @@ export async function watermarkBlob(blob, type) {
   const faces = await findFaces(cv, w, h);
   const base = Math.max(14, Math.round(BASE(w, h)));
   setFont(ctx, base);
-  const p = choosePlacement(w, h, faces, ctx.measureText(WATERMARK_TEXT).width, base);
+  const p = faces === null ? SAFE : choosePlacement(w, h, faces, ctx.measureText(WATERMARK_TEXT).width, base);
   const fs = Math.max(12, Math.round(base * p.scale));
   setFont(ctx, fs);
   const tw = ctx.measureText(WATERMARK_TEXT).width;
@@ -129,6 +146,7 @@ export async function watermarkBlob(blob, type) {
   ctx.fillText(WATERMARK_TEXT, x, y);
 
   const out = mime === "image/png" ? "image/png" : mime === "image/webp" ? "image/webp" : "image/jpeg";
-  const res = await new Promise((r) => cv.toBlob(r, out, out === "image/png" ? undefined : 0.9));
+  const res = await new Promise((r) => cv.toBlob(r, out, out === "image/png" ? undefined : 0.88));
+  cv.width = cv.height = 0; // libère la mémoire (important sur iPhone)
   return res || null;
 }
