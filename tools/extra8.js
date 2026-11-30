@@ -3,6 +3,12 @@ html,body,a,button,input,select,textarea,label,summary,.card,.pc,.tm,.sjc,.val,.
 html{-webkit-tap-highlight-color:rgba(232,131,47,.25)}
 dialog .dfx{position:sticky;top:10px;float:none;margin:10px 10px -56px auto;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:2px solid #2A0C07;background:#FBF6EF;color:#2A0C07;font:700 1.7rem/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 dialog .dfx:active{transform:scale(.92);background:#E8832F}
+/* Croix de fermeture toujours visible sur iPhone/Android : hauteur des fenêtres = écran réellement visible */
+dialog:not(.xd):not(#bdlg){max-height:calc(100dvh - 20px)}
+#mm{max-height:calc(100dvh - 76px)}
+dialog .dfx{top:max(10px,env(safe-area-inset-top))}
+.afa-lightbox{padding-top:env(safe-area-inset-top)}
+
 dialog.hasfx #dx,dialog.hasfx #rvx,dialog.hasfx #bdx,dialog.hasfx #lbx,dialog.hasfx .xx,dialog.hasfx .x{display:none!important}
 `;
 const js=`
