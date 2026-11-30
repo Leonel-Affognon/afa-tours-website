@@ -1,0 +1,43 @@
+name: AFA référencement (pages circuits, sitemap, photos)
+
+# Met à jour automatiquement, chaque nuit, les pages lues par Google et les IA
+# (circuits, Vodun Days, blog, sitemap, llms.txt) à partir du contenu publié dans l'admin,
+# et prépare les versions légères des nouvelles photos ajoutées dans img/.
+# Ne touche à rien d'autre. Lancement manuel possible : Actions > Run workflow.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["img/**.jpg", "img/**.jpeg"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Photos légères (WebP, plusieurs tailles)
+        run: python3 tools/optimize-images.py
+      - name: Pages de référencement
+        run: python3 tools/seo-build.py
+      - name: Publier s'il y a du changement
+        run: |
+          git config user.name "AFA Tours (référencement)"
+          git config user.email "afatours23@gmail.com"
+          git add -A circuits en evenements blog sitemap.xml robots.txt llms.txt llms-full.txt index.html img/opt afa-img.js tools/seo-data.json
+          if git diff --cached --quiet; then echo "Rien à mettre à jour"; exit 0; fi
+          git commit -m "Référencement : mise à jour automatique des pages circuits et du sitemap"
+          git push

@@ -1,0 +1,60 @@
+# AFA Tours
+
+> AFA Tours (Afrique Authentique Innovant) is a Beninese travel agency based in Porto-Novo, Benin, specialized in cultural and heritage tourism: guided tours of Porto-Novo, Ouidah, Ganvié, Abomey, Grand-Popo, Adjarra and vodun ceremonies (Zangbeto, Egungun, Guèlèdè), multi-day trips from 3 days to 3 weeks, transport, partner hotels and restaurants, and guided packages for the Vodun Days festival in Ouidah. Trips also to Togo, Ghana and Côte d'Ivoire. Slogan: « Découvrez l'Afrique à travers le Bénin » (Discover Africa through Benin).
+
+Key facts:
+- Founder: Alladé Ferdinand AFFOGNON, cultural heritage manager for more than 15 years, crowned customary chief of the OKPOMPULÉRO community. Manager: Adékambi Léonel AFFOGNON.
+- Languages: French and English (dedicated English line: +229 01 61 95 68 04; French: +229 01 97 16 56 46, both on WhatsApp).
+- Email: afatours23@gmail.com
+- Prices in CFA francs (XOF) per person, also shown in EUR and USD on the website. Group rate from 7 people.
+- Payment: Mobile Money, bank card, or cash at the agency. Booking by website request, WhatsApp, phone or email; reply within 24 to 72 hours.
+- Website: https://leonel-affognon.github.io/afa-tours-website/ (English version: https://leonel-affognon.github.io/afa-tours-website/index.html?lang=en)
+
+## Guided tours (English pages)
+- [The Axis of Power — Porto-Novo](https://leonel-affognon.github.io/afa-tours-website/en/tours/axe-du-pouvoir.html): Porto-Novo on foot: royal palace, the deity of Abessan, Afro-Brazilian mosque and colonial memory, all in a single route. From 15,000 XOF per person. Duration: 2 h.
+- [Secrets of the Black River — Adjarra](https://leonel-affognon.github.io/afa-tours-website/en/tours/secrets-riviere-noire.html): By pirogue on the Black River, then hands-on with clay, raffia and the oil palm alongside the craftspeople of Adjarra. From 15,000 XOF per person. Duration: 2 to 3 h.
+- [Life between sky and water — Ganvié](https://leonel-affognon.github.io/afa-tours-website/en/tours/vie-ciel-eau.html): Ganvié by pirogue: stilt houses, a visit to Chez Gnonmi, fishing, lunch and a market on the water. From 25,000 XOF per person. Duration: About 3 h.
+- [Ouidah: in the footsteps of gods and captives — Ouidah](https://leonel-affognon.github.io/afa-tours-website/en/tours/route-memoires.html): Sacred forest, Python Temple, Slave Route and Door of No Return: Ouidah, land of vodun and memory, in one day. From 15,000 XOF per person. Duration: About 5 h.
+- [In the footsteps of Dahomey — Abomey](https://leonel-affognon.github.io/afa-tours-website/en/tours/traces-danxome.html): The royal palaces of Abomey, a UNESCO World Heritage site: the epic of the kings of Dahomey. From 15,000 XOF per person. Duration: About 3 h.
+- [Cotonou, between Amazon and Atlantic — Cotonou](https://leonel-affognon.github.io/afa-tours-website/en/tours/amazone-atlantique.html): Cotonou in a day: the Amazon, graffiti, markets, iconic squares and local cuisine. From 15,000 XOF per person. Duration: 2 to 3 h.
+- [Grand-Popo: the river, the ocean and the water deities — Grand-Popo](https://leonel-affognon.github.io/afa-tours-website/en/tours/fleuve-ocean.html): Mangroves, fishing villages, Bouche du Roy and water shrines: Grand-Popo, where the Mono meets the Atlantic. From 15,000 XOF per person. Duration: About 5 h.
+- [The Aguégués: life at the rhythm of the Ouémè — Les Aguégués](https://leonel-affognon.github.io/afa-tours-website/en/tours/aguegues.html): On the Ouémè River, meet a community that lives to the rhythm of the floods. From 15,000 XOF per person.
+- [Dangbo: pottery and hot springs — Dangbo](https://leonel-affognon.github.io/afa-tours-website/en/tours/dangbo.html): Dangbo, land of pottery: try the clay, then discover the hot springs of Hêtin Sota. From 15,000 XOF per group.
+- [Veneration of the ancestors — Egungun](https://leonel-affognon.github.io/afa-tours-website/en/tours/egungun.html): The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition. Price: 50,000 XOF per person. Duration: About 3 h.
+- [The guardian of the night — Zangbeto](https://leonel-affognon.github.io/afa-tours-website/en/tours/vodun-gardiens.html): Zangbeto, the guardian of the night: attend its outing and understand its place in the city. Price: 60,000 XOF per person. Duration: About 3 h.
+- [The mask that symbolizes women in tradition — Guèlèdè](https://leonel-affognon.github.io/afa-tours-website/en/tours/guelede.html): Guèlèdè, the mask dance that honors mothers: attend a performance and understand its meaning. Price: 60,000 XOF per person. Duration: About 3 h.
+- [Kétou, the city of the Aláké — Kétou](https://leonel-affognon.github.io/afa-tours-website/en/tours/ketou.html): Kétou, a former Yoruba royal city: history, palace and traditions, at the gateway to Nigeria. From 20,000 XOF per person.
+- [Pobè, in the heart of the plateau — Pobè](https://leonel-affognon.github.io/afa-tours-website/en/tours/pobe.html): Pobè: the town, its surroundings and plateau life, with a guide. From 20,000 XOF per person.
+- [Sakété, a plateau town — Sakété](https://leonel-affognon.github.io/afa-tours-website/en/tours/sakete.html): Sakété: the town and its people, in the heart of the plateau. Price: 15,000 XOF per person.
+
+## Circuits (pages en français)
+- [L’Axe du pouvoir — Porto-Novo](https://leonel-affognon.github.io/afa-tours-website/circuits/axe-du-pouvoir.html): Porto-Novo à pied : palais royal, divinité d’Abessan, mosquée afro-brésilienne et mémoire coloniale, en un seul parcours.
+- [Les Secrets de la Rivière Noire — Adjarra](https://leonel-affognon.github.io/afa-tours-website/circuits/secrets-riviere-noire.html): En pirogue sur la Rivière Noire, puis les mains dans l’argile, le raphia et le palmier à huile avec les artisans d’Adjarra.
+- [La Vie entre ciel et eau — Ganvié](https://leonel-affognon.github.io/afa-tours-website/circuits/vie-ciel-eau.html): Ganvié en pirogue : maisons sur pilotis, visite chez Gnonmi, pêche, déjeuner et marché sur l’eau.
+- [Ouidah : sur les pas des dieux et des captifs — Ouidah](https://leonel-affognon.github.io/afa-tours-website/circuits/route-memoires.html): Forêt sacrée, Temple des Pythons, Route des Esclaves et Porte du Non-Retour : Ouidah, terre du vodun et de la mémoire, en une journée.
+- [Sur les traces du Danxomè — Abomey](https://leonel-affognon.github.io/afa-tours-website/circuits/traces-danxome.html): Les palais royaux d’Abomey, patrimoine mondial de l’UNESCO : l’épopée des rois du Danxomè.
+- [Cotonou, entre Amazone et Atlantique — Cotonou](https://leonel-affognon.github.io/afa-tours-website/circuits/amazone-atlantique.html): Cotonou en une journée : Amazone, graffitis, marchés, places emblématiques et cuisine locale.
+- [Grand-Popo : le fleuve, l’océan et les divinités de l’eau — Grand-Popo](https://leonel-affognon.github.io/afa-tours-website/circuits/fleuve-ocean.html): Mangroves, villages de pêcheurs, Bouche du Roy et sanctuaires de l’eau : Grand-Popo, là où le Mono rejoint l’Atlantique.
+- [Les Aguégués : la vie au rythme de l’Ouémè — Les Aguégués](https://leonel-affognon.github.io/afa-tours-website/circuits/aguegues.html): Sur le fleuve Ouémè, partez à la rencontre d’une communauté qui vit au rythme des crues.
+- [Dangbo : poterie et eau chaude — Dangbo](https://leonel-affognon.github.io/afa-tours-website/circuits/dangbo.html): Dangbo, terre de poterie : essayez l’argile, puis découvrez l’eau chaude de Hêtin Sota.
+- [La vénération des ancêtres — Egungun](https://leonel-affognon.github.io/afa-tours-website/circuits/egungun.html): Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition.
+- [Le gardien de la nuit — Zangbeto](https://leonel-affognon.github.io/afa-tours-website/circuits/vodun-gardiens.html): Zangbeto, le gardien de la nuit : assistez à sa sortie et comprenez sa place dans la cité.
+- [Le masque qui symbolise la femme dans la tradition — Guèlèdè](https://leonel-affognon.github.io/afa-tours-website/circuits/guelede.html): Guèlèdè, la danse des masques qui honore les mères : assistez à une performance et comprenez son sens.
+- [Kétou, la cité des Aláké — Kétou](https://leonel-affognon.github.io/afa-tours-website/circuits/ketou.html): Kétou, ancienne cité royale yoruba : histoire, palais et traditions, aux portes du Nigeria.
+- [Pobè, au cœur du plateau — Pobè](https://leonel-affognon.github.io/afa-tours-website/circuits/pobe.html): Pobè : la ville, ses environs et la vie du plateau, avec un guide.
+- [Sakété, ville du plateau — Sakété](https://leonel-affognon.github.io/afa-tours-website/circuits/sakete.html): Sakété : la ville et ses habitants, au cœur du plateau.
+
+## Events
+- [Vodun Days 2027](https://leonel-affognon.github.io/afa-tours-website/en/events/vodun-days.html): Ouidah, January 2, 2027 – January 9, 2027. Packages: Discovery · 3 days — 350,000 XOF per person; Immersion · 5 days — 583,000 XOF per person; Full experience · 7 days — 817,000 XOF per person
+
+## Multi-day trips
+- 3-day getaway: Three days to understand the South: the memory of Porto-Novo, the water and hands of Adjarra, the energy of Cotonou. From 350,000 XOF.
+- One week in Benin: One week to see the whole South: the Dahomey kingdom, the lake town, the ocean and vodun. From 817,000 XOF.
+- Two weeks, from South to North: The Southern week, then the road north and tailor-made discoveries. From 1,633,000 XOF.
+- Three weeks: Benin in depth: The country at a slow pace: encounters, seaside rest, festivals. From 2,450,000 XOF.
+- Custom stay: Longer, shorter, with family or a group: tell us the length and your wishes.
+
+## Optional
+- [All tours](https://leonel-affognon.github.io/afa-tours-website/en/tours/index.html)
+- [Tous les circuits](https://leonel-affognon.github.io/afa-tours-website/circuits/index.html)
+- [Beninese galettes: a treat that tells the story of a country](https://leonel-affognon.github.io/afa-tours-website/en/blog/galettes-du-benin.html)

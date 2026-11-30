@@ -1,0 +1,137 @@
+/* AFA Tours — photos légères et adaptées à chaque appareil (téléphone, tablette, ordinateur).
+   Fichier généré par tools/optimize-images.py : ne pas modifier à la main.
+   Chaque photo du site (img/…jpg) existe en WebP en plusieurs tailles (img/opt/).
+   Ce script remplace automatiquement la photo par la taille juste nécessaire pour l'écran
+   (largeur affichée × densité de l'écran : iPhone/Android Retina inclus). Les JPG d'origine
+   restent sur le serveur et servent de repli si le navigateur ne lit pas le WebP. */
+(function () {
+  "use strict";
+  var M = {"img/equipe-ferdinand.jpg":{"w":600,"h":600,"v":[480,800],"s":"f63a19643f30"},"img/equipe-leonel.jpg":{"w":600,"h":600,"v":[480,800],"s":"8ad7c9e2021f"},"img/og-afa-tours.jpg":{"w":1200,"h":630,"v":[480,800,1200],"s":"3804ee55dce1"},"img/photos/adjarra-poterie.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"f8effc71557b"},"img/photos/adjarra-riviere-canal.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"b291c171e482"},"img/photos/adjarra-riviere-poissons.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"57b51e1179dc"},"img/photos/adjarra-tissage.jpg":{"w":844,"h":1500,"v":[480,800,1200],"s":"f8fd5831626f"},"img/photos/adjarra-vannerie.jpg":{"w":844,"h":1500,"v":[480,800,1200],"s":"1834bcd7dc1f"},"img/photos/egungun-danse.jpg":{"w":640,"h":800,"v":[480,800],"s":"09fad6c52a8d"},"img/photos/ouidah-groupe-arbre.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"8859cb68cae9"},"img/photos/ouidah-guide-groupe.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"5ee3c67f45c1"},"img/photos/ouidah-kpasse-arbre.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"503ec04925d8"},"img/photos/ouidah-kpasse-offrande.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"404da1531962"},"img/photos/ouidah-kpasse-tissu.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"a1e0a83a8b35"},"img/photos/ouidah-kpasse-visite.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"9221d6894fe0"},"img/photos/ouidah-legba.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"bf42ca4cb805"},"img/photos/ouidah-porte-groupe.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"b55aedb805ea"},"img/photos/ouidah-porte-portrait.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"1d7fcff25fcf"},"img/photos/ouidah-porte-sable.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"20fe8db4ad59"},"img/photos/ouidah-python-1.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"98ecc3bb8a52"},"img/photos/ouidah-python-2.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"8afd56ff1f34"},"img/photos/ouidah-python-3.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"707a809406d9"},"img/photos/ouidah-python-4.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"2c83a843d171"},"img/photos/ouidah-python-5.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"03c578b77edc"},"img/photos/ouidah-python-fosse.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"e93888675589"},"img/photos/ouidah-temple-pythons.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"c68b7a263694"},"img/photos/ouidah-vers-la-porte.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"3af87ccff68a"},"img/photos/portonovo-mosquee.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"64e6b2101f2c"},"img/photos/portonovo-zangbeto-temple.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"0a9240be087c"},"img/photos/portonovo-zangbeto.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"f30aeadb15a4"},"img/photos/riviere-noire-pirogue.jpg":{"w":999,"h":1500,"v":[480,800,1200],"s":"4c5c78e933c6"},"img/photos/voyage-bas-relief.jpg":{"w":1500,"h":1340,"v":[480,800,1200,1600],"s":"0bf1fd63fcb6"},"img/photos/voyage-guide-graines.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"76903fbb86fc"},"img/photos/voyage-selfie.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"237979a21acb"},"img/photos/voyage-village-enfants.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"29da432b03f5"}};
+  var webp = false;
+  try { webp = document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; } catch (e) {}
+  if (!webp) return;
+  // Densité d'écran plafonnée à 2 : au-delà (iPhone Pro, Android haut de gamme), l'œil ne voit
+  // aucune différence sur une photo, mais le poids triple.
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function key(u) {
+    var m = String(u || "").replace(/^\.\//, "");
+    var i = m.indexOf("img/");
+    if (i < 0) return null;
+    var base = m.slice(0, i);
+    if (base && !/^(https?:\/\/[^/]*(github\.io|afatours\.com)\/?(afa-tours-website\/)?|\.\.\/|\/)$/i.test(base)) return null;
+    m = m.slice(i).split(/[?#]/)[0];
+    return M[m] ? m : null;
+  }
+  function pick(k, need) {
+    var v = M[k].v, w = v[v.length - 1];
+    for (var i = 0; i < v.length; i++) if (v[i] >= need) { w = v[i]; break; }
+    return w;
+  }
+  function file(k, w, prefix) {
+    return (prefix || "") + "img/opt/" + k.split("/").pop().replace(/\.jpe?g$/i, "") + "-" + w + ".webp";
+  }
+  function prefixOf(u) { var i = u.indexOf("img/"); return i > 0 ? u.slice(0, i) : ""; }
+  function width(el) {
+    var w = 0;
+    try { w = el.getBoundingClientRect().width; } catch (e) {}
+    if (!w || w < 24) return 0; // pas encore affiché : on mesurera quand il apparaîtra
+    return Math.ceil(w * DPR);
+  }
+  function wix(u, need, el) { // photos hébergées chez Wix : on demande la bonne largeur
+    var m = u.match(/\/v1\/fill\/w_(\d+)(%2C|,)h_(\d+)/);
+    if (!m) return null;
+    var w = +m[1], h = +m[3], first = !el.dataset.afaMax;
+    if (first) { el.dataset.afaMax = w; el.dataset.afaRatio = h / w; }
+    var t = Math.min(+el.dataset.afaMax, Math.max(480, Math.ceil(need / 160) * 160));
+    if (t === w || (!first && t < w)) return null;
+    return u.replace(m[0], "/v1/fill/w_" + t + m[2] + "h_" + Math.max(1, Math.round(t * el.dataset.afaRatio)));
+  }
+  function unsplash(u, need) { return u.replace(/([?&])w=\d+/, "$1w=" + need); }
+  var OPT = {};
+  for (var kk in M) OPT[kk.split("/").pop().replace(/\.jpe?g$/i, "")] = kk;
+  function better(u, el) {
+    if (!u) return null;
+    var need = width(el);
+    if (!need) { watch(el); need = 480; }
+    var o = u.match(/^(.*?)img\/opt\/([\w-]+)-(\d+)\.webp$/);
+    if (o) { // déjà optimisée : on monte en taille seulement si l'écran le demande
+      var ok = OPT[o[2]];
+      if (!ok) return null;
+      var nw = pick(ok, need);
+      return nw > +o[3] ? file(ok, nw, o[1]) : null;
+    }
+    var k = key(u);
+    if (k) return file(k, pick(k, need), prefixOf(u.replace(/^\.\//, "")));
+    if (/static\.wixstatic\.com\/media\/.+\/v1\/fill\//.test(u)) return wix(u, need, el);
+    if (/images\.unsplash\.com\//.test(u) && /[?&]w=\d+/.test(u)) { var y = unsplash(u, Math.max(480, Math.ceil(need / 160) * 160)); return y !== u ? y : null; }
+    return null;
+  }
+  function img(el) {
+    if (el.dataset.afaImg) return;
+    var src = el.getAttribute("src");
+    var k = key(src);
+    if (k) {
+      el.dataset.afaImg = "1";
+      var pre = prefixOf(src.replace(/^\.\//, ""));
+      el.srcset = M[k].v.map(function (w) { return file(k, w, pre) + " " + Math.min(w, M[k].w) + "w"; }).join(", ");
+      var cw = width(el);
+      if (cw) el.sizes = Math.ceil(cw / DPR) + "px"; else { el.sizes = "240px"; watch(el); }
+      if (!el.getAttribute("width")) { el.setAttribute("width", M[k].w); el.setAttribute("height", M[k].h); }
+    } else {
+      var b = better(src, el);
+      if (!b) return;
+      el.dataset.afaImg = "1";
+      el.src = b;
+    }
+    if (!el.getAttribute("decoding")) el.decoding = "async";
+    if (!el.getAttribute("loading")) {
+      try { if (el.getBoundingClientRect().top > (window.innerHeight || 800) * 1.5) el.loading = "lazy"; } catch (e) {}
+    }
+  }
+  function bg(el) {
+    var st = el.getAttribute("style");
+    if (!st || st.indexOf("url(") < 0) return;
+    var changed = st.replace(/url\((["']|&quot;)?([^"')]+?)\1?\)/g, function (all, q, u) {
+      var b = better(u, el);
+      return b ? "url(" + (q === "&quot;" ? '"' : (q || "")) + b + (q === "&quot;" ? '"' : (q || "")) + ")" : all;
+    });
+    if (changed !== st) el.setAttribute("style", changed);
+  }
+  // Mesure différée : quand la photo approche de l'écran, on connaît sa vraie taille.
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      refresh(e.target);
+    });
+  }, { rootMargin: "600px 0px" }) : null;
+  function watch(el) { if (io && !el.__afaW && (el.__afaN = (el.__afaN || 0) + 1) < 6) { el.__afaW = 1; io.observe(el); } }
+  function refresh(el) {
+    el.__afaW = 0;
+    if (el.tagName === "IMG") {
+      var cw = width(el);
+      if (el.srcset && cw) { var s2 = Math.ceil(cw / DPR) + "px"; if (el.sizes !== s2 && parseInt(s2) > parseInt(el.sizes || 0)) el.sizes = s2; }
+      else if (!el.srcset) { var b = better(el.getAttribute("src"), el); if (b) el.src = b; }
+    } else bg(el);
+  }
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.tagName === "IMG") img(root);
+    else if (root.hasAttribute("style")) bg(root);
+    var list = root.querySelectorAll ? root.querySelectorAll("img,[style*='url(']") : [];
+    for (var i = 0; i < list.length; i++) list[i].tagName === "IMG" ? img(list[i]) : bg(list[i]);
+  }
+  var mo = new MutationObserver(function (recs) {
+    for (var i = 0; i < recs.length; i++) {
+      var r = recs[i];
+      if (r.type === "childList") for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+      else if (r.attributeName === "src" && r.target.tagName === "IMG") { delete r.target.dataset.afaImg; r.target.removeAttribute("srcset"); img(r.target); }
+      else if (r.attributeName === "style") bg(r.target);
+    }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"] });
+  if (document.readyState !== "loading") scan(document.body);
+  else document.addEventListener("DOMContentLoaded", function () { scan(document.body); });
+  window.AFA_IMG = { manifest: M, best: better };
+})();

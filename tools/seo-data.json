@@ -1,0 +1,667 @@
+{
+ "site_items": [
+  {
+   "kind": "blog",
+   "slug": "galettes-du-benin",
+   "fr": {
+    "body": "Au Bénin, on découvre aussi un pays avec le goût. Parmi les petites gourmandises de tous les jours, les galettes tiennent une belle place : on les croise au bord des routes, sur les marchés et au petit matin, souvent préparées devant vous.\n\nLe massa, d’abord. C’est la galette de riz fermenté, que l’on appelle parfois la crêpe du Bénin. Il existe aussi une version à base de farine de mil, et une autre qui mélange les deux farines. Sa pâte fermente avant d’être cuite, ce qui lui donne une légère acidité et une texture moelleuse.\n\nIl y a aussi les galettes d’arachide, roulées en petits bâtonnets, que l’on trouve surtout à Cotonou et dans sa région. Croquantes, parfumées, elles se croquent en marchant.\n\nPourquoi s’y arrêter pendant un voyage ? Parce qu’une galette n’est jamais seulement une galette. Derrière chacune, il y a une main, un savoir-faire transmis, un marché, une histoire de famille. C’est cette cuisine du quotidien, partagée avec ceux qui la préparent, qui fait aussi partie du patrimoine immatériel du Bénin.\n\nAvec AFA TOURS, vous pouvez ajouter une rencontre gourmande à votre circuit : dites-nous ce que vous aimeriez goûter, nous organisons le reste avec notre équipe. Écrivez-nous sur WhatsApp pour construire votre programme.",
+    "date": "22 novembre 2026",
+    "title": "Les galettes du Bénin : une gourmandise qui raconte le pays",
+    "excerpt": "Galette de riz fermenté, galettes d’arachide : à Porto-Novo comme à Cotonou, la cuisine de rue se goûte et se raconte. Voici par où commencer."
+   },
+   "en": {
+    "body": "In Benin, you also discover a country through taste. Among the everyday treats, galettes hold a special place: you meet them along the roads, in the markets and at dawn, often prepared right in front of you.\n\nMassa comes first. It is the fermented rice galette, sometimes called the Beninese crêpe. There is also a version made with millet flour, and another that mixes both flours. The batter ferments before cooking, which gives it a slight tang and a soft texture.\n\nThere are also peanut galettes, rolled into small sticks, found mostly in Cotonou and its region. Crunchy and fragrant, they are meant to be eaten on the go.\n\nWhy stop for one during a trip? Because a galette is never just a galette. Behind each one there is a pair of hands, a skill passed down, a market, a family story. This everyday cooking, shared with those who make it, is also part of Benin’s intangible heritage.\n\nWith AFA TOURS, you can add a tasting stop to your tour: tell us what you would like to try and our team will organize the rest. Write to us on WhatsApp to build your program.",
+    "title": "Beninese galettes: a treat that tells the story of a country",
+    "excerpt": "Fermented rice galette, peanut galettes: in Porto-Novo as in Cotonou, street food is meant to be tasted and told. Here is where to start."
+   },
+   "sort": 0
+  },
+  {
+   "kind": "circuit",
+   "slug": "axe-du-pouvoir",
+   "fr": {
+    "img": "img/photos/portonovo-mosquee.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Musée Honmè : entrez dans l’ancien palais royal et suivez l’histoire de la dynastie\nAbessan : face à face avec la divinité à neuf têtes\nMosquée afro-brésilienne : une architecture singulière, héritée du retour des Afro-Brésiliens\nÉglises et bâtiments coloniaux : places et façades qui racontent l’installation des colons",
+    "theme": "ville",
+    "title": "L’Axe du pouvoir",
+    "category": "HISTOIRE · SPIRITUALITÉS · PATRIMOINE",
+    "duration": "2 h",
+    "priceFrom": "true",
+    "priceValue": 15000,
+    "description": "Porto-Novo ne se visite pas, elle se lit. Capitale discrète, elle garde les traces de ses rois, des familles revenues du Brésil, de ses cultes et de l’époque coloniale. En quelques heures de marche, vous traversez des siècles de pouvoir, de foi et de métissage, guidé par ceux qui en racontent l’histoire de l’intérieur.",
+    "destination": "Porto-Novo",
+    "shortDescription": "Porto-Novo à pied : palais royal, divinité d’Abessan, mosquée afro-brésilienne et mémoire coloniale, en un seul parcours."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Honmè Museum: step into the former royal palace and follow the story of the dynasty\nAbessan: come face to face with the nine-headed deity\nAfro-Brazilian mosque: a singular architecture, born of the return of the Afro-Brazilians\nChurches and colonial buildings: squares and façades that tell the story of the colonists’ arrival",
+    "title": "The Axis of Power",
+    "category": "HISTORY · SPIRITUALITIES · HERITAGE",
+    "duration": "2 h",
+    "description": "Porto-Novo is not simply visited, it is read. A discreet capital, it keeps the marks of its kings, of the families who returned from Brazil, of its cults and of the colonial era. In a few hours on foot, you cross centuries of power, faith and cultural blending, guided by people who tell its story from the inside.",
+    "shortDescription": "Porto-Novo on foot: royal palace, the deity of Abessan, Afro-Brazilian mosque and colonial memory, all in a single route."
+   },
+   "sort": 0
+  },
+  {
+   "kind": "sejour",
+   "slug": "s3",
+   "fr": {
+    "days": 3,
+    "name": "Escapade de 3 jours",
+    "route": "Jour 1 · Porto-Novo : musée Honmè, mosquée afro-brésilienne\nJour 2 · Adjarra : pirogue sur la Rivière Noire, artisans\nJour 3 · Cotonou : Monument de l’Amazone, marché",
+    "summary": "Trois jours pour comprendre le Sud : la mémoire de Porto-Novo, l’eau et les mains d’Adjarra, l’énergie de Cotonou.",
+    "priceFrom": false,
+    "priceValue": "350000"
+   },
+   "en": {
+    "name": "3-day getaway",
+    "route": "Day 1 · Porto-Novo: Honmè Museum, Afro-Brazilian mosque\nDay 2 · Adjarra: pirogue on the Black River, artisans\nDay 3 · Cotonou: Amazon Monument, market",
+    "summary": "Three days to understand the South: the memory of Porto-Novo, the water and hands of Adjarra, the energy of Cotonou."
+   },
+   "sort": 0
+  },
+  {
+   "kind": "event",
+   "slug": "vodun-days",
+   "fr": {
+    "end": "2027-01-09",
+    "img": "",
+    "place": "Ouidah",
+    "start": "2027-01-02",
+    "title": "Vodun Days 2027",
+    "packages": "Découverte · 3 jours | 350000 | Guide AFA TOURS, entrées, billets et frais de terrain pour trois journées. Rendez-vous sur place à Ouidah.\nImmersion · 5 jours | 583000 | Guide, entrées, billets et frais de terrain sur cinq journées. Rendez-vous sur place à Ouidah.\nExpérience complète · 7 jours | 817000 | Accompagnement tout au long du festival, selon le programme officiel : guide, entrées, billets et frais de terrain. Rendez-vous sur place à Ouidah.",
+    "description": "Du 2 au 9 janvier 2027, Ouidah accueille le monde pour célébrer le vodun : cérémonies, danses, masques et rencontres. Le programme officiel n’est pas encore publié : nous le mettons à jour dès sa parution, et votre accompagnement s’adapte aux cérémonies annoncées. Nos places d’accompagnement sont limitées : choisissez votre formule et réservez dès maintenant. Chaque formule comprend le guide, les entrées et billets, et les frais de terrain. Le transport (chauffeur et carburant) peut être ajouté sur devis. Prix estimatifs par personne, confirmés dans votre devis. Hébergement non inclus."
+   },
+   "en": {
+    "title": "Vodun Days 2027",
+    "packages": "Discovery · 3 days | 350000 | AFA TOURS guide, entrance fees, tickets and on-site costs for three days. Meet on site in Ouidah.\nImmersion · 5 days | 583000 | Guide, entrance fees, tickets and on-site costs over five days. Meet on site in Ouidah.\nFull experience · 7 days | 817000 | Guidance throughout the festival, following the official program: guide, entrance fees, tickets and on-site costs. Meet on site in Ouidah.",
+    "description": "From January 2 to 9, 2027, Ouidah welcomes the world to celebrate vodun: ceremonies, dances, masks and encounters. The official program has not been published yet: we will update it as soon as it is released, and your guided experience will follow the announced ceremonies. Guided places are limited: choose your package and book now. Every package includes the guide, entrance fees and tickets, and on-site costs. Transportation (driver and fuel) can be added on request. Estimated prices per person, confirmed in your quote. Accommodation not included."
+   },
+   "sort": 0
+  },
+  {
+   "kind": "circuit",
+   "slug": "secrets-riviere-noire",
+   "fr": {
+    "img": "img/photos/riviere-noire-pirogue.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Rivière Noire : glissez en pirogue entre les raphias, au cœur de la nature\nVillages riverains : allez à la rencontre des habitants et de leur vie au bord de l’eau\nTissage de panier : observez le geste, puis essayez, selon l’atelier\nDistillerie de sodabi : découvrez comment naît l’alcool traditionnel du pays\nHuile rouge : suivez la transformation du palmier à huile\nPoterie : regardez les potières modeler l’argile, puis lancez-vous\nVillage artisanal de Zount : rencontrez l’artiste Zount et repartez avec un souvenir fait main",
+    "theme": "eau",
+    "title": "Les Secrets de la Rivière Noire",
+    "category": "RIVIÈRE · ARTISANAT · SAVOIR-FAIRE",
+    "duration": "2 à 3 h",
+    "priceFrom": true,
+    "priceValue": "15000",
+    "description": "Ici, on voyage lentement. La pirogue glisse entre les raphias, les villages s’ouvrent sur la berge, puis l’aventure se poursuit à terre, chez les artisans d’Adjarra. Vous regardez, puis vous essayez : tissage de panier, distillation du sodabi, huile rouge, poterie. Chaque geste a son maître, chaque atelier son histoire, et vous repartez avec un souvenir fait main.",
+    "destination": "Adjarra",
+    "shortDescription": "En pirogue sur la Rivière Noire, puis les mains dans l’argile, le raphia et le palmier à huile avec les artisans d’Adjarra."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Black River: glide by pirogue between the raffia palms, in the heart of nature\nRiverside villages: meet the villagers and their life by the water\nBasket weaving: watch the craft, then try it yourself, depending on the workshop\nSodabi distillery: discover how the country’s traditional spirit is made\nRed palm oil: follow the transformation of the oil palm\nPottery: watch the potters shape the clay, then have a go\nZount craft village: meet the artist Zount and take home a handmade souvenir",
+    "title": "Secrets of the Black River",
+    "category": "RIVER · CRAFTS · KNOW-HOW",
+    "duration": "2 to 3 h",
+    "description": "Here, you travel slowly. The pirogue glides between the raffia palms, riverside villages open onto the bank, then the adventure continues on land, with the craftspeople of Adjarra. You watch, then you try: basket weaving, sodabi distilling, red palm oil, pottery. Every gesture has its master, every workshop its story, and you leave with a handmade souvenir.",
+    "shortDescription": "By pirogue on the Black River, then hands-on with clay, raffia and the oil palm alongside the craftspeople of Adjarra."
+   },
+   "sort": 1
+  },
+  {
+   "kind": "sejour",
+   "slug": "s7",
+   "fr": {
+    "days": "7",
+    "name": "Une semaine au Bénin",
+    "route": "Jours 1-2 · Porto-Novo et Adjarra : musée Honmè, Rivière Noire\nJour 3 · Ganvié : pirogue sur le lac Nokoué\nJour 4 · Ouidah : Route des Esclaves, temple des Pythons\nJour 5 · Grand-Popo : Bouche du Roy, plage\nJour 6 · Abomey : palais royaux\nJour 7 · Cotonou : Amazone, marché",
+    "summary": "Une semaine pour voir tout le Sud : royaume du Danxomè, cité lacustre, océan et vodun.",
+    "priceFrom": false,
+    "priceValue": "817000"
+   },
+   "en": {
+    "name": "One week in Benin",
+    "route": "Days 1-2 · Porto-Novo and Adjarra: Honmè Museum, Black River\nDay 3 · Ganvié: pirogue on Lake Nokoué\nDay 4 · Ouidah: Slave Route, Python Temple\nDay 5 · Grand-Popo: Bouche du Roy, beach\nDay 6 · Abomey: royal palaces\nDay 7 · Cotonou: Amazon, market",
+    "summary": "One week to see the whole South: the Dahomey kingdom, the lake town, the ocean and vodun."
+   },
+   "sort": 1
+  },
+  {
+   "kind": "partner",
+   "slug": "maison-dolivera",
+   "fr": {
+    "city": "Porto-Novo",
+    "name": "Maison Dolivera",
+    "ptype": "heb",
+    "description": "Résidence et hébergement partenaire à Porto-Novo. Détails et tarifs communiqués sur demande."
+   },
+   "en": {
+    "description": "Partner residence and accommodation in Porto-Novo. Details and rates on request."
+   },
+   "sort": 1
+  },
+  {
+   "kind": "circuit",
+   "slug": "vie-ciel-eau",
+   "fr": {
+    "img": "https://images.euronews.com/articles/stories/06/66/54/30/1536x864_cmsv2_9c21e5b9-3b3a-5be4-80ba-4fb9ee7e251b-6665430.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Lac Nokoué : la traversée en pirogue vers la cité lacustre\nQuartiers lacustres : glissez entre les maisons sur pilotis et observez le quotidien\nChez Gnonmi : entrez dans une maison sur pilotis et partagez la vie sur l’eau\nPêche : assistez au travail des pêcheurs sur le lac\nMarché flottant : achetez ou simplement observez, selon le jour\nHistoire de Ganvié : le récit du peuple qui a fait de l’eau son village",
+    "theme": "eau",
+    "title": "La Vie entre ciel et eau",
+    "category": "LAC NOKOUÉ · VIE LACUSTRE",
+    "duration": "Environ 3 h",
+    "priceFrom": true,
+    "priceValue": "25000",
+    "description": "Sur le lac Nokoué, une ville entière flotte. À Ganvié, les maisons reposent sur des pilotis et le marché se tient en pirogue. Vous traversez le lac au rythme des pêcheurs, vous entrez dans une maison sur l’eau et vous comprenez comment on y vit, on y travaille et on y commerce. Une journée qui dépayse vraiment.",
+    "destination": "Ganvié",
+    "shortDescription": "Ganvié en pirogue : maisons sur pilotis, visite chez Gnonmi, pêche, déjeuner et marché sur l’eau."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Lake Nokoué: the pirogue crossing to the lake town\nLake neighborhoods: glide between the stilt houses and watch daily life\nChez Gnonmi: step into a stilt house and share life on the water\nFishing: watch the fishermen at work on the lake\nFloating market: shop or simply watch, depending on the day\nHistory of Ganvié: the story of the people who made the water their village",
+    "title": "Life between sky and water",
+    "category": "LAKE NOKOUÉ · LAKE LIFE",
+    "duration": "About 3 h",
+    "description": "On Lake Nokoué, an entire town floats. In Ganvié, houses stand on stilts and the market is held by pirogue. You cross the lake at the fishermen’s pace, step into a house on the water and see how people live, work and trade there. A day that truly takes you somewhere else.",
+    "shortDescription": "Ganvié by pirogue: stilt houses, a visit to Chez Gnonmi, fishing, lunch and a market on the water."
+   },
+   "sort": 2
+  },
+  {
+   "kind": "sejour",
+   "slug": "s14",
+   "fr": {
+    "days": "14",
+    "name": "Deux semaines, du Sud au Nord",
+    "route": "Jours 1-7 · le programme d’une semaine\nJours 8-10 · route vers le Nord\nJours 11-13 · découvertes sur mesure\nJour 14 · retour et détente",
+    "summary": "La semaine du Sud, puis la route du Nord et des découvertes sur mesure.",
+    "priceFrom": true,
+    "priceValue": "1633000"
+   },
+   "en": {
+    "name": "Two weeks, from South to North",
+    "route": "Days 1-7 · the one-week program\nDays 8-10 · road to the North\nDays 11-13 · tailor-made discoveries\nDay 14 · return and relaxation",
+    "summary": "The Southern week, then the road north and tailor-made discoveries."
+   },
+   "sort": 2
+  },
+  {
+   "kind": "partner",
+   "slug": "endroit-restaurant",
+   "fr": {
+    "city": "Porto-Novo",
+    "name": "Endroit restaurant",
+    "ptype": "resto",
+    "description": "Restaurant partenaire à Porto-Novo."
+   },
+   "en": {
+    "description": "Partner restaurant in Porto-Novo."
+   },
+   "sort": 2
+  },
+  {
+   "kind": "partner",
+   "slug": "jpn-restaurant",
+   "fr": {
+    "city": "Porto-Novo",
+    "name": "JPN restaurant",
+    "ptype": "resto",
+    "description": "Restaurant partenaire à Porto-Novo."
+   },
+   "en": {
+    "description": "Partner restaurant in Porto-Novo."
+   },
+   "sort": 3
+  },
+  {
+   "kind": "circuit",
+   "slug": "route-memoires",
+   "fr": {
+    "img": "img/photos/ouidah-temple-pythons.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Forêt sacrée de Kpassè : l’histoire du royaume Hwéda et la tradition vodun, sous les grands arbres\nTemple des Pythons : le sanctuaire et la place du python dans la tradition\nFondation Zinsou : l’exposition du moment, art contemporain africain\nPlace Chacha : le carrefour du monde où l’on triait les esclaves avant de les vendre\nArbre de l’oubli : un arrêt à son emplacement\nCase Zomaï : un passage à proximité\nArbre du retour : là où l’on rappelait les âmes des esclaves morts en cours de route\nVillage du sel : un arrêt sur le parcours\nPorte du Non-Retour : un moment de recueillement sur la plage, face à l’océan",
+    "theme": "memoire",
+    "title": "Ouidah : sur les pas des dieux et des captifs",
+    "category": "VODUN · MÉMOIRE · PATRIMOINE",
+    "duration": "Environ 5 h",
+    "priceFrom": true,
+    "priceValue": "15000",
+    "description": "À Ouidah, deux histoires se rencontrent : celle d’un vodun vivant, né en terre béninoise, et celle de la traite négrière. Vous commencez à l’ombre de la forêt sacrée de Kpassè et du Temple des Pythons, vous poursuivez avec l’art contemporain de la Fondation Zinsou, puis vous suivez la Route des Esclaves jusqu’à la plage, face à l’océan. Une journée intense, guidée par ceux qui gardent la mémoire du lieu.",
+    "destination": "Ouidah",
+    "shortDescription": "Forêt sacrée, Temple des Pythons, Route des Esclaves et Porte du Non-Retour : Ouidah, terre du vodun et de la mémoire, en une journée."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Kpassè sacred forest: the history of the Hweda kingdom and the vodun tradition, under the great trees\nPython Temple: the sanctuary and the place of the python in tradition\nZinsou Foundation: the current exhibition of contemporary African art\nChacha Square: the crossroads of the world where slaves were sorted before being sold\nTree of Oblivion: a stop at its location\nZomaï hut: a short stop nearby\nTree of Return: where the souls of slaves who died along the way were called back\nSalt village: a stop along the route\nDoor of No Return: a moment of reflection on the beach, facing the ocean",
+    "title": "Ouidah: in the footsteps of gods and captives",
+    "category": "VODUN · MEMORY · HERITAGE",
+    "duration": "About 5 h",
+    "description": "In Ouidah, two histories meet: that of a living vodun, born on Beninese soil, and that of the slave trade. You begin in the shade of the Kpassè sacred forest and the Python Temple, continue with the contemporary art of the Zinsou Foundation, then follow the Slave Route to the beach, facing the ocean. An intense day, guided by those who keep the memory of the place.",
+    "shortDescription": "Sacred forest, Python Temple, Slave Route and Door of No Return: Ouidah, land of vodun and memory, in one day."
+   },
+   "sort": 3
+  },
+  {
+   "kind": "sejour",
+   "slug": "s21",
+   "fr": {
+    "days": "21",
+    "name": "Trois semaines, le grand Bénin",
+    "route": "Semaine 1 · Sud et mémoire\nSemaine 2 · Centre et Nord\nSemaine 3 · Côte, artisans et temps libre",
+    "summary": "Le pays à un rythme lent : rencontres, repos en bord de mer, festivals.",
+    "priceFrom": true,
+    "priceValue": "2450000"
+   },
+   "en": {
+    "name": "Three weeks: Benin in depth",
+    "route": "Week 1 · South and memory\nWeek 2 · Central and Northern Benin\nWeek 3 · Coast, artisans and free time",
+    "summary": "The country at a slow pace: encounters, seaside rest, festivals."
+   },
+   "sort": 3
+  },
+  {
+   "kind": "circuit",
+   "slug": "traces-danxome",
+   "fr": {
+    "img": "https://static.wixstatic.com/media/c5c03e_8efee4fe36254c7f85888a690bb479a2~mv2.jpg/v1/fill/w_980%2Ch_834%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Abomey.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Palais royaux d’Abomey : parcourez cours et salles avec un guide\nMusée historique : objets royaux et bas-reliefs qui racontent le règne des rois\nEspaces patrimoniaux : prolongez la visite selon le temps disponible",
+    "theme": "memoire",
+    "title": "Sur les traces du Danxomè",
+    "category": "ROYAUTÉ · HISTOIRE · PATRIMOINE",
+    "duration": "Environ 3 h",
+    "priceFrom": true,
+    "priceValue": "15000",
+    "description": "Abomey fut la capitale d’un royaume puissant. Dans ses palais royaux, inscrits au patrimoine mondial de l’UNESCO, chaque salle, chaque bas-relief et chaque objet évoque un roi, une bataille ou une règle du royaume. Avec votre guide, l’histoire du Danxomè cesse d’être une leçon : elle prend corps sous vos yeux.",
+    "destination": "Abomey",
+    "shortDescription": "Les palais royaux d’Abomey, patrimoine mondial de l’UNESCO : l’épopée des rois du Danxomè."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Royal palaces of Abomey: explore courtyards and rooms with a guide\nHistorical museum: royal objects and bas-reliefs that tell the story of the kings’ reigns\nHeritage sites: extend the visit depending on the time available",
+    "title": "In the footsteps of Dahomey",
+    "category": "ROYALTY · HISTORY · HERITAGE",
+    "duration": "About 3 h",
+    "description": "Abomey was the capital of a powerful kingdom. In its royal palaces, a UNESCO World Heritage site, every room, bas-relief and object evokes a king, a battle or a rule of the realm. With your guide, the history of Dahomey stops being a lesson: it comes alive before your eyes.",
+    "shortDescription": "The royal palaces of Abomey, a UNESCO World Heritage site: the epic of the kings of Dahomey."
+   },
+   "sort": 4
+  },
+  {
+   "kind": "sejour",
+   "slug": "sx",
+   "fr": {
+    "days": "",
+    "name": "Séjour sur mesure",
+    "route": "Programme construit avec vous",
+    "summary": "Plus long, plus court, en famille ou en groupe : dites-nous la durée et vos envies."
+   },
+   "en": {
+    "name": "Custom stay",
+    "route": "Itinerary built with you",
+    "summary": "Longer, shorter, with family or a group: tell us the length and your wishes."
+   },
+   "sort": 4
+  },
+  {
+   "kind": "partner",
+   "slug": "legendaire-restaurant",
+   "fr": {
+    "city": "Porto-Novo",
+    "name": "Légendaire",
+    "ptype": "resto",
+    "description": "Restaurant partenaire à Porto-Novo."
+   },
+   "en": {
+    "description": "Partner restaurant in Porto-Novo."
+   },
+   "sort": 4
+  },
+  {
+   "kind": "circuit",
+   "slug": "amazone-atlantique",
+   "fr": {
+    "img": "https://static.wixstatic.com/media/c5c03e_897f23293baa4257b8ea0655fdacddad~mv2.jpg/v1/fill/w_1600%2Ch_1200%2Cal_c%2Cq_90/AFRIKAFUN%20RAtio.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Monument de l’Amazone : hommage aux guerrières du Danxomè\nMur de graffiti : les fresques des artistes de la ville\nNouveau marché de Ganhi : étals, couleurs et ambiance\nMarché Dantokpa : plongez avec votre guide dans l’un des plus grands marchés d’Afrique de l’Ouest\nÉtoile Rouge : arrêt devant ce monument emblématique de la ville\nPlace Bio Guéra : promenade et photos\nErevan : passage au supermarché Erevan",
+    "theme": "ville",
+    "title": "Cotonou, entre Amazone et Atlantique",
+    "category": "VILLE · ART · ATLANTIQUE",
+    "duration": "2 à 3 h",
+    "priceFrom": true,
+    "priceValue": "15000",
+    "description": "Cotonou, c’est le Bénin à pleine vitesse : des monuments, des marchés, des motos, des artistes. En une journée, vous apprenez à lire la ville et à la goûter : du Monument de l’Amazone aux fresques du mur de graffiti, des étals de Ganhi à l’énergie de Dantokpa, jusqu’à la place Bio Guéra. Déjeuner et trajets compris.",
+    "destination": "Cotonou",
+    "shortDescription": "Cotonou en une journée : Amazone, graffitis, marchés, places emblématiques et cuisine locale."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Amazon Monument: a tribute to the warrior women of Dahomey\nGraffiti wall: the murals of the city’s artists\nNew Ganhi market: stalls, color and atmosphere\nDantokpa market: dive in with your guide into one of the largest markets in West Africa\nÉtoile Rouge: a stop at this emblematic landmark of the city\nBio Guéra square: a walk and photos\nErevan: a stop at the Erevan supermarket",
+    "title": "Cotonou, between Amazon and Atlantic",
+    "category": "CITY · ART · ATLANTIC",
+    "duration": "2 to 3 h",
+    "description": "Cotonou is Benin at full speed: monuments, markets, motorbikes, artists. In one day, you learn to read the city and to taste it: from the Amazon Monument to the murals of the graffiti wall, from the stalls of Ganhi to the energy of Dantokpa, all the way to Bio Guéra square. Lunch and transfers included.",
+    "shortDescription": "Cotonou in a day: the Amazon, graffiti, markets, iconic squares and local cuisine."
+   },
+   "sort": 5
+  },
+  {
+   "kind": "partner",
+   "slug": "suma-vegan-restaurant",
+   "fr": {
+    "city": "Porto-Novo",
+    "link": "",
+    "name": "Suma Vegan restaurant",
+    "ptype": "resto",
+    "description": "Cuisine béninoise 100 % végane, avec terrasse. Ouvert tous les jours de 8 h à 22 h. Tél. +229 97 14 92 55."
+   },
+   "en": {
+    "description": "100% vegan Beninese cuisine with outdoor seating. Open daily 8 am to 10 pm. Tel. +229 97 14 92 55."
+   },
+   "sort": 5
+  },
+  {
+   "kind": "circuit",
+   "slug": "fleuve-ocean",
+   "fr": {
+    "img": "https://static.wixstatic.com/media/c5c03e_f25e6d0a042b41129d6cb6c72d794213~mv2.jpg/v1/fill/w_980%2Ch_1097%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/GRAND_POPO.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Bouche du Roy : le point exact où le fleuve rencontre l’océan\nMangroves : naviguez en barque entre les palétuviers, selon les conditions\nVillages de pêcheurs : rencontrez les habitants et voyez comment le poisson est préparé\nSanctuaires de l’eau : visite guidée et sens des offrandes\nPrêtres : échange, selon leur disponibilité\nLittoral : marche sur la plage avant de repartir",
+    "theme": "eau",
+    "title": "Grand-Popo : le fleuve, l’océan et les divinités de l’eau",
+    "category": "MONO · MANGROVES · DIVINITÉS DE L’EAU",
+    "duration": "Environ 5 h",
+    "priceFrom": true,
+    "priceValue": "15000",
+    "description": "À Grand-Popo, le fleuve Mono achève sa course dans l’Atlantique, et l’eau est sacrée. Vous le suivez en barque entre les mangroves, vous partagez un moment avec les villages de pêcheurs, puis vous allez à la rencontre des divinités de l’eau, de leurs sanctuaires et de leurs rites. Vous terminez par une marche au bord de l’océan. Une journée d’eau, de spiritualité et de grand air.",
+    "destination": "Grand-Popo",
+    "shortDescription": "Mangroves, villages de pêcheurs, Bouche du Roy et sanctuaires de l’eau : Grand-Popo, là où le Mono rejoint l’Atlantique."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Bouche du Roy: the very point where the river meets the ocean\nMangroves: sail between the mangrove trees, depending on conditions\nFishing villages: meet the villagers and see how fish is prepared\nWater shrines: guided visit and the meaning of the offerings\nPriests: a conversation, depending on their availability\nCoastline: a walk on the beach before heading back",
+    "title": "Grand-Popo: the river, the ocean and the water deities",
+    "category": "MONO · MANGROVES · WATER DEITIES",
+    "duration": "About 5 h",
+    "description": "At Grand-Popo, the Mono River ends its journey in the Atlantic, and the water is sacred. You follow it by boat between the mangroves, spend time in the fishing villages, then meet the water deities, their shrines and their rites. You finish with a walk along the ocean shore. A day of water, spirituality and fresh air.",
+    "shortDescription": "Mangroves, fishing villages, Bouche du Roy and water shrines: Grand-Popo, where the Mono meets the Atlantic."
+   },
+   "sort": 6
+  },
+  {
+   "kind": "circuit",
+   "slug": "aguegues",
+   "fr": {
+    "img": "https://lyynaepphjrszkpcytgl.supabase.co/storage/v1/object/public/afa-public-media/site/df1c9837-d41f-48de-8baa-f7aff2f171ec.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Fleuve Ouémè : découvrez le plus long fleuve du Bénin\nCommunauté : rencontrez les habitants et partagez leur vie au bord de l’eau\nCrue : comprenez comment la communauté s’adapte quand l’eau monte",
+    "theme": "eau",
+    "title": "Les Aguégués : la vie au rythme de l’Ouémè",
+    "category": "FLEUVE · COMMUNAUTÉ · CRUE",
+    "duration": "À définir",
+    "priceFrom": "true",
+    "priceValue": 15000,
+    "description": "Aux Aguégués, c’est l’eau qui décide du calendrier. L’Ouémè, plus long fleuve du Bénin, façonne ici les maisons, les déplacements et le travail. Quand il monte, la communauté s’adapte, et vous découvrez comment, avec un guide qui connaît l’intérieur de la commune. Un voyage hors des sentiers battus. Le programme détaillé est confirmé avec notre équipe à la réservation.",
+    "destination": "Les Aguégués",
+    "shortDescription": "Sur le fleuve Ouémè, partez à la rencontre d’une communauté qui vit au rythme des crues."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Ouémè River: discover the longest river in Benin\nCommunity: meet the residents and share their life by the water\nFloods: understand how the community adapts when the water rises",
+    "title": "The Aguégués: life at the rhythm of the Ouémè",
+    "category": "RIVER · COMMUNITY · FLOODS",
+    "duration": "To be defined",
+    "description": "In the Aguégués, the water sets the calendar. The Ouémè, Benin’s longest river, shapes homes, travel and work here. When it rises, the community adapts, and you discover how, with a guide who knows the inner commune. A journey off the beaten track. The detailed program is confirmed with our team when you book.",
+    "shortDescription": "On the Ouémè River, meet a community that lives to the rhythm of the floods."
+   },
+   "sort": 7
+  },
+  {
+   "kind": "circuit",
+   "slug": "dangbo",
+   "fr": {
+    "img": "https://lyynaepphjrszkpcytgl.supabase.co/storage/v1/object/public/afa-public-media/site/54529002-0a03-4203-8a59-6e3c49ac4070.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Poterie de Dangbo : l’origine de cet artisanat, puis essayez à votre tour\nHêtin Sota : découvrez son eau chaude",
+    "theme": "eau",
+    "title": "Dangbo : poterie et eau chaude",
+    "category": "POTERIE · EAU CHAUDE · TRADITION",
+    "duration": "À définir",
+    "priceFrom": "true",
+    "priceUnit": "group",
+    "priceValue": 15000,
+    "description": "Dangbo est connue pour sa poterie. Vous découvrez l’origine de cet artisanat, puis vous mettez les mains dans l’argile pour essayer à votre tour. La journée se poursuit à Hêtin Sota, pour découvrir son eau chaude. Le programme détaillé est confirmé avec notre équipe à la réservation.",
+    "destination": "Dangbo",
+    "shortDescription": "Dangbo, terre de poterie : essayez l’argile, puis découvrez l’eau chaude de Hêtin Sota."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Dangbo pottery: the origin of this craft, then try it yourself\nHêtin Sota: discover its hot springs",
+    "title": "Dangbo: pottery and hot springs",
+    "category": "POTTERY · HOT SPRINGS · TRADITION",
+    "duration": "To be defined",
+    "description": "Dangbo is known for its pottery. You discover the origin of this craft, then get your hands into the clay and try it yourself. The day continues at Hêtin Sota, to discover its hot springs. The detailed program is confirmed with our team when you book.",
+    "shortDescription": "Dangbo, land of pottery: try the clay, then discover the hot springs of Hêtin Sota."
+   },
+   "sort": 8
+  },
+  {
+   "kind": "circuit",
+   "slug": "egungun",
+   "fr": {
+    "img": "img/photos/egungun-danse.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Praticiens : échangez avec ceux qui transmettent la tradition\nSortie des Egungun : assistez à la cérémonie, dans le respect des règles",
+    "theme": "vodun",
+    "title": "La vénération des ancêtres",
+    "category": "VODUN · MASQUES · ANCÊTRES",
+    "duration": "Environ 3 h",
+    "priceFrom": false,
+    "priceValue": "50000",
+    "description": "Quand les Egungun paraissent, ce sont les ancêtres qui reviennent parmi les vivants. Leurs sorties obéissent à des règles précises. Accompagné de praticiens de la tradition, vous assistez à la cérémonie dans le respect des usages et vous comprenez ce qu’elle signifie pour la communauté.",
+    "destination": "Egungun",
+    "shortDescription": "Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Practitioners: talk with those who pass on the tradition\nEgungun outing: attend the ceremony, respecting the rules",
+    "title": "Veneration of the ancestors",
+    "category": "VODUN · MASKS · ANCESTORS",
+    "duration": "About 3 h",
+    "description": "When the Egungun appear, the ancestors return among the living. Their outings follow precise rules. Accompanied by practitioners of the tradition, you attend the ceremony with respect for custom and understand what it means for the community.",
+    "destination": "Egungun",
+    "shortDescription": "The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition."
+   },
+   "sort": 21
+  },
+  {
+   "kind": "circuit",
+   "slug": "vodun-gardiens",
+   "fr": {
+    "img": "img/photos/portonovo-zangbeto.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Couvents et lieux de culte : approche respectueuse, avec l’accord des responsables, sans y pénétrer\nPraticiens : échangez avec ceux qui transmettent la tradition\nSortie du Zangbeto : selon le calendrier, dans le respect des règles\nMusée Honmè : replacez ce culte dans l’histoire de Porto-Novo",
+    "theme": "vodun",
+    "title": "Le gardien de la nuit",
+    "category": "VODUN · MASQUES · GARDIEN DE LA NUIT",
+    "duration": "Environ 3 h",
+    "priceFrom": false,
+    "priceValue": "60000",
+    "description": "Quand la nuit tombe, elle appartient au Zangbeto. Gardien de la communauté, il sort selon des règles précises. Avec des praticiens de la tradition, vous assistez à sa sortie et vous comprenez le rôle qu’il tient dans la vie de la cité.",
+    "destination": "Zangbeto",
+    "shortDescription": "Zangbeto, le gardien de la nuit : assistez à sa sortie et comprenez sa place dans la cité."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Convents and places of worship: a respectful approach, with the leaders’ permission, without entering\nPractitioners: talk with those who pass on the tradition\nZangbeto outing: depending on the calendar, respecting the rules\nHonmè Museum: place this cult in the history of Porto-Novo",
+    "title": "The guardian of the night",
+    "category": "VODUN · MASKS · GUARDIAN OF THE NIGHT",
+    "duration": "About 3 h",
+    "description": "When night falls, it belongs to the Zangbeto. Guardian of the community, it comes out according to precise rules. With practitioners of the tradition, you attend its outing and understand the role it plays in the life of the city.",
+    "destination": "Zangbeto",
+    "shortDescription": "Zangbeto, the guardian of the night: attend its outing and understand its place in the city."
+   },
+   "sort": 21
+  },
+  {
+   "kind": "circuit",
+   "slug": "guelede",
+   "fr": {
+    "img": "",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Couvents et lieux de culte : approche respectueuse, avec l’accord des responsables, sans y pénétrer\nPraticiens : échangez avec ceux qui transmettent la tradition\nPerformance Guèlèdè : selon le calendrier, dans le respect des règles\nMusée Honmè : replacez ce culte dans l’histoire de Porto-Novo",
+    "theme": "vodun",
+    "title": "Le masque qui symbolise la femme dans la tradition",
+    "category": "VODUN · MASQUES · DANSE",
+    "duration": "Environ 3 h",
+    "priceFrom": false,
+    "priceValue": "60000",
+    "description": "La danse Guèlèdè rend hommage aux mères et à leur pouvoir. Avec des praticiens de la tradition, vous assistez à une performance de masques dansés et vous comprenez la place de ce culte dans la vie de la cité.",
+    "destination": "Guèlèdè",
+    "shortDescription": "Guèlèdè, la danse des masques qui honore les mères : assistez à une performance et comprenez son sens."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Convents and places of worship: a respectful approach, with the leaders’ permission, without entering\nPractitioners: talk with those who pass on the tradition\nGuèlèdè performance: depending on the calendar, respecting the rules\nHonmè Museum: place this cult in the history of Porto-Novo",
+    "title": "The mask that symbolizes women in tradition",
+    "category": "VODUN · MASKS · DANCE",
+    "duration": "About 3 h",
+    "description": "The Guèlèdè dance pays tribute to mothers and their power. With practitioners of the tradition, you attend a performance of dancing masks and understand the place of this cult in the life of the city.",
+    "destination": "Guèlèdè",
+    "shortDescription": "Guèlèdè, the mask dance that honors mothers: attend a performance and understand its meaning."
+   },
+   "sort": 22
+  },
+  {
+   "kind": "circuit",
+   "slug": "ketou",
+   "fr": {
+    "img": "",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Ville et sites : sélection confirmée avec notre équipe",
+    "theme": "memoire",
+    "title": "Kétou, la cité des Aláké",
+    "category": "ROYAUTÉ · YORUBA · PATRIMOINE",
+    "duration": "À définir",
+    "priceFrom": true,
+    "priceValue": "20000",
+    "description": "Kétou est une ancienne cité royale yoruba, aux portes du Nigeria. Vous y découvrez son histoire, son palais et la vie de la ville, racontés par un guide du pays. Le programme détaillé est confirmé avec notre équipe à la réservation.",
+    "destination": "Kétou",
+    "shortDescription": "Kétou, ancienne cité royale yoruba : histoire, palais et traditions, aux portes du Nigeria."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Town and sites: selection confirmed with our team",
+    "title": "Kétou, the city of the Aláké",
+    "category": "ROYALTY · YORUBA · HERITAGE",
+    "duration": "To be defined",
+    "description": "Kétou is a former Yoruba royal city, at the gateway to Nigeria. You discover its history, its palace and the life of the town, told by a local guide. The detailed program is confirmed with our team when you book.",
+    "shortDescription": "Kétou, a former Yoruba royal city: history, palace and traditions, at the gateway to Nigeria."
+   },
+   "sort": 30
+  },
+  {
+   "kind": "circuit",
+   "slug": "pobe",
+   "fr": {
+    "img": "",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Ville et sites : sélection confirmée avec notre équipe",
+    "theme": "ville",
+    "title": "Pobè, au cœur du plateau",
+    "category": "PLATEAU · VILLAGES · NATURE",
+    "duration": "À définir",
+    "priceFrom": true,
+    "priceValue": "20000",
+    "description": "Pobè est une ville du plateau, entre Porto-Novo et la frontière nigériane. Avec un guide, vous découvrez la ville, ses environs et le rythme de vie du plateau. Le programme détaillé est confirmé avec notre équipe à la réservation.",
+    "destination": "Pobè",
+    "shortDescription": "Pobè : la ville, ses environs et la vie du plateau, avec un guide."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Town and sites: selection confirmed with our team",
+    "title": "Pobè, in the heart of the plateau",
+    "category": "PLATEAU · VILLAGES · NATURE",
+    "duration": "To be defined",
+    "description": "Pobè is a plateau town between Porto-Novo and the Nigerian border. With a guide, you discover the town, its surroundings and the rhythm of life on the plateau. The detailed program is confirmed with our team when you book.",
+    "shortDescription": "Pobè: the town, its surroundings and plateau life, with a guide."
+   },
+   "sort": 31
+  },
+  {
+   "kind": "circuit",
+   "slug": "sakete",
+   "fr": {
+    "img": "",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Ville et sites : sélection confirmée avec notre équipe",
+    "theme": "ville",
+    "title": "Sakété, ville du plateau",
+    "category": "PLATEAU · VILLE · RENCONTRES",
+    "duration": "À définir",
+    "priceValue": "15000",
+    "description": "Sakété est une ville du plateau, proche de Pobè et de Kétou. Un guide vous la fait découvrir à travers ses rues et ses habitants. Le programme détaillé est confirmé avec notre équipe à la réservation.",
+    "destination": "Sakété",
+    "shortDescription": "Sakété : la ville et ses habitants, au cœur du plateau."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Town and sites: selection confirmed with our team",
+    "title": "Sakété, a plateau town",
+    "category": "PLATEAU · TOWN · ENCOUNTERS",
+    "duration": "To be defined",
+    "description": "Sakété is a plateau town, close to Pobè and Kétou. A guide shows you around through its streets and its people. The detailed program is confirmed with our team when you book.",
+    "shortDescription": "Sakété: the town and its people, in the heart of the plateau."
+   },
+   "sort": 32
+  }
+ ],
+ "reviews": [
+  {
+   "display_name": "Leooo",
+   "country": null,
+   "rating": 5,
+   "body": "C’était excellent",
+   "published_at": "2026-11-22T08:06:16.548+00:00"
+  },
+  {
+   "display_name": "Jean Dupont",
+   "country": null,
+   "rating": 5,
+   "body": "Très magnifique cette équipe.",
+   "published_at": "2026-11-22T08:06:11.38+00:00"
+  }
+ ]
+}

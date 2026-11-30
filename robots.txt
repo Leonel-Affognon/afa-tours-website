@@ -1,5 +1,31 @@
+# AFA Tours — tous les moteurs de recherche et assistants IA sont les bienvenus.
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /proposition.html
+
+# Assistants IA (ChatGPT, Claude, Gemini, Perplexity…) : accès autorisé au contenu public
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://leonel-affognon.github.io/afa-tours-website/sitemap.xml
