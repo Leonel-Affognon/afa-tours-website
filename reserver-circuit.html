@@ -61,6 +61,7 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;flex:none;margin:0
 <body>
 <style>.opt.card{display:flex;gap:12px;align-items:center;padding:10px;overflow:hidden;border-radius:14px}.cimg{flex:0 0 96px;width:96px;min-height:72px;background:#e9e0d4;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute);text-align:center;padding:4px;box-sizing:border-box;overflow:hidden}.cimg img{display:block;width:100%;height:auto}.opt.card .t{flex:1;min-width:0}</style>
 <div class="app" id="app"></div>
+<script src="afa-i18n.js"></script>
 <script>
 /* Réserver un circuit : parcours court (4 étapes) distinct du Composer séjour sur mesure.
    Reçoit les circuits du site (afa-data), renvoie la demande (afa-plan). */
@@ -78,12 +79,12 @@ let PARTNERS={restos:[],hotels:[],veh:[]};
 const app=()=>document.getElementById('app');
 const pax=()=>S.adults+S.kids;
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const fdt=v=>{if(!v)return'';const p=v.split('-');return (+p[2])+' '+MOIS[+p[1]-1]+' '+p[0]};
-const money=n=>Math.round(n).toLocaleString('fr-FR')+' FCFA';
+const fdt=v=>{if(!v)return'';const p=v.split('-');if(AFA_LANG()==='en')return new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});return (+p[2])+' '+MOIS[+p[1]-1]+' '+p[0]};
+const money=n=>Math.round(n).toLocaleString(AFA_LOC())+' FCFA';
 let RATES={EUR:1},MRG=1.07,PRESET=null,CURSEL='XOF';
 /* Même règle que le site : 1 € = 655,957 FCFA, taux 24 h, marge 7 %, arrondi à l'unité supérieure */
 const fxOf=(n,c)=>RATES[c]?Math.ceil(n/655.957*RATES[c]*MRG):null;
-const money3=n=>{const cs=[CURSEL].concat(['XOF','USD','EUR'].filter(c=>c!==CURSEL));return cs.map(c=>c==='XOF'?money(n):(v=>v===null?null:'≈ '+v.toLocaleString('fr-FR')+(c==='EUR'?' €':' $'))(fxOf(n,c))).filter(Boolean).join(' · ')};
+const money3=n=>{const cs=[CURSEL].concat(['XOF','USD','EUR'].filter(c=>c!==CURSEL));return cs.map(c=>c==='XOF'?money(n):(v=>v===null?null:'≈ '+v.toLocaleString(AFA_LOC())+(c==='EUR'?' €':' $'))(fxOf(n,c))).filter(Boolean).join(' · ')};
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cOf=id=>CIRC.find(c=>c.id===id);
 const priceTxt=c=>!c.p?'Sur devis':money3(c.p)+(c.unit==='groupe'?' / groupe':' / pers.')+(c.from?' (à partir de)':'');
@@ -200,7 +201,7 @@ app().addEventListener('click',e=>{
  if(a==='send'){
   if(!S.nm||(S.w||'').trim().length<3||(S.e||'').trim().length<3){document.getElementById('err').textContent='Renseignez votre nom, votre WhatsApp et votre e-mail.';return}
   t.disabled=true;t.textContent='Envoi…';
-  try{parent.postMessage({type:'afa-plan',kind:'circuit',plan:buildPlan(),pax:pax(),label:'Réservation circuit',contact:{nm:S.nm,nat:S.nat,w:S.w,e:S.e,nt:S.dietNote,pay:S.pay}},'*')}catch(err){}
+  try{parent.postMessage({type:'afa-plan',kind:'circuit',plan:AFA_PLAN(buildPlan()),pax:pax(),label:AFA_T('Réservation circuit'),contact:{nm:S.nm,nat:S.nat,w:S.w,e:S.e,nt:S.dietNote,pay:S.pay}},'*')}catch(err){}
   return}
 });
 app().addEventListener('input',e=>{

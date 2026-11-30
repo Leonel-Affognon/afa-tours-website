@@ -20,7 +20,7 @@ const html=`<dialog class="hubd" id="hubDlg" aria-labelledby="hubT"><button clas
 </div></dialog>`;
 const js=`(function(){
 var d=document.getElementById('hubDlg');if(!d)return;var hubPick=null;
-var EN={t:'What would you like to book?',p:'Choose the option that suits you: you can complete your request afterwards.',c1:'A tour',d1:'Choose one or several visits and book them',c2:'Request my stay',d2:'A prepared stay, to complete with other visits if you wish',c3:'Build my custom stay',d3:'Choose your days, visits and meals',c4:'Hotels, transport, drivers',d4:'Our partners, booked separately'};
+var EN={t:'What would you like to book?',p:'Choose the option that suits you: you can add details to your request afterward.',c1:'A tour',d1:'Choose one or several visits and book them',c2:'Request my stay',d2:'A prepared stay, to complete with other visits if you wish',c3:'Build my custom stay',d3:'Choose your days, visits and meals',c4:'Hotels, transport, drivers',d4:'Our partners, booked separately'};
 function hubLang(){var en=document.documentElement.lang==='en';d.querySelectorAll('[data-hi]').forEach(function(x){var k=x.getAttribute('data-hi');if(!x.dataset.fr)x.dataset.fr=x.textContent;x.textContent=en?EN[k]:x.dataset.fr});hubSum()}
 function hubSum(){var el=document.getElementById('hubSel');if(!el)return;var it=(typeof window.__SEL_ITEMS==='function'?window.__SEL_ITEMS():[]);var en=document.documentElement.lang==='en';if(!it.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML='<b>'+(en?'Your selection':'Votre sélection')+'</b><ul>'+it.map(function(x){return '<li>'+escx(x.name)+'</li>'}).join('')+'</ul>'}
 function addSej(id){try{if(typeof __ENG_SET==='function'&&typeof __ENG_SEL==='function'){var c=__ENG_SEL();if(c.indexOf('sj'+id)<0)__ENG_SET(c.concat(['sj'+id]))}}catch(err){}}
@@ -33,7 +33,7 @@ function vdPick(){
  var en=document.documentElement.lang==='en',k=en?'en':'fr';
  if(origHG===null){origHG=g.innerHTML;origT=h.textContent}
  g.innerHTML=VD.opts.map(function(o,i){return '<button class="hc" type="button" data-vdpick="'+i+'"><div><b>'+escx(o.n[k]||o.n.fr)+'</b><span>'+escx(o.d[k]||o.d.fr||'')+' · '+Number(o.p||0).toLocaleString('fr-FR')+' FCFA</span></div></button>'}).join('');
- h.textContent=en?'Choose your Vodun Days formula':'Choisissez votre formule Vodun Days';
+ try{hubLang()}catch(e){}h.textContent=en?'Choose your Vodun Days package':'Choisissez votre formule Vodun Days';
  d.showModal();return true;
 }
 function vdRestore(){var g=d.querySelector('.hg'),h=d.querySelector('#hubT');if(origHG!==null&&g){g.innerHTML=origHG;origHG=null}if(origT!==null&&h){h.textContent=origT;origT=null}}
@@ -43,7 +43,7 @@ d.addEventListener('click',function(e){var v=e.target.closest('[data-vdpick]');i
  try{if(typeof __ENG_SET==='function'){var cur=(__ENG_SEL&&__ENG_SEL())||[];__ENG_SET(cur.filter(function(x){return x.indexOf('vd')!==0}).concat(['vd'+i]))}}catch(err){}
  d.close();var c=document.getElementById('circuits');if(c)c.scrollIntoView({behavior:'smooth'});
 });
-var REL={'Réserver ce circuit':'Réserver','Réserver un circuit':'Réserver','Composer un séjour':'Séjour sur mesure','Composer mon séjour sur mesure':'Séjour sur mesure','Demander un devis':'Demander mon séjour','Book this tour':'Book','Book a tour':'Book','Build a stay':'Custom stay','Build my custom stay':'Custom stay','Request a quote':'Request my stay','Réserver ce séjour':'Ajouter au panier','Book this stay':'Add to basket'};
+var REL={'Réserver ce circuit':'Réserver','Réserver un circuit':'Réserver','Composer un séjour':'Séjour sur mesure','Composer mon séjour sur mesure':'Séjour sur mesure','Demander un devis':'Demander mon séjour','Book this tour':'Book','Book a tour':'Book','Build a stay':'Custom stay','Build my custom stay':'Custom stay','Request a quote':'Request my stay','Réserver ce séjour':'Ajouter au panier','Book this stay':'Add to cart'};
 function relabel(){document.querySelectorAll('button,a').forEach(function(b){if(b.closest('dialog[open]'))return;var t=(b.textContent||'').trim();if(REL[t]&&b.children.length===0)b.textContent=REL[t]})}
 var RULES=[['#approche','a,button',/^(Plan my stay|Request my stay|Planifier mon séjour|Demander mon séjour)$/i],['#devis','a,button',/^(Book my trip|Réserver mon voyage)$/i],['#partenaires','a,button',/^(Book|Réserver)$/i],['section.hero','a',/^(Request my stay|Demander mon séjour)$/i]];
 function hide(){RULES.forEach(function(r){var sec=document.querySelector(r[0]);if(!sec)return;sec.querySelectorAll(r[1]).forEach(function(el){if(r[2].test((el.textContent||'').trim())){el.style.display='none';el.setAttribute('data-ess','hidden')}})})}

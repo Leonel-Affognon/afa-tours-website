@@ -60,6 +60,7 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;flex:none;margin:0
 </head>
 <body>
 <div class="app" id="app"></div>
+<script src="afa-i18n.js"></script>
 <script>
 /* ==========================================================
    DONNÉES
@@ -108,16 +109,16 @@ function addSaved(ids){
    ========================================================== */
 const app=()=>document.getElementById('app');
 const pax=()=>S.adults+S.kids;
-const money=n=>Math.round(n).toLocaleString('fr-FR')+' FCFA';
-const money3=n=>{const cs=[CURSEL].concat(['XOF','USD','EUR'].filter(c=>c!==CURSEL));const f={XOF:()=>money(n),USD:()=>'≈ '+Math.round(n/USD_XOF).toLocaleString('fr-FR')+' $',EUR:()=>'≈ '+Math.round(n/EUR_XOF).toLocaleString('fr-FR')+' €'};return cs.map(c=>f[c]()).join(' · ')};
+const money=n=>Math.round(n).toLocaleString(AFA_LOC())+' FCFA';
+const money3=n=>{const cs=[CURSEL].concat(['XOF','USD','EUR'].filter(c=>c!==CURSEL));const f={XOF:()=>money(n),USD:()=>'≈ '+Math.round(n/USD_XOF).toLocaleString(AFA_LOC())+' $',EUR:()=>'≈ '+Math.round(n/EUR_XOF).toLocaleString(AFA_LOC())+' €'};return cs.map(c=>f[c]()).join(' · ')};
 const toH=s=>{const p=String(s||'08:00').split(':');return (+p[0])+(+p[1]||0)/60};
 /* Heure affichée sur 24 h, de 00:00 à 23:59. Au-delà de minuit : « (lendemain) ». */
 const clock=t=>{const m=Math.round(t*60),H=Math.floor(m/60)%24,M=m%60;return ('0'+H).slice(-2)+':'+('0'+M).slice(-2)+(t>=24?' (lendemain)':'')};
 /* Durée : 1h, 1h 30, 6h 30, 45 min */
 const fmtH=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);if(!H)return m+' min';return H+'h'+(m?' '+('0'+m).slice(-2):'')};
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const fdt=v=>{if(!v)return'';const p=v.split('-');return (+p[2])+' '+MOIS[+p[1]-1]+' '+p[0]};
-const dateOf=i=>{if(!S.start)return'Jour '+(i+1);const t=new Date(S.start+'T12:00:00');t.setDate(t.getDate()+i);return t.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+const fdt=v=>{if(!v)return'';const p=v.split('-');if(AFA_LANG()==='en')return new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});return (+p[2])+' '+MOIS[+p[1]-1]+' '+p[0]};
+const dateOf=i=>{if(!S.start)return'Jour '+(i+1);const t=new Date(S.start+'T12:00:00');t.setDate(t.getDate()+i);return t.toLocaleDateString(AFA_LOC(),{weekday:'short',day:'numeric',month:'short'})};
 const cOf=id=>CIRC.find(c=>c.id===id), hOf=id=>HOT.find(h=>h.id===id), rOf=id=>RES.find(r=>r.id===id);
 const partnersIn=(list,z)=>list.filter(x=>x.z===z);
 const stopZone=s=>s.kind==='circ'?cOf(s.ref).z:s.zone;
@@ -516,7 +517,7 @@ app().addEventListener('click',e=>{
  if(a==='rmstop'){S.D[i].stops.splice(k,1);if(S.panel&&S.panel.i===i&&S.panel.k===k)S.panel=null;render();return}
  if(a==='nightClear'){S.D[i].night={mode:'none',hotel:'',zone:'',own:{name:'',addr:''},roomType:0,rooms:1,beds:1,twin:false,bf:false};render();return}
  if(a==='delveh'){S.D[i].veh.splice(v,1);render();return}
- if(a==='send'){if(errCount())return;if(!S.nm||(S.w||'').trim().length<3||(S.e||'').trim().length<3){document.getElementById('err').textContent='Renseignez votre nom, votre WhatsApp et votre e-mail.';return}t.disabled=true;t.textContent='Envoi…';try{parent.postMessage({type:'afa-plan',plan:buildPlan(),pax:pax(),contact:{nm:S.nm,nat:S.nat,w:S.w,e:S.e,nt:S.dietNote,pay:S.pay}},'*')}catch(err){}return}
+ if(a==='send'){if(errCount())return;if(!S.nm||(S.w||'').trim().length<3||(S.e||'').trim().length<3){document.getElementById('err').textContent='Renseignez votre nom, votre WhatsApp et votre e-mail.';return}t.disabled=true;t.textContent='Envoi…';try{parent.postMessage({type:'afa-plan',plan:AFA_PLAN(buildPlan()),label:AFA_T('Séjour sur mesure'),pax:pax(),contact:{nm:S.nm,nat:S.nat,w:S.w,e:S.e,nt:S.dietNote,pay:S.pay}},'*')}catch(err){}return}
  if(a==='mybk'){try{parent.postMessage({type:'afa-mybk'},'*')}catch(err){}return}
  if(a==='close'){closeBooking();return}
  if(a==='reopen'){S.closed=false;S.done=false;S.step=1;S.panel=null;render();return}

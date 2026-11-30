@@ -140,6 +140,7 @@ label.f{display:block;font:700 .9rem Arial,sans-serif;margin:10px 0 4px}
   </div>
 </div>
 
+<script src="afa-i18n.js"></script>
 <script>
 (function(){
   var PEG = 655.957;          // FCFA pour 1 €
@@ -293,8 +294,8 @@ label.f{display:block;font:700 .9rem Arial,sans-serif;margin:10px 0 4px}
       e: document.getElementById('em').value.trim()
     };
     document.getElementById('send').disabled = true;
-    parent.postMessage({type:'afa-request', text: buildText(), arrival: frDate(document.getElementById('arr').value),
-      pax: document.getElementById('ad').value+' adulte(s), '+(document.getElementById('en').value||'0')+' enfant(s)',
+    parent.postMessage({type:'afa-request', text: AFA_TXT(buildText()), lang: AFA_LANG(), arrival: frDate(document.getElementById('arr').value),
+      pax: AFA_T(document.getElementById('ad').value+' adulte(s), '+(document.getElementById('en').value||'0')+' enfant(s)'),
       contact: contact}, '*');
   });
 
