@@ -358,6 +358,8 @@ function T0(s){
  return pre+lead+o+post;
 }
 window.AFA_LANG=lang;
+/* Dans le site, la fenêtre a déjà son bouton de fermeture (le rond orange) : on masque le « × » de la page pour n’en garder qu’un. */
+try{if(window.parent&&window.parent!==window){var st=document.createElement('style');st.textContent='button.x[data-a=close],#x.xc{display:none!important}';(document.head||document.documentElement).appendChild(st)}}catch(e){}
 window.AFA_LOC=function(){return lang()==='en'?'en-US':'fr-FR'};
 window.AFA_T=function(s){return lang()==='en'?T(s):s};
 /* Message envoyé à l’équipe / WhatsApp : traduit ligne par ligne */
