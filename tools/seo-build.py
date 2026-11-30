@@ -132,6 +132,10 @@ for k in ITEMS:
     ITEMS[k].sort(key=lambda r: r.get("sort") or 0)
 REVIEWS = D.get("reviews") or []
 MANIFEST = json.load(open(os.path.join(ROOT, "img", "opt", "manifest.json")))
+try:
+    REMOTE = json.load(open(os.path.join(ROOT, "img", "opt", "r", "manifest.json")))
+except Exception:
+    REMOTE = {}
 
 def f(r, lang, key):
     """Champ traduit, avec repli sur le français."""
@@ -188,6 +192,14 @@ def img_tag(src, alt, prefix, sizes, eager=False, cls=""):
         return ""
     key = src.split("?")[0]
     load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    # Téléphones : le navigateur multiplie par la densité réelle (3 sur iPhone) ; 67vw ≈ densité
+    # plafonnée à 2, comme sur le reste du site (photo nette, deux fois moins lourde).
+    sizes = re.sub(r"\(max-width: (\d+)px\) 100vw", r"(max-width: \1px) 67vw", sizes)
+    rm = REMOTE.get(key)
+    if rm:  # photo envoyée depuis l'admin : versions légères du site
+        srcset = ", ".join(f"{prefix}img/opt/r/{rm['id']}-{w}.webp {min(w, rm['w'])}w" for w in rm["v"])
+        return (f'<img class="{cls}" src="{prefix}img/opt/r/{rm["id"]}-{rm["v"][0]}.webp" srcset="{srcset}" sizes="{sizes}" alt="{E(alt)}" '
+                f'width="{rm["w"]}" height="{rm["h"]}" decoding="async"{load}>')
     if key in MANIFEST:
         m = MANIFEST[key]
         name = key.split("/")[-1].rsplit(".", 1)[0]

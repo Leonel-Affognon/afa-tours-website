@@ -17,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["img/**.jpg", "img/**.jpeg", "tools/optimize-images.py", "tools/afa-img.template.js"]
+    paths: ["img/**.jpg", "img/**.jpeg", "tools/optimize-images.py", "tools/afa-img.template.js", "tools/seo-build.py"]
 
 permissions:
   contents: write

@@ -41,6 +41,10 @@
     return (prefix || "") + "img/opt/" + k.split("/").pop().replace(/\.jpe?g$/i, "") + "-" + w + ".webp";
   }
   function prefixOf(u) { var i = u.indexOf("img/"); return i > 0 ? u.slice(0, i) : ""; }
+  // Le navigateur multiplie « sizes » par la vraie densité de l'écran (3 sur iPhone) :
+  // on lui donne une valeur réduite pour qu'il choisisse comme nous (densité plafonnée à 2).
+  var REAL = window.devicePixelRatio || 1;
+  function css(px) { return Math.max(1, Math.ceil(px / REAL)); }
   function width(el) {
     var w = 0;
     try { w = el.getBoundingClientRect().width; } catch (e) {}
@@ -85,6 +89,13 @@
   }
   function img(el) {
     if (el.dataset.afaImg) return;
+    var ss = el.getAttribute("srcset");
+    if (ss && ss.indexOf("img/opt/") >= 0) { // pages déjà prêtes (circuits, blog) : même plafond de densité
+      el.dataset.afaImg = "1";
+      var w0 = width(el);
+      if (w0) el.sizes = css(w0) + "px"; else { el.sizes = css(360 * DPR) + "px"; watch(el); }
+      return;
+    }
     var src = el.getAttribute("src");
     var k = key(src);
     if (k) {
@@ -92,7 +103,7 @@
       var pre = prefixOf(src.replace(/^\.\//, ""));
       el.srcset = M[k].v.map(function (w) { return file(k, w, pre) + " " + Math.min(w, M[k].w) + "w"; }).join(", ");
       var cw = width(el);
-      if (cw) el.sizes = Math.ceil(cw / DPR) + "px"; else { el.sizes = "240px"; watch(el); }
+      if (cw) el.sizes = css(cw) + "px"; else { el.sizes = css(240 * DPR) + "px"; watch(el); }
       if (!el.getAttribute("width")) { el.setAttribute("width", M[k].w); el.setAttribute("height", M[k].h); }
     } else {
       var b = better(src, el);
@@ -127,7 +138,7 @@
     el.__afaW = 0;
     if (el.tagName === "IMG") {
       var cw = width(el);
-      if (el.srcset && cw) { var s2 = Math.ceil(cw / DPR) + "px"; if (el.sizes !== s2 && parseInt(s2) > parseInt(el.sizes || 0)) el.sizes = s2; }
+      if (el.srcset && cw) { var s2 = css(cw) + "px"; if (el.sizes !== s2 && parseInt(s2) > parseInt(el.sizes || 0)) el.sizes = s2; }
       else if (!el.srcset) { var b = better(el.getAttribute("src"), el); if (b) el.src = b; }
     } else bg(el);
   }
