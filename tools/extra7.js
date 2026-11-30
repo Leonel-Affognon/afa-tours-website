@@ -45,7 +45,7 @@ function fi(){if(imgs.length){var f=imgs.map(function(m){return '<figure><img lo
 function fa(){fp();fl();fi()}
 lines.forEach(function(raw){var l=raw.trim(),m;
 if(!l){fa();return}
-if(m=l.match(/^!\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)\\)$/)){fp();fl();imgs.push(m);return}
+if(m=l.match(/^!\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)\\)\\s*(?:\\{[^}]*\\})?$/)){fp();fl();imgs.push(m);return}
 fi();
 if(l.indexOf('## ')===0){fa();out.push('<h2>'+inl(l.slice(3))+'</h2>');return}
 if(l.indexOf('### ')===0){fa();out.push('<h3>'+inl(l.slice(4))+'</h3>');return}
@@ -61,12 +61,14 @@ function pk(b,k){var v=cur()==='en'&&b.en&&b.en[k]?b.en[k]:b.fr[k];return v||''}
 window.__openArt=function(i){var B=window.__blog||[],b=B[i];if(!b)return;var en=cur()==='en',body=pk(b,'body'),words=body.split(/\\s+/).length,mins=Math.max(1,Math.round(words/190));
 var url=location.href.split('#')[0]+'#blog',title=pk(b,'title');
 var more=B.map(function(x,j){return [x,j]}).filter(function(p){return p[1]!==i}).slice(0,3);
+var lay=b.fr.layout||'';if(lay&&!window.AFABlog){var sc=document.createElement('script');sc.src='afa-blog.js?v=1';sc.onload=function(){window.__openArt(i)};sc.onerror=function(){b.fr.layout='';window.__openArt(i)};document.head.appendChild(sc);return}
 var h='<div class="art-bar"><i></i></div><div class="art-hero"'+(b.fr.img?' style="background-image:url('+E(b.fr.img)+')"':'')+'><div class="in">'+(b.fr.cat?'<span class="art-cat">'+E(b.fr.cat)+'</span>':'')+'<h1>'+E(title)+'</h1><div class="art-meta"><span>'+E(b.fr.author||'Équipe AFA TOURS')+'</span>'+(b.fr.date?'<span>'+E(b.fr.date)+'</span>':'')+'<span>'+mins+' min '+(en?'read':'de lecture')+'</span></div></div></div>'+
-'<article class="art-body">'+(pk(b,'excerpt')&&body.indexOf('>> ')<0?'<p class="lead">'+E(pk(b,'excerpt'))+'</p>':'')+window.__md(body)+'</article>'+
-'<div class="art-end"><div class="art-cta"><div><b>'+(en?'Live this experience':'Vivez cette expérience')+'</b><span>'+(en?'Tell us your dates: we build the program with you.':'Dites-nous vos dates : nous construisons le programme avec vous.')+'</span></div><button type="button" class="btn btn-or" data-book data-kind="circuit" data-art-close>'+(en?'Book a tour':'Réserver un circuit')+'</button></div>'+
+'<article class="art-body">'+(pk(b,'excerpt')&&body.indexOf('>> ')<0?'<p class="lead">'+E(pk(b,'excerpt'))+'</p>':'')+window.__md(body)+'</article>';
+if(lay)h='<div class="art-bar"><i></i></div>'+AFABlog.render({lay:lay,lang:en?'en':'fr',title:title,cat:b.fr.cat,author:b.fr.author,date:b.fr.date,mins:mins,img:b.fr.img,excerpt:pk(b,'excerpt'),body:body,fiche:pk(b,'fiche')});
+h+='<div class="art-end"><div class="art-cta"><div><b>'+(en?'Live this experience':'Vivez cette expérience')+'</b><span>'+(en?'Tell us your dates: we build the program with you.':'Dites-nous vos dates : nous construisons le programme avec vous.')+'</span></div><button type="button" class="btn btn-or" data-book data-kind="circuit" data-art-close>'+(en?'Book a tour':'Réserver un circuit')+'</button></div>'+
 '<div class="art-share"><span>'+(en?'Share':'Partager')+'</span><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+' '+url)+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'">Facebook</a><button type="button" data-copy="'+E(url)+'">'+(en?'Copy link':'Copier le lien')+'</button></div>'+
 (more.length?'<div class="art-more"><h4>'+(en?'Keep reading':'À lire aussi')+'</h4>'+more.map(function(p){return '<button type="button" data-art="'+p[1]+'"><i'+(p[0].fr.img?' style="background-image:url('+E(p[0].fr.img)+')"':'')+'></i><b>'+E(pk(p[0],'title'))+'</b></button>'}).join('')+'</div>':'')+'</div>';
-var d=document.getElementById('bdlg'),bd=document.getElementById('bdb');bd.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;
+var d=document.getElementById('bdlg'),bd=document.getElementById('bdb');bd.innerHTML=h;if(lay)AFABlog.enhance(bd);if(!d.open)d.showModal();d.scrollTop=0;
 var bar=bd.querySelector('.art-bar i');d.onscroll=function(){var m=d.scrollHeight-d.clientHeight;bar.style.width=(m>0?Math.min(100,d.scrollTop/m*100):0)+'%'}};
 document.addEventListener('click',function(e){var a=e.target.closest('[data-art]');if(a){window.__openArt(+a.dataset.art);return}
 var c=e.target.closest('[data-copy]');if(c){try{navigator.clipboard.writeText(c.dataset.copy);c.textContent=cur()==='en'?'Copied ✓':'Lien copié ✓'}catch(x){}return}
