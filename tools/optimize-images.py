@@ -16,11 +16,11 @@ import glob, hashlib, json, os
 from PIL import Image, ImageOps
 
 WIDTHS = [480, 800, 1200, 1600, 2000, 2400]
-# Téléphone (480, 800) : WebP 82, déjà sans différence visible sur un petit écran.
-# Ordinateur et tablette (1200 et plus) : WebP 88, pour une netteté maximale sur grand écran.
+# Jusqu'à 1200 px (téléphones, y compris l'image d'accueil) : WebP 82, sans différence visible
+# et léger pour la 3G/4G. Grands écrans d'ordinateur (1600 px et plus) : WebP 86, plus net.
 def QUALITY_FOR(w):
-    return 82 if w <= 800 else 88
-SETTINGS = "w2400-q82-88"  # change cette valeur pour refaire toutes les versions
+    return 82 if w <= 1200 else 86
+SETTINGS = "w2400-q82-86"  # change cette valeur pour refaire toutes les versions
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "img", "opt")
 os.makedirs(OUT, exist_ok=True)
