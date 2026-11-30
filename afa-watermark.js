@@ -1,4 +1,4 @@
-// Filigrane AFA TOURS : discret, au centre de la photo, couleur adaptée (foncé sur zone claire,
+// Filigrane AFA TOURS (design « Signature élégante ») : discret, au centre de la photo, couleur adaptée (foncé sur zone claire,
 // blanc sur zone sombre), et JAMAIS sur un visage : si le centre touche un visage, le filigrane
 // se décale (plus bas, plus haut) ou se réduit pour rester sur une zone libre.
 // Utilisé automatiquement par backend.js (toute photo mise en ligne dans « afa-public-media »).
@@ -54,9 +54,60 @@ const BASE = (w, h) => Math.min(w * 0.085, h * 0.12);
 const SPACING = 0.18;
 const MAX_SIDE = 2400; // largeur maximale publiée : suffisante pour le site, plus légère à envoyer
 
-// Choisit la position (cx, cy en fractions) et l'échelle du texte pour ne toucher aucun visage.
-// textW / textH : taille du texte à l'échelle 1, en pixels. Même règle que la fonction serveur.
-export function choosePlacement(w, h, faces, textW, textH) {
+// Carte de ce qu'il ne faut pas couvrir : détails (écritures, panneaux, motifs) et sujet principal
+// (ce qui ressort le plus par sa couleur et son contraste : masque, statue, personne…).
+export function detailMap(cv, w, h) {
+  try {
+    const W = 160, H = Math.max(1, Math.round(160 * h / w));
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(cv, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data;
+    // version floutée pour la saillance (sujet principal)
+    const b = document.createElement("canvas"); b.width = W; b.height = H;
+    const bg = b.getContext("2d", { willReadFrequently: true }); bg.filter = "blur(3px)"; bg.drawImage(c, 0, 0);
+    const bd = bg.getImageData(0, 0, W, H).data; c.width = c.height = 0; b.width = b.height = 0;
+    const N = W * H, L = new Float32Array(N);
+    let mr = 0, mg = 0, mb = 0;
+    for (let i = 0; i < N; i++) { L[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]; mr += bd[i * 4]; mg += bd[i * 4 + 1]; mb += bd[i * 4 + 2]; }
+    mr /= N; mg /= N; mb /= N;
+    const ID = new Float64Array((W + 1) * (H + 1)), IS = new Float64Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) {
+      let rd = 0, rs = 0;
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        const gx = x > 0 && x < W - 1 ? L[i + 1] - L[i - 1] : 0;
+        const gy = y > 0 && y < H - 1 ? L[i + W] - L[i - W] : 0;
+        rd += Math.min(120, Math.abs(gx) + Math.abs(gy));
+        const dr = bd[i * 4] - mr, dg = bd[i * 4 + 1] - mg, db = bd[i * 4 + 2] - mb;
+        rs += Math.sqrt(dr * dr + dg * dg * 1.2 + db * db);
+        ID[(y + 1) * (W + 1) + x + 1] = ID[y * (W + 1) + x + 1] + rd;
+        IS[(y + 1) * (W + 1) + x + 1] = IS[y * (W + 1) + x + 1] + rs;
+      }
+    }
+    const last = (W + 1) * (H + 1) - 1, meanD = ID[last] / N || 1, meanS = IS[last] / N || 1;
+    const box = (I, x0, y0, x1, y1) => I[y1 * (W + 1) + x1] - I[y0 * (W + 1) + x1] - I[y1 * (W + 1) + x0] + I[y0 * (W + 1) + x0];
+    // grille de cellules 8×8 px : repère les pics de détails (lettres d'une enseigne, inscriptions)
+    const C = 8, GW = Math.ceil(W / C), GH = Math.ceil(H / C), cell = new Float32Array(GW * GH);
+    for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+      const x0 = gx * C, y0 = gy * C, x1 = Math.min(W, x0 + C), y1 = Math.min(H, y0 + C);
+      cell[gy * GW + gx] = box(ID, x0, y0, x1, y1) / ((x1 - x0) * (y1 - y0)) / meanD;
+    }
+    return (fx, fy, fw, fh) => {
+      const x0 = Math.max(0, Math.floor(fx * W)), y0 = Math.max(0, Math.floor(fy * H));
+      const x1 = Math.min(W, Math.ceil((fx + fw) * W)), y1 = Math.min(H, Math.ceil((fy + fh) * H));
+      if (x1 <= x0 || y1 <= y0) return 9;
+      const n = (x1 - x0) * (y1 - y0);
+      let peak = 0;
+      for (let gy = Math.floor(y0 / C); gy <= Math.min(GH - 1, Math.floor((y1 - 1) / C)); gy++)
+        for (let gx = Math.floor(x0 / C); gx <= Math.min(GW - 1, Math.floor((x1 - 1) / C)); gx++) peak = Math.max(peak, cell[gy * GW + gx]);
+      return 1.4 * (box(ID, x0, y0, x1, y1) / n / meanD) + 0.9 * peak + 0.8 * (box(IS, x0, y0, x1, y1) / n / meanS);
+    };
+  } catch (_) { return null; }
+}
+
+// Choisit la position (cx, cy en fractions) et l'échelle : jamais sur un visage, de préférence
+// sur une zone calme (ciel, mur, sol) plutôt que sur des écritures ou des détails, et près du centre.
+export function choosePlacement(w, h, faces, textW, textH, detail) {
   const zones = (faces || []).map((f) => ({
     x: (f.x - f.w * 0.2) * w, y: (f.y - f.h * 0.4) * h,
     w: f.w * 1.4 * w, h: f.h * 1.7 * h,
@@ -66,22 +117,32 @@ export function choosePlacement(w, h, faces, textW, textH) {
     const oy = Math.max(0, Math.min(b.y + b.h, z.y + z.h) - Math.max(b.y, z.y));
     return t + ox * oy;
   }, 0);
-  const ys = [0.5, 0.6, 0.4, 0.7, 0.3, 0.8, 0.2, 0.88, 0.12];
-  let best = null;
-  for (const scale of [1, 0.85]) {
-    const tw = textW * scale, th = textH * scale, m = th * 0.3;
-    for (const cy of ys) {
-      const box = { x: w / 2 - tw / 2 - m, y: cy * h - th / 2 - m, w: tw + 2 * m, h: th + 2 * m };
-      if (box.y < 0 || box.y + box.h > h) continue;
+  // corps des personnes : sous le visage, environ 3 visages de large et 6 de haut
+  const bodies = (faces || []).map((f) => ({ x: (f.x - f.w) * w, y: f.y * h, w: f.w * 3 * w, h: f.h * 6 * h }));
+  const bodyShare = (b) => bodies.reduce((t, z) => {
+    const ox = Math.max(0, Math.min(b.x + b.w, z.x + z.w) - Math.max(b.x, z.x));
+    const oy = Math.max(0, Math.min(b.y + b.h, z.y + z.h) - Math.max(b.y, z.y));
+    return t + (ox * oy) / (b.w * b.h);
+  }, 0);
+  const ys = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.12, 0.88];
+  const xs = [0.5, 0.38, 0.62, 0.3, 0.7];
+  let best = null, fallback = null;
+  for (const scale of [1.15, 1, 0.85, 0.72]) {
+    const tw = textW * scale, th = textH * scale, m = th * 0.25;
+    for (const cy of ys) for (const cx of xs) {
+      const box = { x: cx * w - tw / 2 - m, y: cy * h - th / 2 - m, w: tw + 2 * m, h: th + 2 * m };
+      if (box.x < w * 0.03 || box.x + box.w > w * 0.97 || box.y < h * 0.04 || box.y + box.h > h * 0.96) continue;
       const o = overlap(box);
-      if (o === 0) return { cx: 0.5, cy, scale };
-      if (!best || o < best.o) best = { cx: 0.5, cy, scale, o };
+      const busy = detail ? detail(box.x / w, box.y / h, box.w / w, box.h / h) : 1;
+      const sizeCost = scale > 1 ? 0.12 : scale === 1 ? 0 : scale > 0.8 ? 0.25 : 0.5;
+      const cost = busy + 2.5 * Math.min(1, bodyShare(box)) + Math.abs(cy - 0.5) * 0.3 + Math.abs(cx - 0.5) * 0.4 + sizeCost;
+      if (o === 0) { if (!best || cost < best.cost) best = { cx, cy, scale, cost }; }
+      else if (!fallback || o < fallback.o) fallback = { cx, cy, scale, o };
     }
   }
-  return best ? { cx: best.cx, cy: best.cy, scale: best.scale } : { cx: 0.5, cy: 0.5, scale: 1 };
+  const p = best || fallback || { cx: 0.5, cy: 0.5, scale: 1 };
+  return { cx: p.cx, cy: p.cy, scale: p.scale };
 }
-// Si la détection échoue : même taille, dans le bas de la photo (zone rarement occupée par un visage).
-const SAFE = { cx: 0.5, cy: 0.85, scale: 1 };
 
 function luminance(cv, x, y, bw, bh) {
   try {
@@ -94,6 +155,51 @@ function luminance(cv, x, y, bw, bh) {
     for (let i = 0; i < px.length; i += 4) t += 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
     return t / (sw * sh);
   } catch (_) { return 128; }
+}
+
+// Design « Signature élégante » : « AFA Tours » en Fraunces italique, trait fin,
+// « Afrique Authentique Innovant » en dessous, en petites lettres espacées.
+export const TITLE = "AFA TOURS";
+export const SUBTITLE = "Afrique Authentique Innovant";
+let fontsP = null;
+function loadFonts() {
+  if (!fontsP) fontsP = (async () => {
+    try {
+      const base = new URL("./fonts/", import.meta.url).href;
+      const fr = new FontFace("AFAWMSerif", "url(" + base + "fraunces-latin-wght-italic.woff2)", { style: "italic", weight: "100 900" });
+      const mr = new FontFace("AFAWMSans", "url(" + base + "manrope-latin-wght-normal.woff2)", { weight: "200 800" });
+      (await Promise.all([fr.load(), mr.load()])).forEach((f) => document.fonts.add(f));
+    } catch (e) { console.warn("Polices du filigrane indisponibles :", e); }
+  })();
+  return fontsP;
+}
+const titleFont = (fs) => "italic 500 " + Math.round(fs * 1.12) + "px AFAWMSerif, Georgia, 'Times New Roman', serif";
+const subFont = (fs) => "600 " + Math.max(8, Math.round(fs * 0.29)) + "px AFAWMSans, Manrope, Arial, sans-serif";
+function signatureSize(ctx, fs) {
+  ctx.font = titleFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.06) + "px";
+  const tw = ctx.measureText(TITLE).width;
+  ctx.font = subFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.12) + "px";
+  const sw = ctx.measureText(SUBTITLE).width;
+  return { w: Math.max(tw, sw), h: fs * 1.95 };
+}
+function drawSignature(ctx, cv, x, y, fs) {
+  const box = signatureSize(ctx, fs);
+  const top = y - box.h / 2, base = top + fs * 1.05;
+  const dark = luminance(cv, x - box.w / 2, top, box.w, box.h) > 165;
+  // couleurs de la marque : brun profond sur photo claire, ivoire chaud sur photo sombre
+  const col = dark ? "rgba(52,30,16," : "rgba(255,247,234,";
+  const halo = dark ? "rgba(255,250,240," : "rgba(20,12,6,";
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+  ctx.shadowColor = halo + "0.38)"; ctx.shadowBlur = Math.max(2, fs * 0.25);
+  ctx.font = titleFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.06) + "px";
+  ctx.lineWidth = Math.max(1, fs * 0.03); ctx.strokeStyle = halo + "0.22)";
+  ctx.strokeText(TITLE, x + fs * 0.03, base);
+  ctx.fillStyle = col + "0.68)"; ctx.fillText(TITLE, x + fs * 0.03, base);
+  const lw = fs * 2.4; ctx.shadowBlur = Math.max(1, fs * 0.15);
+  ctx.fillStyle = col + "0.58)"; ctx.fillRect(x - lw / 2, base + fs * 0.32, lw, Math.max(1, fs * 0.035));
+  ctx.font = subFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.1) + "px";
+  ctx.fillStyle = col + "0.66)"; ctx.fillText(SUBTITLE, x + fs * 0.05, base + fs * 0.78);
+  ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
 }
 
 function setFont(ctx, fs) {
@@ -110,9 +216,10 @@ export async function planFor(blob) {
   const ctx = cv.getContext("2d");
   ctx.drawImage(bmp, 0, 0);
   const faces = await findFaces(cv, w, h);
+  await loadFonts();
   const fs = Math.max(14, Math.round(BASE(w, h)));
-  setFont(ctx, fs);
-  const p = choosePlacement(w, h, faces, ctx.measureText(WATERMARK_TEXT).width, fs);
+  const box = signatureSize(ctx, fs);
+  const p = choosePlacement(w, h, faces, box.w, box.h, detailMap(cv, w, h));
   return { ...p, faces: faces ? faces.length : -1, w, h };
 }
 
@@ -132,26 +239,12 @@ export async function watermarkBlob(blob, type) {
   if (bmp.close) bmp.close();
 
   const faces = await findFaces(cv, w, h);
+  await loadFonts();
   const base = Math.max(14, Math.round(BASE(w, h)));
-  setFont(ctx, base);
-  const p = faces === null ? SAFE : choosePlacement(w, h, faces, ctx.measureText(WATERMARK_TEXT).width, base);
+  const box = signatureSize(ctx, base);
+  const p = choosePlacement(w, h, faces === null ? [] : faces, box.w, box.h, detailMap(cv, w, h));
   const fs = Math.max(12, Math.round(base * p.scale));
-  setFont(ctx, fs);
-  const tw = ctx.measureText(WATERMARK_TEXT).width;
-  const x = p.cx * w, y = p.cy * h;
-  const dark = luminance(cv, x - tw / 2, y - fs * 0.6, tw, fs * 1.2) > 150;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  // Lettres + fin contour de la couleur opposée : lisible sur toutes les couleurs, sans gâcher la photo.
-  ctx.lineJoin = "round";
-  ctx.lineWidth = Math.max(1.5, fs * 0.045);
-  ctx.strokeStyle = dark ? "rgba(255,255,255,0.30)" : "rgba(0,0,0,0.28)";
-  ctx.shadowColor = dark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.30)";
-  ctx.shadowBlur = Math.max(2, fs * 0.12);
-  ctx.strokeText(WATERMARK_TEXT, x, y);
-  ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
-  ctx.fillStyle = dark ? "rgba(20,20,20,0.34)" : "rgba(255,255,255,0.42)";
-  ctx.fillText(WATERMARK_TEXT, x, y);
+  drawSignature(ctx, cv, p.cx * w, p.cy * h, fs);
 
   const out = mime === "image/png" ? "image/png" : mime === "image/webp" ? "image/webp" : "image/jpeg";
   const res = await new Promise((r) => cv.toBlob(r, out, out === "image/png" ? undefined : 0.88));
