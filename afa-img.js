@@ -4,6 +4,63 @@
    Ce script remplace automatiquement la photo par la taille juste nécessaire pour l'écran
    (largeur affichée × densité de l'écran : iPhone/Android Retina inclus). Les JPG d'origine
    restent sur le serveur et servent de repli si le navigateur ne lit pas le WebP. */
+/* Protection des photos : pas de « Enregistrer l'image » (clic droit, appui long, glisser) sur le site.
+   Les visiteurs peuvent toujours télécharger les photos de la galerie avec le bouton « Télécharger »
+   (photos filigranées, avec la signature AFA Tours). */
+(function () {
+  "use strict";
+  if (/admin\.html$/.test(location.pathname)) return;
+  try {
+    var st = document.createElement("style");
+    st.textContent = "img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}" +
+      ".lb-dl{display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;cursor:pointer}";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  var isMedia = function (t) { return t && t.closest && t.closest("img,picture,video"); };
+  document.addEventListener("contextmenu", function (e) {
+    if (isMedia(e.target) && !e.target.closest("[data-afa-save]")) e.preventDefault();
+  }, true);
+  document.addEventListener("dragstart", function (e) { if (isMedia(e.target)) e.preventDefault(); }, true);
+
+  var en = function () { return document.documentElement.classList.contains("en") || /^en/i.test(document.documentElement.lang || ""); };
+  function label(b) {
+    var t = en() ? "Download" : "Télécharger";
+    b.textContent = "⬇"; b.title = t; b.setAttribute("aria-label", en() ? "Download this photo" : "Télécharger cette photo");
+  }
+  function current() {
+    var box = document.getElementById("lbimg"); if (!box) return null;
+    var m = box.querySelector("video") || box.querySelector("img"); if (!m) return null;
+    var src = m.getAttribute("src") || m.currentSrc; if (!src) return null;
+    return { url: new URL(src, location.href).href, video: m.tagName === "VIDEO", title: (document.getElementById("lbcap") || {}).textContent || "" };
+  }
+  function save(b) {
+    var c = current(); if (!c) return;
+    var name = "AFA-Tours-" + (c.title.replace(/\s*\(\d+\/\d+\)\s*$/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 60) || "photo");
+    var ext = (c.url.split("?")[0].match(/\.(jpe?g|png|webp|mp4|mov|webm)$/i) || [, c.video ? "mp4" : "jpg"])[1];
+    b.disabled = true;
+    fetch(c.url, { mode: "cors" }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (blob) {
+      var a = document.createElement("a"), u = URL.createObjectURL(blob);
+      a.href = u; a.download = name + "." + ext.toLowerCase(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    }).catch(function () { window.open(c.url, "_blank", "noopener"); }).then(function () { b.disabled = false; });
+  }
+  function addButton() {
+    var x = document.getElementById("lbx"); if (!x || document.getElementById("lbdl")) return;
+    var b = document.createElement("button"); b.id = "lbdl"; b.type = "button"; b.className = "lb-dl"; label(b);
+    b.addEventListener("click", function () { save(b); });
+    x.parentNode.insertBefore(b, x);
+    new MutationObserver(function () { label(b); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] });
+  }
+  function addRights() {
+    var end = document.querySelector("footer .end > span"); if (!end || document.getElementById("afaRights")) return;
+    var a = document.createElement("a"); a.id = "afaRights"; a.style.color = "inherit";
+    var set = function () { a.textContent = en() ? "Photo rights" : "Droits des photos"; a.href = "droits-photos.html?lang=" + (en() ? "en" : "fr"); };
+    set(); end.appendChild(document.createTextNode(" · ")); end.appendChild(a);
+    new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] });
+  }
+  function init() { addButton(); addRights(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
 (function () {
   "use strict";
   var M = {"img/equipe-ferdinand.jpg":{"w":600,"h":600,"v":[480,800],"s":"24e044c2b150","q":"w2400-q82-86"},"img/equipe-leonel.jpg":{"w":600,"h":600,"v":[480,800],"s":"56143d64df74","q":"w2400-q82-86"},"img/og-afa-tours.jpg":{"w":1200,"h":630,"v":[480,800,1200],"s":"3804ee55dce1","q":"w2400-q82-86"},"img/photos/adjarra-poterie.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"564d060a1e7a","q":"w2400-q82-86"},"img/photos/adjarra-riviere-canal.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"0337fe8dc9f1","q":"w2400-q82-86"},"img/photos/adjarra-riviere-poissons.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"0624c730b5b1","q":"w2400-q82-86"},"img/photos/adjarra-tissage.jpg":{"w":844,"h":1500,"v":[480,800,1200],"s":"4d74cbae2503","q":"w2400-q82-86"},"img/photos/adjarra-vannerie.jpg":{"w":844,"h":1500,"v":[480,800,1200],"s":"edb179a8f2c1","q":"w2400-q82-86"},"img/photos/egungun-danse.jpg":{"w":640,"h":800,"v":[480,800],"s":"eff50332a530","q":"w2400-q82-86"},"img/photos/ouidah-groupe-arbre.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"431631844909","q":"w2400-q82-86"},"img/photos/ouidah-guide-groupe.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"497eb0a5a24b","q":"w2400-q82-86"},"img/photos/ouidah-kpasse-arbre.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"b911c5f747d2","q":"w2400-q82-86"},"img/photos/ouidah-kpasse-offrande.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"fac163132368","q":"w2400-q82-86"},"img/photos/ouidah-kpasse-tissu.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"f51d0ff79167","q":"w2400-q82-86"},"img/photos/ouidah-kpasse-visite.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"fecb9d81610d","q":"w2400-q82-86"},"img/photos/ouidah-legba.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"0cb58de214a4","q":"w2400-q82-86"},"img/photos/ouidah-porte-groupe.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"cc80785c9ef7","q":"w2400-q82-86"},"img/photos/ouidah-porte-portrait.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"c028e455b8dc","q":"w2400-q82-86"},"img/photos/ouidah-porte-sable.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"ffd46f865ae0","q":"w2400-q82-86"},"img/photos/ouidah-python-1.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"f435dacb0b0e","q":"w2400-q82-86"},"img/photos/ouidah-python-2.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"4d2577f9673c","q":"w2400-q82-86"},"img/photos/ouidah-python-3.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"cb6be695d794","q":"w2400-q82-86"},"img/photos/ouidah-python-4.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"6a81697cb9f6","q":"w2400-q82-86"},"img/photos/ouidah-python-5.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"5591dd26a91c","q":"w2400-q82-86"},"img/photos/ouidah-python-fosse.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"e9ece7124261","q":"w2400-q82-86"},"img/photos/ouidah-temple-pythons.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"f6adb63410a0","q":"w2400-q82-86"},"img/photos/ouidah-vers-la-porte.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"7359b2622e8e","q":"w2400-q82-86"},"img/photos/portonovo-mosquee.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"23353d0c42f5","q":"w2400-q82-86"},"img/photos/portonovo-zangbeto-temple.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"fb624c4df38a","q":"w2400-q82-86"},"img/photos/portonovo-zangbeto.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"83aa0184f9fb","q":"w2400-q82-86"},"img/photos/riviere-noire-pirogue.jpg":{"w":999,"h":1500,"v":[480,800,1200],"s":"76622b66d59b","q":"w2400-q82-86"},"img/photos/voyage-bas-relief.jpg":{"w":1500,"h":1340,"v":[480,800,1200,1600],"s":"5d37fbee441d","q":"w2400-q82-86"},"img/photos/voyage-guide-graines.jpg":{"w":1500,"h":1125,"v":[480,800,1200,1600],"s":"2d70ed45aa07","q":"w2400-q82-86"},"img/photos/voyage-selfie.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"cd7bac012754","q":"w2400-q82-86"},"img/photos/voyage-village-enfants.jpg":{"w":1125,"h":1500,"v":[480,800,1200],"s":"baf4f0bccdab","q":"w2400-q82-86"}};

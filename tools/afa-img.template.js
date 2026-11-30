@@ -4,6 +4,63 @@
    Ce script remplace automatiquement la photo par la taille juste nécessaire pour l'écran
    (largeur affichée × densité de l'écran : iPhone/Android Retina inclus). Les JPG d'origine
    restent sur le serveur et servent de repli si le navigateur ne lit pas le WebP. */
+/* Protection des photos : pas de « Enregistrer l'image » (clic droit, appui long, glisser) sur le site.
+   Les visiteurs peuvent toujours télécharger les photos de la galerie avec le bouton « Télécharger »
+   (photos filigranées, avec la signature AFA Tours). */
+(function () {
+  "use strict";
+  if (/admin\.html$/.test(location.pathname)) return;
+  try {
+    var st = document.createElement("style");
+    st.textContent = "img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}" +
+      ".lb-dl{display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;cursor:pointer}";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  var isMedia = function (t) { return t && t.closest && t.closest("img,picture,video"); };
+  document.addEventListener("contextmenu", function (e) {
+    if (isMedia(e.target) && !e.target.closest("[data-afa-save]")) e.preventDefault();
+  }, true);
+  document.addEventListener("dragstart", function (e) { if (isMedia(e.target)) e.preventDefault(); }, true);
+
+  var en = function () { return document.documentElement.classList.contains("en") || /^en/i.test(document.documentElement.lang || ""); };
+  function label(b) {
+    var t = en() ? "Download" : "Télécharger";
+    b.textContent = "⬇"; b.title = t; b.setAttribute("aria-label", en() ? "Download this photo" : "Télécharger cette photo");
+  }
+  function current() {
+    var box = document.getElementById("lbimg"); if (!box) return null;
+    var m = box.querySelector("video") || box.querySelector("img"); if (!m) return null;
+    var src = m.getAttribute("src") || m.currentSrc; if (!src) return null;
+    return { url: new URL(src, location.href).href, video: m.tagName === "VIDEO", title: (document.getElementById("lbcap") || {}).textContent || "" };
+  }
+  function save(b) {
+    var c = current(); if (!c) return;
+    var name = "AFA-Tours-" + (c.title.replace(/\s*\(\d+\/\d+\)\s*$/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 60) || "photo");
+    var ext = (c.url.split("?")[0].match(/\.(jpe?g|png|webp|mp4|mov|webm)$/i) || [, c.video ? "mp4" : "jpg"])[1];
+    b.disabled = true;
+    fetch(c.url, { mode: "cors" }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (blob) {
+      var a = document.createElement("a"), u = URL.createObjectURL(blob);
+      a.href = u; a.download = name + "." + ext.toLowerCase(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    }).catch(function () { window.open(c.url, "_blank", "noopener"); }).then(function () { b.disabled = false; });
+  }
+  function addButton() {
+    var x = document.getElementById("lbx"); if (!x || document.getElementById("lbdl")) return;
+    var b = document.createElement("button"); b.id = "lbdl"; b.type = "button"; b.className = "lb-dl"; label(b);
+    b.addEventListener("click", function () { save(b); });
+    x.parentNode.insertBefore(b, x);
+    new MutationObserver(function () { label(b); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] });
+  }
+  function addRights() {
+    var end = document.querySelector("footer .end > span"); if (!end || document.getElementById("afaRights")) return;
+    var a = document.createElement("a"); a.id = "afaRights"; a.style.color = "inherit";
+    var set = function () { a.textContent = en() ? "Photo rights" : "Droits des photos"; a.href = "droits-photos.html?lang=" + (en() ? "en" : "fr"); };
+    set(); end.appendChild(document.createTextNode(" · ")); end.appendChild(a);
+    new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] });
+  }
+  function init() { addButton(); addRights(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
 (function () {
   "use strict";
   var M = __MANIFEST__;

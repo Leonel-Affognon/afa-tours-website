@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 PAGES = ["index.html", "reserver-circuit.html", "composer-sejour.html", "demande-sejour.html",
-         "confidentialite.html", "en/tours/index.html", "en/events/vodun-days.html", "en/blog/galettes-du-benin.html"]
+         "confidentialite.html", "droits-photos.html", "en/tours/index.html", "en/events/vodun-days.html", "en/blog/galettes-du-benin.html"]
 PAGES += ["en/tours/" + f for f in sorted(os.listdir(os.path.join(ROOT, "en", "tours"))) if f != "index.html"]
 
 ALLOW = set()
