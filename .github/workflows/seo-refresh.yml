@@ -47,6 +47,7 @@ jobs:
           git add -A circuits en evenements blog sitemap.xml robots.txt llms.txt llms-full.txt index.html img/opt afa-img.js tools/seo-data.json
           if git diff --cached --quiet; then echo "Rien à mettre à jour"; exit 0; fi
           git commit -m "Référencement : mise à jour automatique des pages circuits et du sitemap"
+          git pull --rebase -q || true
           git push
           sleep 90
           python3 tools/indexnow.py
