@@ -29,6 +29,13 @@ const slugify=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCa
 const STAT={draft:"Brouillon",published:"Publié sur le site",archived:"Archivé"};
 
 // ---- utilitaires d'interface partagés ----
+/* Traduction anglaise sans blocage : serveur AFA Tours d’abord (Claude si la clé marche, sinon traducteurs gratuits,
+   avec mémoire), puis, s’il ne répond pas, traduction directe depuis ce navigateur (Google Traduction, puis MyMemory).
+   Les lignes et les « | » sont toujours conservés. */
+const gtx=async c=>{try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=fr&tl=en&q="+encodeURIComponent(c.slice(0,1800)));const j=await r.json();const t=(j&&j[0]||[]).map(p=>p&&p[0]||"").join("");if(t)return t}catch(e){}const r=await fetch("https://api.mymemory.translated.net/get?langpair=fr|en&q="+encodeURIComponent(c.slice(0,480)));const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(!t||/MYMEMORY WARNING|INVALID|QUERY LENGTH|&#\d+;/i.test(t))throw new Error("traducteur indisponible");return t};
+const enFix=t=>t.replace(/\bVoodoo\b/g,"Vodun").replace(/\bvoodoo\b/g,"vodun").replace(/\bSlave Road\b/gi,"Slave Route").replace(/\bbasketry\b/gi,"basket weaving").replace(/\bTemple of (the )?Pythons\b/g,"Python Temple").replace(/\btravellers\b/g,"travelers").replace(/\bprogramme\b/g,"program");
+const trBrowser=async texts=>{const out={};for(const [k,v] of Object.entries(texts)){try{out[k]=enFix((await Promise.all(String(v).split("\n").map(async l=>(await Promise.all(l.split("|").map(async seg=>{const c=seg.trim();if(!c||!/[A-Za-zÀ-ÿ]{2}/.test(c)||/^(https?:\/\/|www\.)/.test(c))return seg;return seg.replace(c,(await gtx(c)).trim())}))).join("|")))).join("\n"))}catch(e){}}return out};
+export async function translateEN(supabase,texts){let tr={};try{const {data,error}=await supabase.functions.invoke("translate",{body:{texts,to:"en"}});if(!error)tr=data?.translations||{}}catch(e){}const left=Object.fromEntries(Object.entries(texts).filter(([k])=>!tr[k]));if(Object.keys(left).length)Object.assign(tr,await trBrowser(left));return tr}
 export function toast(msg,bad){let t=document.getElementById("adToast");if(!t){t=document.createElement("div");t.id="adToast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t)}t.textContent=msg;t.className="show"+(bad?" bad":"");clearTimeout(t._h);t._h=setTimeout(()=>{t.className=""},bad?6000:3200)}
 let keepDepth=0;
 // Recharge le contenu sur place : la page ne remonte pas en haut
@@ -94,9 +101,8 @@ content.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const r=rows.f
   if(!Object.keys(texts).length){fb.textContent="Écrivez d’abord le texte en français.";return}
   fb.textContent="Traduction en cours…";
   try{
-   const {data,error}=await supabase.functions.invoke("translate",{body:{texts,to:"en"}});
-   if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}throw new Error(m)}
-   const tr=data?.translations||{};Object.entries(tr).forEach(([k,v])=>{const el=form.elements.namedItem("en_"+k);if(el)el.value=v});
+   const tr=await translateEN(supabase,texts);
+   if(!Object.keys(tr).length)throw new Error("aucun traducteur n’a répondu, vérifiez la connexion internet");Object.entries(tr).forEach(([k,v])=>{const el=form.elements.namedItem("en_"+k);if(el)el.value=v});
    fb.textContent="Traduction prête. Relisez-la puis enregistrez.";
   }catch(e){fb.textContent="Traduction impossible pour l’instant ("+(e.message||e)+"). Vous pouvez écrire l’anglais à la main ou laisser vide."}
  };
@@ -106,7 +112,7 @@ content.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const r=rows.f
   /* Anglais toujours à jour : tout texte français nouveau ou modifié (dont l’anglais n’a pas été retouché à la main) est retraduit avant l’enregistrement. */
   const need={};K.fields.filter(f=>f.tr).forEach(f=>{const v=val("fr",f);if(!v)return;const t=val("en",f);if(!t||(v!==(ORIG.fr[f.k]||"")&&t===(ORIG.en[f.k]||"")))need[f.k]=v});
   let trWarn="";
-  if(Object.keys(need).length){fb.textContent="Mise à jour de la version anglaise…";try{const {data,error}=await supabase.functions.invoke("translate",{body:{texts:need,to:"en"}});if(error)throw error;Object.entries(data?.translations||{}).forEach(([k,v])=>{const el=form.elements.namedItem("en_"+k);if(el)el.value=v});ORIG=snap()}catch(err){trWarn=" Attention : la version anglaise n’a pas pu être mise à jour automatiquement. Ouvrez « Version anglaise » et cliquez sur « Traduire en anglais »."}}
+  if(Object.keys(need).length){fb.textContent="Mise à jour de la version anglaise…";try{const tr=await translateEN(supabase,need);if(Object.keys(tr).length<Object.keys(need).length)throw new Error("incomplet");Object.entries(tr).forEach(([k,v])=>{const el=form.elements.namedItem("en_"+k);if(el)el.value=v});ORIG=snap()}catch(err){trWarn=" Attention : la version anglaise n’a pas pu être mise à jour automatiquement. Ouvrez « Version anglaise » et cliquez sur « Traduire en anglais »."}}
   const fr={},en={};K.fields.forEach(f=>{if(f.gal){const g=val("fr",f).split(/\n/).map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x));if(g.length)fr.gallery=g;return}let v=val("fr",f);if(f.num)v=v===""?0:Number(v);if(v!==""&&v!==undefined)fr[f.k]=v;if(f.tr){const t=val("en",f);if(t)en[f.k]=t}});
   const key=fr.title||fr.name||fr.text||fr.net,id=form.elements.id.value;
   const status=form.elements.show.checked?(form.elements.status.value==="draft"?"published":form.elements.status.value):"draft";

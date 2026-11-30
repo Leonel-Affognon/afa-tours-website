@@ -1,0 +1,28 @@
+name: AFA anglais complet (aucun français sur le site en anglais)
+
+# À chaque modification du site, ouvre les pages en anglais et signale toute phrase
+# restée en français (voir tools/check-english.py). Le site reste publié quoi qu'il arrive :
+# en ligne, le filet de traduction automatique (afa-autotr.js) traduit ce qui aurait été oublié.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "**.js", "tools/en.json", "tools/en-allow.txt", "tools/check-english.py"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  english:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Aucun français sur les pages en anglais
+        run: python3 tools/check-english.py

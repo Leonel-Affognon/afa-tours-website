@@ -22,6 +22,8 @@ var D={
 "Chargement des circuits…":"Loading tours…",
 "Chargement des circuits et des partenaires…":"Loading tours and partners…",
 "Un instant.":"One moment.",
+". Notre équipe revient vers vous avec un programme et un devis.":". Our team will get back to you with an itinerary and a quote.",
+"Référence :":"Reference:",
 /* Boutons */
 "Continuer":"Continue","Retour":"Back","Fermer":"Close","Annuler":"Cancel","Valider":"Confirm","Choisir":"Choose",
 "Envoyer ma demande":"Send my request","Envoi…":"Sending…",
@@ -334,7 +336,7 @@ var FIELDS={"la date d’arrivée":"the arrival date","la durée":"the length of
 /* Petits morceaux à l’intérieur des phrases */
 var INL=[[/ \(arrivée le ([^)]+)\)/g,function(m,d){return ' (arriving '+T(d)+')'}],[/ · Régime : /g,' · Diet: '],[/ _\(hors (\d+) élément\(s\) à confirmer\)_/g,function(m,n){return ' _(excluding '+n+(n==='1'?' item':' items')+' to be confirmed)_'}],[/ \(lendemain\)/g,' (next day)'],[/(\d+) adulte\(s\)/g,function(m,n){return n+(n==='1'?' adult':' adults')}],[/(\d+) enfant\(s\)/g,function(m,n){return n+(n==='1'?' child':' children')}],[/(\d+) circuit\(s\)/g,function(m,n){return n+(n==='1'?' tour':' tours')}],[/(\d+) jour\(s\)/g,function(m,n){return n+(n==='1'?' day':' days')}],[/(\d+) chambre\(s\)/g,function(m,n){return n+(n==='1'?' room':' rooms')}]];
 function LIST(r){return r.split(', ').map(function(x){return T(x)}).join(', ')}
-function lang(){try{if(window.parent&&window.parent!==window){var l=window.parent.document.documentElement.lang;if(l)return l.slice(0,2)}}catch(e){}try{return (localStorage.getItem('afa_lang')||'fr').slice(0,2)}catch(e){return'fr'}}
+function lang(){try{if(window.parent&&window.parent!==window){var l=window.parent.document.documentElement.lang;if(l)return l.slice(0,2)}}catch(e){}try{var st=localStorage.getItem('afa_lang');if(st)return st.slice(0,2)}catch(e){}return (navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'}
 function parentConv(s){try{var c=window.parent&&window.parent!==window&&window.parent.__trConv;if(typeof c==='function'){var o=c(s);return o}}catch(e){}return s}
 function T2(s){var o=s;INL.forEach(function(p){o=o.replace(p[0],p[1])});DIET_MIX.forEach(function(p){o=o.split(p[0]).join(p[1])});return o}
 var DIET_MIX=[["Végétarien","Vegetarian"],["Sans porc","No pork"],["Sans gluten","Gluten-free"],["Allergie arachides","Peanut allergy"],["Allergie fruits de mer","Seafood allergy"],["Chambre simple","Single room"],["Chambre double","Double room"],["Chambre twin (2 lits séparés)","Twin room (2 separate beds)"]];
@@ -350,6 +352,7 @@ function T0(s){
  if(o===undefined&&/ · /.test(k)){var parts=k.split(' · '),ch=false;var out=parts.map(function(x){var y=T(x);if(y!==x)ch=true;return y});if(ch)o=out.join(' · ')}
  if(o===undefined&&pc&&pc!==k)o=pc;
  if(o===undefined){var t2=T2(k);if(t2!==k)o=t2}
+ if(o===undefined&&window.AFA_AT){var at=AFA_AT.get(k);if(at)o=at;else if(lang()==='en')AFA_AT.want(k)}
  if(o===undefined)return raw;
  var pre=raw.match(/^\s*/)[0],post=raw.match(/\s*$/)[0];
  return pre+lead+o+post;
@@ -377,6 +380,7 @@ var last=null;
 function tick(){var l=lang();if(l!==last){var first=last===null;last=l;if(!first&&typeof window.render==='function'){try{window.render()}catch(e){}}run()}}
 function start(){
  last=lang();run();
+ if(window.AFA_AT)AFA_AT.onUpdate(function(){if(lang()==='en')run()});
  var tm;new MutationObserver(function(ms){if(busy)return;if(lang()!=='en'&&!document.__afaWasEn)return;clearTimeout(tm);busy=true;try{var en=lang()==='en';ms.forEach(function(m){if(m.type==='characterData')node(m.target,en);else{m.addedNodes.forEach(function(x){node(x,en)});if(m.type==='attributes')node(m.target,en)}})}finally{busy=false}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
  document.__afaWasEn=lang()==='en';
  setInterval(function(){tick();if(lang()==='en')document.__afaWasEn=true},600);

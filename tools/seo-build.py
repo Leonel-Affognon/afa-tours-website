@@ -18,13 +18,93 @@ Usage :
   python3 tools/seo-build.py --data X.json (données fournies)
 Quand le domaine afatours.com sera actif : changer "base" dans tools/seo-config.json et relancer.
 """
-import html, json, os, re, sys, urllib.request, datetime
+import html, json, os, re, sys, urllib.request, urllib.parse, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "tools", "seo-config.json"), encoding="utf-8"))
 BASE = CFG["base"].rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 E = lambda s: html.escape(str(s or ""), quote=True)
+
+# ------------------------------------------------------------------ anglais toujours complet
+# Tout texte français publié dans l'admin sans sa version anglaise est traduit ici
+# (serveur AFA Tours avec cache, sinon Google Traduction), pour que les pages anglaises
+# ne montrent jamais de français.
+SKIP_KEYS = {"img", "photo", "gallery", "link", "url", "start", "end", "date", "priceValue", "priceUnit",
+             "priceFrom", "days", "sort", "note", "ptype", "net", "video", "slug", "email", "phone", "whatsapp"}
+FRW = re.compile(r"(^|[^\wÀ-ÿ’'])(le|la|les|de|des|du|une|un|et|est|sont|pour|avec|vous|votre|vos|nos|notre|sur|dans|aux|au|pas|ce|cette|ces|qui|que|nous|par|plus|sans|tout|tous|toutes|jours?|voir|ici|chez|très|aussi|entre|mais|ou|où|il|elle|leur|son|sa|ses|j’|l’|d’|c’est|qu’)(?=$|[^\wÀ-ÿ])", re.I)
+ENW = re.compile(r"\b(the|and|your|with|for|you|our|is|are|of|to|in|this|book|tour|tours|day|days|see|from|at|by|on|we|it|all)\b", re.I)
+ACC = re.compile(r"[àâçéèêëîïôûùüÿœæ]", re.I)
+
+def looks_french(v):
+    v = str(v or "").strip()
+    if len(v) < 3 or not re.search(r"[A-Za-zÀ-ÿ]{2}", v) or re.match(r"^(https?:|www\.|[\w.+-]+@)", v):
+        return False
+    f, e = len(FRW.findall(v)), len(ENW.findall(v))
+    if f == 0 and not ACC.search(v):
+        return False
+    if e > f:
+        return False
+    words = [w for w in re.split(r"[\s·,–—\-/()|:]+", re.sub(r"(^|\s)(de|du|des|la|le|les|d’|l’|et|à|au|aux|en)(?=\s|$)", " ", v, flags=re.I)) if w]
+    if 0 < len(words) <= 6 and all(re.match(r"^[A-ZÀ-Ý0-9+]", w) for w in words):
+        return False  # nom propre (lieu, personne) : reste tel quel
+    return True
+
+def _post_json(url, body, headers, timeout=60):
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"content-type": "application/json", **headers})
+    return json.load(urllib.request.urlopen(req, timeout=timeout))
+
+def _google(text):
+    out = []
+    for line in text.split("\n"):
+        segs = []
+        for seg in line.split("|"):
+            core = seg.strip()
+            if not core or not re.search(r"[A-Za-zÀ-ÿ]{2}", core):
+                segs.append(seg); continue
+            q = urllib.parse.urlencode({"client": "gtx", "dt": "t", "sl": "fr", "tl": "en", "q": core})
+            j = json.load(urllib.request.urlopen("https://translate.googleapis.com/translate_a/single?" + q, timeout=20))
+            t = "".join(p[0] or "" for p in (j[0] or []))
+            segs.append(seg.replace(core, t) if t else seg)
+        out.append("|".join(segs))
+    return "\n".join(out)
+
+def fill_english(items):
+    need = {}
+    for r in items:
+        fr, en = r.get("fr") or {}, r.get("en") or {}
+        for k, v in fr.items():
+            if k in SKIP_KEYS or not isinstance(v, str) or (en.get(k) or "").strip():
+                continue
+            if looks_french(v):
+                need.setdefault(v, []).append((r, k))
+    if not need:
+        return
+    texts, done = list(need), {}
+    key = CFG["supabase_key"]
+    for i in range(0, len(texts), 30):
+        try:
+            j = _post_json(CFG["supabase_url"] + "/functions/v1/translate", {"strings": texts[i:i + 30], "to": "en"},
+                           {"apikey": key, "authorization": "Bearer " + key}, timeout=120)
+            done.update({k: v for k, v in (j.get("translations") or {}).items() if isinstance(v, str) and v.strip()})
+        except Exception as e:
+            print("Traduction serveur indisponible (" + str(e)[:60] + ")")
+    for t in texts:
+        if t not in done:
+            try:
+                done[t] = _google(t)
+            except Exception as e:
+                print("Pas de traduction pour : " + t[:50] + " (" + str(e)[:40] + ")")
+    n = 0
+    for t, refs in need.items():
+        if t in done:
+            for r, k in refs:
+                r.setdefault("en", {})
+                if r["en"] is None:
+                    r["en"] = {}
+                r["en"][k] = done[t]
+                n += 1
+    print(f"Anglais complété automatiquement : {n} champ(s)")
 
 # ------------------------------------------------------------------ données
 def load_data():
@@ -37,6 +117,7 @@ def load_data():
             return json.load(urllib.request.urlopen(urllib.request.Request(url + q, headers=h), timeout=30))
         d = {"site_items": get("site_items?select=kind,slug,fr,en,sort&status=eq.published&order=sort"),
              "reviews": get("reviews?select=display_name,country,rating,body,published_at&status=eq.approved&order=published_at.desc&limit=20")}
+        fill_english(d["site_items"])
         json.dump(d, open(os.path.join(ROOT, "tools", "seo-data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return d
     except Exception as e:
@@ -134,7 +215,15 @@ def page(lang, path, title, desc, body, ld, alt_path, image=None, ptype="article
              + (f'<link rel="alternate" hreflang="{lang}" href="{url}"><link rel="alternate" hreflang="{t["other"]}" href="{alt_url}">'
                 f'<link rel="alternate" hreflang="x-default" href="{url if lang == "fr" else alt_url}">' if alt_url else ""))
     og_img = image or (BASE + "img/og-afa-tours.jpg")
-    switch = f'<a class="sw" href="{pre}{alt_path}" hreflang="{t["other"]}" lang="{t["other"]}">{t["lang_other"]}</a>' if alt_path else ""
+    switch = (f'<a class="sw" href="{pre}{alt_path}" hreflang="{t["other"]}" lang="{t["other"]}" '
+              f'onclick="try{{localStorage.setItem(\'afa_lang\',\'{t["other"]}\')}}catch(e){{}}">{t["lang_other"]}</a>') if alt_path else ""
+    # visiteur qui lit en anglais (choix mémorisé, ou navigateur dans une autre langue que le français) :
+    # la page française l'envoie vers sa version anglaise. Jamais pour les robots de Google.
+    redirect = ('<script>(function(){try{var s=localStorage.getItem("afa_lang"),'
+                'bot=/bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent||"");'
+                'if(bot||/[?&]lang=fr/.test(location.search))return;'
+                'var w=s||((navigator.language||"fr").slice(0,2)==="fr"?"fr":"en");'
+                f'if(w==="en")location.replace("{pre}{alt_path}")}}catch(e){{}}}})()</script>') if (alt_path and lang == "fr") else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{links}
@@ -144,7 +233,7 @@ def page(lang, path, title, desc, body, ld, alt_path, image=None, ptype="article
 <meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(og_img)}">
 <meta property="og:locale" content="{'fr_FR' if lang == 'fr' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{pre}fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}seo-pages.css"><script src="{pre}afa-img.js"></script>
+{redirect}<link rel="stylesheet" href="{pre}seo-pages.css"><script src="{pre}afa-img.js"></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{home}"><img src="{pre}img/icons/logo-96.webp" alt="" width="44" height="44"><span><b>AFA TOURS</b><small>Afrique Authentique Innovant</small></span></a>
