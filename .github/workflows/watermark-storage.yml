@@ -1,0 +1,26 @@
+name: Filigrane des photos du stockage
+# Branche temporaire : traite les photos listées dans tools/storage-photos.txt et dépose le résultat dans wm-out/.
+on:
+  push:
+    branches: [filigrane-stockage]
+permissions:
+  contents: write
+jobs:
+  watermark:
+    if: "!contains(github.event.head_commit.message, '[résultat]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.48.0
+      - run: python tools/watermark-remote.py
+      - name: Déposer le résultat sur la branche
+        run: |
+          git config user.name "AFA Tours filigrane"
+          git config user.email "afatours23@gmail.com"
+          git add wm-out
+          git commit -m "Photos filigranées [résultat]"
+          git push
