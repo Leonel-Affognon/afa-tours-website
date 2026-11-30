@@ -55,9 +55,80 @@ for src in sorted(glob.glob(os.path.join(ROOT, "img", "**", "*.jp*g"), recursive
 with open(os.path.join(OUT, "manifest.json"), "w") as f:
     json.dump(manifest, f, separators=(",", ":"))
 
+# ---------------------------------------------------------------------------
+# Photos envoyées depuis l'admin (stockage Supabase « afa-public-media ») :
+# même traitement, versions rangées dans img/opt/r/. Seules les photos du site
+# lui-même sont traitées (jamais celles d'autres sites).
+import io, urllib.request, urllib.parse
+REMOTE_DIR = os.path.join(OUT, "r")
+os.makedirs(REMOTE_DIR, exist_ok=True)
+remote = {}
+try:
+    OLD_R = json.load(open(os.path.join(REMOTE_DIR, "manifest.json")))
+except Exception:
+    OLD_R = {}
+def storage_urls():
+    cfg = json.load(open(os.path.join(ROOT, "tools", "seo-config.json")))
+    base = cfg["supabase_url"] + "/rest/v1/"
+    h = {"apikey": cfg["supabase_key"], "Authorization": "Bearer " + cfg["supabase_key"]}
+    found = set()
+    for q in ["site_items?select=fr,en&status=eq.published",
+              "public_media?select=public_url,media_type",
+              "tours?select=cover_image,gallery&status=eq.published",
+              "destinations?select=cover_image,gallery"]:
+        try:
+            data = json.load(urllib.request.urlopen(urllib.request.Request(base + q, headers=h), timeout=30))
+        except Exception as e:
+            raise RuntimeError("lecture impossible : " + q.split("?")[0])
+        txt = json.dumps(data)
+        for u in __import__("re").findall(r'https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/afa-public-media/[^"\s?]+', txt):
+            if __import__("re").search(r"\.(jpe?g|png|webp)$", u, __import__("re").I):
+                found.add(u)
+    return sorted(found)
+try:
+    urls = storage_urls()
+except Exception as e:
+    urls = []
+    print("Stockage injoignable (" + str(e)[:60] + ") : versions précédentes conservées")
+    remote = OLD_R
+for u in urls:
+    rid = hashlib.sha1(u.encode()).hexdigest()[:14]
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "AFA-Tours-optimizer"}), timeout=60).read()
+    except Exception as e:
+        if u in OLD_R:
+            remote[u] = OLD_R[u]
+        print("  photo injoignable, gardée telle quelle :", u.rsplit("/", 1)[-1])
+        continue
+    sha = hashlib.sha1(raw).hexdigest()[:12]
+    old = OLD_R.get(u)
+    if old and old.get("s") == sha and all(os.path.exists(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp")) for w in old["v"]):
+        remote[u] = old
+        continue
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+    w0, h0 = im.size
+    made, full = [], False
+    for w in WIDTHS:
+        if made and full:
+            break
+        tw = min(w, w0); full = tw == w0
+        img = im if tw == w0 else im.resize((tw, round(h0 * tw / w0)), Image.LANCZOS)
+        img.save(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp"), "WEBP", quality=QUALITY, method=6)
+        made.append(w)
+    remote[u] = {"id": rid, "w": w0, "h": h0, "v": made, "s": sha}
+# versions des photos retirées du site : supprimées
+keep = {f"{m['id']}-{w}.webp" for m in remote.values() for w in m["v"]}
+for fn in os.listdir(REMOTE_DIR):
+    if fn.endswith(".webp") and fn not in keep:
+        os.remove(os.path.join(REMOTE_DIR, fn))
+with open(os.path.join(REMOTE_DIR, "manifest.json"), "w") as f:
+    json.dump(remote, f, separators=(",", ":"), sort_keys=True)
+print(f"{len(remote)} photos de l'admin traitées")
+
 tpl = open(os.path.join(ROOT, "tools", "afa-img.template.js")).read()
 with open(os.path.join(ROOT, "afa-img.js"), "w") as f:
-    f.write(tpl.replace("__MANIFEST__", json.dumps(manifest, separators=(",", ":"))))
+    f.write(tpl.replace("__MANIFEST__", json.dumps(manifest, separators=(",", ":")))
+             .replace("__REMOTE__", json.dumps({u: [m["id"], m["w"], m["h"], m["v"]] for u, m in sorted(remote.items())}, separators=(",", ":"))))
 
 tot_src = sum(os.path.getsize(os.path.join(ROOT, k)) for k in manifest)
 tot_mid = sum(os.path.getsize(os.path.join(OUT, f"{os.path.splitext(os.path.basename(k))[0]}-800.webp"))

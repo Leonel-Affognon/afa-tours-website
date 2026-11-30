@@ -7,6 +7,10 @@
 (function () {
   "use strict";
   var M = __MANIFEST__;
+  // Photos envoyées depuis l'admin : adresse -> [id, largeur, hauteur, tailles]
+  var R = __REMOTE__;
+  var ROOT = "";
+  try { ROOT = document.currentScript.src.replace(/afa-img\.js(\?.*)?$/, ""); } catch (e) {}
   var webp = false;
   try { webp = document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; } catch (e) {}
   if (!webp) return;
@@ -25,6 +29,11 @@
   }
   function pick(k, need) {
     var v = M[k].v, w = v[v.length - 1];
+    for (var i = 0; i < v.length; i++) if (v[i] >= need) { w = v[i]; break; }
+    return w;
+  }
+  function rpick(r, need) {
+    var v = r[3], w = v[v.length - 1];
     for (var i = 0; i < v.length; i++) if (v[i] >= need) { w = v[i]; break; }
     return w;
   }
@@ -54,6 +63,11 @@
     if (!u) return null;
     var need = width(el);
     if (!need) { watch(el); need = 480; }
+    var ro = u.match(/img\/opt\/r\/([0-9a-f]+)-(\d+)\.webp$/);
+    if (ro) {
+      for (var ru in R) if (R[ru][0] === ro[1]) { var rw = rpick(R[ru], need); return rw > +ro[2] ? u.replace(/-\d+\.webp$/, "-" + rw + ".webp") : null; }
+      return null;
+    }
     var o = u.match(/^(.*?)img\/opt\/([\w-]+)-(\d+)\.webp$/);
     if (o) { // déjà optimisée : on monte en taille seulement si l'écran le demande
       var ok = OPT[o[2]];
@@ -63,6 +77,8 @@
     }
     var k = key(u);
     if (k) return file(k, pick(k, need), prefixOf(u.replace(/^\.\//, "")));
+    var r = R[u.split("?")[0]];
+    if (r && ROOT) return ROOT + "img/opt/r/" + r[0] + "-" + rpick(r, need) + ".webp";
     if (/static\.wixstatic\.com\/media\/.+\/v1\/fill\//.test(u)) return wix(u, need, el);
     if (/images\.unsplash\.com\//.test(u) && /[?&]w=\d+/.test(u)) { var y = unsplash(u, Math.max(480, Math.ceil(need / 160) * 160)); return y !== u ? y : null; }
     return null;
