@@ -15,8 +15,12 @@ Le navigateur choisit lui-même la bonne taille (afa-img.js).
 import glob, hashlib, json, os
 from PIL import Image, ImageOps
 
-WIDTHS = [480, 800, 1200, 1600]
-QUALITY = 82  # WebP 82 : aucune différence visible à l'œil nu
+WIDTHS = [480, 800, 1200, 1600, 2000, 2400]
+# Téléphone (480, 800) : WebP 82, déjà sans différence visible sur un petit écran.
+# Ordinateur et tablette (1200 et plus) : WebP 88, pour une netteté maximale sur grand écran.
+def QUALITY_FOR(w):
+    return 82 if w <= 800 else 88
+SETTINGS = "w2400-q82-88"  # change cette valeur pour refaire toutes les versions
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "img", "opt")
 os.makedirs(OUT, exist_ok=True)
@@ -33,7 +37,7 @@ for src in sorted(glob.glob(os.path.join(ROOT, "img", "**", "*.jp*g"), recursive
     base = os.path.splitext(os.path.basename(src))[0]
     sha = hashlib.sha1(open(src, "rb").read()).hexdigest()[:12]
     old = OLD.get(rel)
-    if old and old.get("s") == sha and all(os.path.exists(os.path.join(OUT, f"{base}-{w}.webp")) for w in old["v"]):
+    if old and old.get("s") == sha and old.get("q") == SETTINGS and all(os.path.exists(os.path.join(OUT, f"{base}-{w}.webp")) for w in old["v"]):
         manifest[rel] = old  # photo inchangée : on garde ses versions
         continue
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
@@ -48,9 +52,9 @@ for src in sorted(glob.glob(os.path.join(ROOT, "img", "**", "*.jp*g"), recursive
         dst = os.path.join(OUT, f"{base}-{w}.webp")
         if True:
             img = im if tw == w0 else im.resize((tw, round(h0 * tw / w0)), Image.LANCZOS)
-            img.save(dst, "WEBP", quality=QUALITY, method=6)
+            img.save(dst, "WEBP", quality=QUALITY_FOR(w), method=6)
         made.append(w)
-    manifest[rel] = {"w": w0, "h": h0, "v": made, "s": sha}
+    manifest[rel] = {"w": w0, "h": h0, "v": made, "s": sha, "q": SETTINGS}
 
 with open(os.path.join(OUT, "manifest.json"), "w") as f:
     json.dump(manifest, f, separators=(",", ":"))
@@ -124,7 +128,7 @@ for u in urls:
         continue
     sha = hashlib.sha1(raw).hexdigest()[:12]
     old = OLD_R.get(u)
-    if old and old.get("s") == sha and all(os.path.exists(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp")) for w in old["v"]):
+    if old and old.get("s") == sha and old.get("q") == SETTINGS and all(os.path.exists(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp")) for w in old["v"]):
         remote[u] = old
         continue
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
@@ -135,9 +139,9 @@ for u in urls:
             break
         tw = min(w, w0); full = tw == w0
         img = im if tw == w0 else im.resize((tw, round(h0 * tw / w0)), Image.LANCZOS)
-        img.save(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp"), "WEBP", quality=QUALITY, method=6)
+        img.save(os.path.join(REMOTE_DIR, f"{rid}-{w}.webp"), "WEBP", quality=QUALITY_FOR(w), method=6)
         made.append(w)
-    remote[u] = {"id": rid, "w": w0, "h": h0, "v": made, "s": sha}
+    remote[u] = {"id": rid, "w": w0, "h": h0, "v": made, "s": sha, "q": SETTINGS}
 # versions des photos retirées du site : supprimées
 keep = {f"{m['id']}-{w}.webp" for m in remote.values() for w in m["v"]}
 for fn in os.listdir(REMOTE_DIR):
