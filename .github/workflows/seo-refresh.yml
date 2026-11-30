@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      indexnow:
+        description: "Prévenir Bing de toutes les pages maintenant"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["img/**.jpg", "img/**.jpeg"]
@@ -41,3 +46,8 @@ jobs:
           if git diff --cached --quiet; then echo "Rien à mettre à jour"; exit 0; fi
           git commit -m "Référencement : mise à jour automatique des pages circuits et du sitemap"
           git push
+          sleep 90
+          python3 tools/indexnow.py
+      - name: Prévenir Bing de toutes les pages (lancement manuel)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.indexnow }}
+        run: python3 tools/indexnow.py

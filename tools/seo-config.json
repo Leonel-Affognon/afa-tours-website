@@ -1,5 +1,6 @@
 {
  "base": "https://leonel-affognon.github.io/afa-tours-website/",
  "supabase_url": "https://lyynaepphjrszkpcytgl.supabase.co",
- "supabase_key": "sb_publishable_2DA0GRjPsS36TcShJuve8A_txGFGO35"
+ "supabase_key": "sb_publishable_2DA0GRjPsS36TcShJuve8A_txGFGO35",
+ "indexnow_key": "b4d83c9c7286b1d99302c5b61f87ae9a"
 }
