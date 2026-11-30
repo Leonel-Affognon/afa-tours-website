@@ -68,7 +68,7 @@ export function choosePlacement(w, h, faces, textW, textH) {
   }, 0);
   const ys = [0.5, 0.6, 0.4, 0.7, 0.3, 0.8, 0.2, 0.88, 0.12];
   let best = null;
-  for (const scale of [1, 0.8, 0.65]) {
+  for (const scale of [1, 0.85]) {
     const tw = textW * scale, th = textH * scale, m = th * 0.3;
     for (const cy of ys) {
       const box = { x: w / 2 - tw / 2 - m, y: cy * h - th / 2 - m, w: tw + 2 * m, h: th + 2 * m };
@@ -80,8 +80,8 @@ export function choosePlacement(w, h, faces, textW, textH) {
   }
   return best ? { cx: best.cx, cy: best.cy, scale: best.scale } : { cx: 0.5, cy: 0.5, scale: 1 };
 }
-// Si la détection échoue : texte réduit, tout en bas de la photo.
-const SAFE = { cx: 0.5, cy: 0.9, scale: 0.65 };
+// Si la détection échoue : même taille, dans le bas de la photo (zone rarement occupée par un visage).
+const SAFE = { cx: 0.5, cy: 0.85, scale: 1 };
 
 function luminance(cv, x, y, bw, bh) {
   try {
