@@ -97,9 +97,7 @@ def storage_urls():
     return sorted(found)
 # Photos de Coach Léonel encore hébergées sur un autre site (confirmé par lui) : même photo,
 # simplement servie depuis le site AFA Tours en version légère (l'original n'est pas modifié).
-OWN_EXTERNAL = [
-    "https://www.efratnakash.com/galleries_l_pics/africa/ghana-togo-benin-vodou/45-20260107_144041.jpg",
-]
+OWN_EXTERNAL = []  # (la photo efratnakash.com a été retirée du site le 30 nov. 2026, à sa demande)
 def page_urls():
     found = set()
     for fn in ["index.html"]:
