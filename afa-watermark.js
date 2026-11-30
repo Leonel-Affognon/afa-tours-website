@@ -31,12 +31,12 @@ export async function prepareFaces() { try { await loadFaceApi(); return true; }
 
 export async function findFaces(source, w, h) {
   const run = async (fa) => {
-    const s = Math.min(1, 640 / Math.max(w, h));
+    const s = Math.min(1, 960 / Math.max(w, h));
     const c = document.createElement("canvas");
     c.width = Math.round(w * s); c.height = Math.round(h * s);
     c.getContext("2d").drawImage(source, 0, 0, c.width, c.height);
     try {
-      const dets = await withTimeout(fa.detectAllFaces(c, new fa.SsdMobilenetv1Options({ minConfidence: 0.3, maxResults: 50 })), 20000);
+      const dets = await withTimeout(fa.detectAllFaces(c, new fa.SsdMobilenetv1Options({ minConfidence: 0.25, maxResults: 80 })), 20000);
       return dets.map((d) => ({ x: d.box.x / c.width, y: d.box.y / c.height, w: d.box.width / c.width, h: d.box.height / c.height }));
     } finally { c.width = c.height = 0; }
   };
@@ -109,8 +109,8 @@ export function detailMap(cv, w, h) {
 // sur une zone calme (ciel, mur, sol) plutôt que sur des écritures ou des détails, et près du centre.
 export function choosePlacement(w, h, faces, textW, textH, detail) {
   const zones = (faces || []).map((f) => ({
-    x: (f.x - f.w * 0.2) * w, y: (f.y - f.h * 0.4) * h,
-    w: f.w * 1.4 * w, h: f.h * 1.7 * h,
+    x: (f.x - f.w * 0.5) * w, y: (f.y - f.h * 0.6) * h,
+    w: f.w * 2 * w, h: f.h * 2.3 * h,
   }));
   const overlap = (b) => zones.reduce((t, z) => {
     const ox = Math.max(0, Math.min(b.x + b.w, z.x + z.w) - Math.max(b.x, z.x));
@@ -125,7 +125,7 @@ export function choosePlacement(w, h, faces, textW, textH, detail) {
     return t + (ox * oy) / (b.w * b.h);
   }, 0);
   const ys = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.12, 0.88];
-  const xs = [0.5, 0.38, 0.62, 0.3, 0.7];
+  const xs = [0.5, 0.42, 0.58, 0.36, 0.64, 0.3, 0.7, 0.25, 0.75];
   let best = null, fallback = null;
   for (const scale of [1.15, 1, 0.85, 0.72]) {
     const tw = textW * scale, th = textH * scale, m = th * 0.25;
@@ -194,12 +194,59 @@ function drawSignature(ctx, cv, x, y, fs) {
   ctx.font = titleFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.06) + "px";
   ctx.lineWidth = Math.max(1, fs * 0.03); ctx.strokeStyle = halo + "0.22)";
   ctx.strokeText(TITLE, x + fs * 0.03, base);
-  ctx.fillStyle = col + "0.68)"; ctx.fillText(TITLE, x + fs * 0.03, base);
+  ctx.fillStyle = col + "0.76)"; ctx.fillText(TITLE, x + fs * 0.03, base);
   const lw = fs * 2.4; ctx.shadowBlur = Math.max(1, fs * 0.15);
-  ctx.fillStyle = col + "0.58)"; ctx.fillRect(x - lw / 2, base + fs * 0.32, lw, Math.max(1, fs * 0.035));
+  ctx.fillStyle = col + "0.64)"; ctx.fillRect(x - lw / 2, base + fs * 0.32, lw, Math.max(1, fs * 0.035));
   ctx.font = subFont(fs); if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.1) + "px";
-  ctx.fillStyle = col + "0.66)"; ctx.fillText(SUBTITLE, x + fs * 0.05, base + fs * 0.78);
+  ctx.fillStyle = col + "0.74)"; ctx.fillText(SUBTITLE, x + fs * 0.05, base + fs * 0.78);
   ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+}
+
+// Motif de sécurité en arrière-plan : « AFA TOURS » répété en diagonale, presque imperceptible
+// (teinte ajustée à chaque endroit de la photo), jamais sur la signature ni sur un visage.
+// Il rend inutile le recadrage de la signature sans distraire le regard.
+function drawGuard(ctx, cv, w, h, sig, faces) {
+  const tw = 48, th = Math.max(1, Math.round(48 * h / w)), tc = document.createElement("canvas");
+  tc.width = tw; tc.height = th;
+  let px = null;
+  try { const tx = tc.getContext("2d"); tx.drawImage(cv, 0, 0, tw, th); px = tx.getImageData(0, 0, tw, th).data; } catch (_) {}
+  const lumAt = (x, y) => {
+    if (!px) return 128;
+    const i = (Math.min(th - 1, Math.max(0, Math.floor(y / h * th))) * tw + Math.min(tw - 1, Math.max(0, Math.floor(x / w * tw)))) * 4;
+    return 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+  };
+  const fs = Math.max(10, Math.round(Math.min(w, h) * 0.026));
+  const avoid = [{ x0: sig.x0 - fs * 1.5, y0: sig.y0 - fs * 1.5, x1: sig.x1 + fs * 1.5, y1: sig.y1 + fs * 1.5 }];
+  for (const f of faces || []) {
+    const mx = f.w * 0.6, my = f.h * 0.6;
+    avoid.push({ x0: f.x * w - mx * w, y0: f.y * h - my * h, x1: (f.x + f.w) * w + mx * w, y1: (f.y + f.h) * h + my * h });
+  }
+  ctx.save();
+  ctx.font = "italic 500 " + fs + "px AFAWMSerif, Georgia, serif";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * 0.08) + "px";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const tW = ctx.measureText(TITLE).width, half = tW / 2 + fs * 0.4;
+  const sx = tW * 2.2, sy = fs * 5.6, ang = -30 * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+  const R = Math.hypot(w, h);
+  for (let j = -Math.ceil(R / sy); j <= Math.ceil(R / sy); j++) {
+    for (let i = -Math.ceil(R / sx); i <= Math.ceil(R / sx); i++) {
+      const u = i * sx + (j % 2 ? sx / 2 : 0), v = j * sy;
+      const x = w / 2 + u * ca - v * sa, y = h / 2 + u * sa + v * ca;
+      if (x < -tW || x > w + tW || y < -fs || y > h + fs) continue;
+      const ex = Math.abs(ca) * half + fs * 0.6, ey = Math.abs(sa) * half + fs * 0.6;
+      if (avoid.some((a) => x + ex > a.x0 && x - ex < a.x1 && y + ey > a.y0 && y - ey < a.y1)) continue;
+      const L = lumAt(x, y);
+      // double ton régulier (comme les banques d'images professionnelles) : liseré sombre très fin + remplissage clair,
+      // lisible de la même façon sur toutes les couleurs, sans taches plus fortes à certains endroits
+      ctx.setTransform(ca, sa, -sa, ca, x, y);
+      ctx.lineWidth = Math.max(1, fs * 0.05);
+      ctx.strokeStyle = "rgba(30,18,8," + (L > 150 ? 0.15 : 0.11) + ")";
+      ctx.strokeText(TITLE, 0, 0);
+      ctx.fillStyle = "rgba(255,248,236," + (L > 150 ? 0.17 : 0.2) + ")";
+      ctx.fillText(TITLE, 0, 0);
+    }
+  }
+  ctx.restore();
 }
 
 function setFont(ctx, fs) {
@@ -244,7 +291,9 @@ export async function watermarkBlob(blob, type) {
   const box = signatureSize(ctx, base);
   const p = choosePlacement(w, h, faces === null ? [] : faces, box.w, box.h, detailMap(cv, w, h));
   const fs = Math.max(12, Math.round(base * p.scale));
-  drawSignature(ctx, cv, p.cx * w, p.cy * h, fs);
+  const sb = signatureSize(ctx, fs), sx = p.cx * w, sy = p.cy * h;
+  drawGuard(ctx, cv, w, h, { x0: sx - sb.w / 2, y0: sy - sb.h / 2, x1: sx + sb.w / 2, y1: sy + sb.h / 2 }, faces || []);
+  drawSignature(ctx, cv, sx, sy, fs);
 
   const out = mime === "image/png" ? "image/png" : mime === "image/webp" ? "image/webp" : "image/jpeg";
   const res = await new Promise((r) => cv.toBlob(r, out, out === "image/png" ? undefined : 0.88));
