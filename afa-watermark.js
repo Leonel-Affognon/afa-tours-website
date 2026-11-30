@@ -249,6 +249,84 @@ function drawGuard(ctx, cv, w, h, sig, faces) {
   ctx.restore();
 }
 
+
+// Signature invisible : motif pseudo-aléatoire ±1 (clé « AFA TOURS »), en cellules de 4 px répétées
+// toutes les 128 px, ajouté très faiblement à la luminosité. Invisible à l'œil, il résiste au recadrage
+// et à la compression ; tools/verifier-signature.py le retrouve sur une photo copiée (preuve de propriété).
+export const INV_CELL = 4, INV_N = 32;
+export function invisiblePattern() {
+  let a = 0x41464154; // « AFAT »
+  const rnd = () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const p = new Int8Array(INV_N * INV_N);
+  for (let i = 0; i < p.length; i++) p[i] = rnd() < 0.5 ? -1 : 1;
+  return p;
+}
+function embedInvisible(ctx, w, h) {
+  try {
+    const img = ctx.getImageData(0, 0, w, h), d = img.data, P = invisiblePattern();
+    // force adaptée à chaque zone : presque nulle sur les aplats (ciel, murs lisses), plus forte dans les textures
+    const cw = Math.ceil(w / INV_CELL), ch = Math.ceil(h / INV_CELL), mean = new Float32Array(cw * ch), rng = new Float32Array(cw * ch);
+    for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
+      let t = 0, n = 0, lo = 255, hi = 0;
+      for (let y = cy * INV_CELL; y < Math.min(h, cy * INV_CELL + INV_CELL); y++) for (let x = cx * INV_CELL; x < Math.min(w, cx * INV_CELL + INV_CELL); x++) {
+        const i = (y * w + x) * 4, L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        t += L; n++; if (L < lo) lo = L; if (L > hi) hi = L;
+      }
+      mean[cy * cw + cx] = t / n; rng[cy * cw + cx] = hi - lo;
+    }
+    const str = new Uint8Array(cw * ch);
+    for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
+      const k = cy * cw + cx, m = mean[k];
+      const nb = (mean[cy * cw + Math.max(0, cx - 1)] + mean[cy * cw + Math.min(cw - 1, cx + 1)] + mean[Math.max(0, cy - 1) * cw + cx] + mean[Math.min(ch - 1, cy + 1) * cw + cx]) / 4;
+      const tex = Math.abs(m - nb) + rng[k] / 2;
+      str[k] = tex < 3 ? 1 : tex < 8 ? 2 : 4;
+    }
+    for (let y = 0; y < h; y++) {
+      const row = ((y / INV_CELL) | 0) % INV_N * INV_N, crow = ((y / INV_CELL) | 0) * cw;
+      for (let x = 0; x < w; x++) {
+        const cx = (x / INV_CELL) | 0, v = P[row + cx % INV_N] * str[crow + cx], i = (y * w + x) * 4;
+        d[i] = Math.min(255, Math.max(0, d[i] + v)); d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + v)); d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + v));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  } catch (e) { console.warn("Signature invisible non appliquée :", e); }
+}
+
+// Mention de droits d'auteur dans le fichier JPEG (EXIF : Artist, Copyright, ImageDescription).
+const COPYRIGHT = "Copyright (c) AFA Tours - Afrique Authentique Innovant. Tous droits reserves. Reproduction interdite sans autorisation.";
+function exifSegment() {
+  const enc = (t) => { const b = new TextEncoder().encode(t); const o = new Uint8Array(b.length + 1); o.set(b); return o; };
+  const tags = [[0x010E, enc("Photo AFA Tours - Benin")], [0x013B, enc("AFA Tours")], [0x8298, enc(COPYRIGHT)]];
+  const ifdLen = 2 + tags.length * 12 + 4;
+  let dataLen = 0; tags.forEach(([, v]) => { if (v.length > 4) dataLen += v.length + (v.length & 1); });
+  const tiff = new Uint8Array(8 + ifdLen + dataLen), dv = new DataView(tiff.buffer);
+  tiff.set([0x49, 0x49, 0x2A, 0x00, 8, 0, 0, 0]);
+  dv.setUint16(8, tags.length, true);
+  let off = 8 + ifdLen, e = 10;
+  for (const [tag, v] of tags) {
+    dv.setUint16(e, tag, true); dv.setUint16(e + 2, 2, true); dv.setUint32(e + 4, v.length, true);
+    if (v.length <= 4) tiff.set(v, e + 8); else { dv.setUint32(e + 8, off, true); tiff.set(v, off); off += v.length + (v.length & 1); }
+    e += 12;
+  }
+  dv.setUint32(e, 0, true);
+  const head = new Uint8Array([0x45, 0x78, 0x69, 0x66, 0, 0]);
+  const len = 2 + head.length + tiff.length;
+  const seg = new Uint8Array(2 + len);
+  seg.set([0xFF, 0xE1, len >> 8, len & 255]); seg.set(head, 4); seg.set(tiff, 10);
+  return seg;
+}
+async function addCopyright(blob) {
+  try {
+    const b = new Uint8Array(await blob.arrayBuffer());
+    if (b[0] !== 0xFF || b[1] !== 0xD8) return blob;
+    let pos = 2;
+    if (b[2] === 0xFF && b[3] === 0xE0) pos = 4 + ((b[4] << 8) | b[5]); // après l'en-tête JFIF
+    const seg = exifSegment(), out = new Uint8Array(b.length + seg.length);
+    out.set(b.subarray(0, pos)); out.set(seg, pos); out.set(b.subarray(pos), pos + seg.length);
+    return new Blob([out], { type: "image/jpeg" });
+  } catch (_) { return blob; }
+}
+
 function setFont(ctx, fs) {
   ctx.font = "700 " + fs + "px Manrope, 'Helvetica Neue', Arial, sans-serif";
   if ("letterSpacing" in ctx) ctx.letterSpacing = Math.round(fs * SPACING) + "px";
@@ -294,9 +372,11 @@ export async function watermarkBlob(blob, type) {
   const sb = signatureSize(ctx, fs), sx = p.cx * w, sy = p.cy * h;
   drawGuard(ctx, cv, w, h, { x0: sx - sb.w / 2, y0: sy - sb.h / 2, x1: sx + sb.w / 2, y1: sy + sb.h / 2 }, faces || []);
   drawSignature(ctx, cv, sx, sy, fs);
+  embedInvisible(ctx, w, h);
 
   const out = mime === "image/png" ? "image/png" : mime === "image/webp" ? "image/webp" : "image/jpeg";
   const res = await new Promise((r) => cv.toBlob(r, out, out === "image/png" ? undefined : 0.88));
   cv.width = cv.height = 0; // libère la mémoire (important sur iPhone)
-  return res || null;
+  if (!res) return null;
+  return out === "image/jpeg" ? await addCopyright(res) : res;
 }
