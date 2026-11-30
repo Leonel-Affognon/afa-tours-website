@@ -1411,7 +1411,7 @@ else if(n.nodeType===1){if(/^(SCRIPT|STYLE)$/.test(n.tagName))return;for(const a
 n.childNodes.forEach(node)}}
 function run(root){busy=true;try{node(root||document.body)}finally{busy=false}}
 window.__trDom=run;window.__trConv=function(s){return conv(String(s))};if(window.AFA_AT)AFA_AT.onUpdate(function(){if(lg()==='en')all()});
-let tm;const mo=new MutationObserver(ms=>{if(busy)return;clearTimeout(tm);tm=setTimeout(()=>{if(lg()==='en'||document.__trWas){busy=true;try{ms.forEach(m=>{m.addedNodes.forEach(node);if(m.type==='characterData')node(m.target)})}finally{busy=false}}},30)});
+let tm,pend=[];const mo=new MutationObserver(ms=>{if(busy)return;pend.push(...ms);clearTimeout(tm);tm=setTimeout(()=>{const all=pend;pend=[];if(lg()==='en'||document.__trWas){busy=true;try{all.forEach(m=>{m.addedNodes.forEach(node);if(m.type==='characterData')node(m.target)})}finally{busy=false}}},30)});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 function all(){document.__trWas=lg()==='en';if(document.__t0===undefined)document.__t0=document.title;document.title=lg()==='en'?conv(document.__t0):document.__t0;run(document.body)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]'))setTimeout(all,60);setTimeout(()=>{if(lg()==='en')run(document.body)},200)});
