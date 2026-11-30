@@ -142,7 +142,15 @@ export async function watermarkBlob(blob, type) {
   const dark = luminance(cv, x - tw / 2, y - fs * 0.6, tw, fs * 1.2) > 150;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = dark ? "rgba(20,20,20,0.20)" : "rgba(255,255,255,0.30)";
+  // Lettres + fin contour de la couleur opposée : lisible sur toutes les couleurs, sans gâcher la photo.
+  ctx.lineJoin = "round";
+  ctx.lineWidth = Math.max(1.5, fs * 0.045);
+  ctx.strokeStyle = dark ? "rgba(255,255,255,0.30)" : "rgba(0,0,0,0.28)";
+  ctx.shadowColor = dark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.30)";
+  ctx.shadowBlur = Math.max(2, fs * 0.12);
+  ctx.strokeText(WATERMARK_TEXT, x, y);
+  ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+  ctx.fillStyle = dark ? "rgba(20,20,20,0.34)" : "rgba(255,255,255,0.42)";
   ctx.fillText(WATERMARK_TEXT, x, y);
 
   const out = mime === "image/png" ? "image/png" : mime === "image/webp" ? "image/webp" : "image/jpeg";
