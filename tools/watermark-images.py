@@ -2,7 +2,7 @@
 """Filigrane AFA TOURS pour les photos du dépôt (img/).
 
 Utilise exactement le code du site (afa-watermark.js) dans Chrome sans écran :
-« AFA TOURS » discret au centre, couleur adaptée, jamais sur un visage.
+« AFA TOURS / Afrique Authentique Innovant », placé sur une zone calme, jamais sur un visage, une écriture ou le sujet principal.
 Idempotent : les photos déjà traitées sont listées dans tools/watermarked.txt.
 
 Usage (depuis la racine du dépôt) :
@@ -15,7 +15,8 @@ import base64, functools, http.server, os, sys, threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DONE = os.path.join(ROOT, "tools", "watermarked.txt")
 EXT = (".jpg", ".jpeg", ".png", ".webp")
-SKIP = {"afa-tours-logo.jpg"}
+SKIP = {"afa-tours-logo.jpg", "og-afa-tours.jpg"}
+SKIP_DIRS = ("img/opt", "img/icons")
 CHROME = next((p for p in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if os.path.exists(p)), None)
 
 JS = """async ([b64, type]) => {
@@ -41,6 +42,8 @@ def main():
         for f in sorted(files):
             if f.lower().endswith(EXT) and f not in SKIP:
                 rel = os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, "/")
+                if rel.startswith(SKIP_DIRS):
+                    continue
                 if rel not in done:
                     todo.append(rel)
     if not todo:
