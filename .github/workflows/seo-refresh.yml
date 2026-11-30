@@ -1,12 +1,14 @@
 name: AFA référencement (pages circuits, sitemap, photos)
 
-# Met à jour automatiquement, chaque nuit, les pages lues par Google et les IA
+# Met à jour automatiquement, toutes les heures, les pages lues par Google et les IA
 # (circuits, Vodun Days, blog, sitemap, llms.txt) à partir du contenu publié dans l'admin,
 # et prépare les versions légères des nouvelles photos ajoutées dans img/.
 # Ne touche à rien d'autre. Lancement manuel possible : Actions > Run workflow.
 on:
   schedule:
-    - cron: "17 3 * * *"
+    # Toutes les heures : une photo ajoutée ou refaite dans l'admin (filigrane, etc.)
+    # est allégée dans l'heure, au lieu d'attendre la nuit.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       indexnow:
@@ -15,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["img/**.jpg", "img/**.jpeg"]
+    paths: ["img/**.jpg", "img/**.jpeg", "tools/optimize-images.py", "tools/afa-img.template.js"]
 
 permissions:
   contents: write

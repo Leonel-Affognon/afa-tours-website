@@ -72,21 +72,43 @@ def storage_urls():
     base = cfg["supabase_url"] + "/rest/v1/"
     h = {"apikey": cfg["supabase_key"], "Authorization": "Bearer " + cfg["supabase_key"]}
     found = set()
-    for q in ["site_items?select=fr,en&status=eq.published",
-              "public_media?select=public_url,media_type",
-              "tours?select=cover_image,gallery&status=eq.published",
-              "destinations?select=cover_image,gallery"]:
+    # Toutes les colonnes de tout ce que le public voit : aucune photo de l'admin n'est oubliée.
+    for q in ["site_items?select=*&status=eq.published",
+              "public_media?select=*",
+              "tours?select=*&status=eq.published",
+              "destinations?select=*",
+              "afa_site_settings?select=*",
+              "reviews?select=*"]:
         try:
             data = json.load(urllib.request.urlopen(urllib.request.Request(base + q, headers=h), timeout=30))
         except Exception as e:
+            if q.split("?")[0] in ("afa_site_settings", "reviews"):
+                print("  (table facultative illisible : " + q.split("?")[0] + ")")
+                continue
             raise RuntimeError("lecture impossible : " + q.split("?")[0])
         txt = json.dumps(data)
         for u in __import__("re").findall(r'https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/afa-public-media/[^"\s?]+', txt):
             if __import__("re").search(r"\.(jpe?g|png|webp)$", u, __import__("re").I):
                 found.add(u)
     return sorted(found)
+# Photos de Coach Léonel encore hébergées sur un autre site (confirmé par lui) : même photo,
+# simplement servie depuis le site AFA Tours en version légère (l'original n'est pas modifié).
+OWN_EXTERNAL = [
+    "https://www.efratnakash.com/galleries_l_pics/africa/ghana-togo-benin-vodou/45-20260107_144041.jpg",
+]
+def page_urls():
+    found = set()
+    for fn in ["index.html"]:
+        try:
+            t = open(os.path.join(ROOT, fn), encoding="utf-8").read()
+        except Exception:
+            continue
+        for u in __import__("re").findall(r'https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/afa-public-media/[^"\'\s?)]+', t):
+            if __import__("re").search(r"\.(jpe?g|png|webp)$", u, __import__("re").I):
+                found.add(u)
+    return found
 try:
-    urls = storage_urls()
+    urls = sorted(set(storage_urls()) | page_urls() | set(OWN_EXTERNAL))
 except Exception as e:
     urls = []
     print("Stockage injoignable (" + str(e)[:60] + ") : versions précédentes conservées")
