@@ -89,7 +89,7 @@
       case "minimal":
         head = '<header class="lay-h lay-plain"><div class="lay-in">' + tl + "</div>" + (cover ? '<figure class="im lay-wide">' + cover + "</figure>" : "") + "</header>"; break;
       case "arches":
-        head = '<header class="lay-h lay-plain"><div class="lay-in">' + tl + "</div>" + (cover ? '<div class="lay-frame lay-abig">' + cover + "</div>" : "") + '<div class="lay-orn" aria-hidden="true">✦ ✦ ✦</div></header>'; break;
+        head = '<header class="lay-h lay-plain"><div class="lay-in">' + tl + "</div>" + (cover ? '<div class="lay-arch lay-abig">' + cover + "</div>" : "") + '<div class="lay-orn" aria-hidden="true">✦ ✦ ✦</div></header>'; break;
       case "mosaique":
         head = '<header class="lay-h lay-mos">' + (cover ? '<div class="lay-mgrid">' + cover + "</div>" : "") + '<div class="lay-in">' + tl + "</div></header>"; break;
       default: // classique, etapes, fiche
@@ -120,7 +120,7 @@
       f.classList.add("lay-w");
     });
     if (lay === "carnet") figs.forEach(function (f, i) { if (!f.classList.contains("lay-w")) f.style.setProperty("--rot", (i % 2 ? 2.5 : -3) + "deg"); });
-    if (lay === "arches") figs.forEach(function (f) { if (!f.classList.contains("lay-w")) f.classList.add("lay-frame"); });
+    if (lay === "arches") figs.forEach(function (f) { if (!f.classList.contains("lay-w")) f.classList.add("lay-arch"); });
 
     if (lay === "mosaique") {
       var g = L.querySelector(".lay-mgrid");
@@ -198,11 +198,10 @@
     ".lay .art-body figure.lay-r,.lay .art-body figure.lay-l{width:44%;margin-top:.35em;margin-bottom:.8em}",
     ".lay .art-body figure.lay-r{float:right;margin-left:1.2em;margin-right:0}",
     ".lay .art-body figure.lay-l{float:left;margin-right:1.2em;margin-left:0}",
-    ".lay .art-body figure.lay-r img,.lay .art-body figure.lay-l img{aspect-ratio:auto;height:auto}",
-    ".lay .art-body h2,.lay .art-body h3{clear:both}",
+    ".lay .art-body figure.lay-r img,.lay .art-body figure.lay-l img{aspect-ratio:3/4}",
     ".lay .art-body .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:1.7em 0}",
     ".lay .art-body .fgrid.n3{grid-template-columns:repeat(3,1fr)}.lay .art-body .fgrid.n4{grid-template-columns:repeat(2,1fr)}",
-    ".lay .art-body .fgrid figure{margin:0}.lay .art-body .fgrid img{aspect-ratio:auto;height:auto}",
+    ".lay .art-body .fgrid figure{margin:0}.lay .art-body .fgrid img{aspect-ratio:1/1;height:auto}",
     "@media(max-width:520px){.lay .art-body figure.lay-r,.lay .art-body figure.lay-l{width:46%}.lay .art-body figure.lay-r{margin-left:.9em}.lay .art-body figure.lay-l{margin-right:.9em}.lay .art-body figcaption{font-size:.8rem}}",
     /* En-têtes */
     ".lay-timg img{width:100%;height:clamp(230px,48vw,420px);object-fit:cover;object-position:50% 35%}",
@@ -286,13 +285,19 @@
     /* 10 · Arches */
     ".lay-arches{background:linear-gradient(180deg,#fff7ee,#fff 420px)}",
     ".lay-arch{border-radius:999px 999px 18px 18px!important;overflow:hidden;border:5px solid var(--or);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--br)!important;padding:0!important}",
-    ".lay-frame{border-radius:18px!important;border:4px solid var(--or);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--br),0 14px 30px rgba(42,12,7,.14)!important;padding:0!important;overflow:hidden;background:#fff}",
-    ".lay .art-body figure.lay-frame img{border-radius:0;box-shadow:none}",
-    ".lay .art-body figure.lay-frame figcaption{padding:8px 10px 10px;margin:0}",
-    ".lay-abig{width:min(420px,80%);margin:22px auto 0}.lay-abig img{display:block;width:100%;height:auto}",
+    ".lay .art-body figure.lay-arch img{border-radius:0;box-shadow:none;aspect-ratio:3/4}",
+    ".lay .art-body figure.lay-arch figcaption{display:none}",
+    ".lay-abig{width:min(400px,76%);aspect-ratio:3/4;margin:22px auto 0}.lay-abig img{width:100%;height:100%;object-fit:cover}",
     ".lay-orn{color:var(--or);letter-spacing:.6em;margin:18px 0 0}",
     ".lay-arches .art-body h3,.lay-arches .art-body h2{color:var(--rd)}",
-    "@media(min-width:701px){.lay-arches .art-body figure.lay-r,.lay-arches .art-body figure.lay-l{width:36%}}"
+    "@media(min-width:701px){.lay-arches .art-body figure.lay-r,.lay-arches .art-body figure.lay-l{width:36%}}",
+    /* Arches : la photo reste entière (cadrage, format et qualité d'origine) ; l'arche est un dôme posé au-dessus */
+    ".lay-arches .lay-arch{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:none!important;aspect-ratio:auto!important;filter:drop-shadow(0 12px 20px rgba(42,12,7,.16))}",
+    ".lay-arches .lay-arch::before{content:'\\2726';display:flex;align-items:center;justify-content:center;aspect-ratio:4/1;background:linear-gradient(180deg,#fff7ee,#fde6cf);color:var(--or);font-size:15px;border:5px solid var(--or);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;box-sizing:border-box}",
+    ".lay-arches .lay-arch img,.lay-arches .art-body figure.lay-arch img,.lay-arches .lay-abig img{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border:5px solid var(--or);border-top:0;border-radius:0 0 16px 16px!important;box-shadow:none!important;box-sizing:border-box}",
+    ".lay-arches .art-body .fgrid img{aspect-ratio:auto!important;height:auto!important}",
+    ".lay-arches .art-body .fgrid{align-items:start}",
+    ".lay-arches .art-body h2,.lay-arches .art-body h3{clear:both}"
   ].join("\n");
 
   function css() {
