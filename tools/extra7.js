@@ -61,7 +61,7 @@ function pk(b,k){var v=cur()==='en'&&b.en&&b.en[k]?b.en[k]:b.fr[k];return v||''}
 window.__openArt=function(i){var B=window.__blog||[],b=B[i];if(!b)return;var en=cur()==='en',body=pk(b,'body'),words=body.split(/\\s+/).length,mins=Math.max(1,Math.round(words/190));
 var url=location.href.split('#')[0]+'#blog',title=pk(b,'title');
 var more=B.map(function(x,j){return [x,j]}).filter(function(p){return p[1]!==i}).slice(0,3);
-var lay=b.fr.layout||'';if(lay&&!window.AFABlog){var sc=document.createElement('script');sc.src='afa-blog.js?v=1';sc.onload=function(){window.__openArt(i)};sc.onerror=function(){b.fr.layout='';window.__openArt(i)};document.head.appendChild(sc);return}
+var lay=b.fr.layout||'';if(lay&&!window.AFABlog){var sc=document.createElement('script');sc.src='afa-blog.js?v=2';sc.onload=function(){window.__openArt(i)};sc.onerror=function(){b.fr.layout='';window.__openArt(i)};document.head.appendChild(sc);return}
 var h='<div class="art-bar"><i></i></div><div class="art-hero"'+(b.fr.img?' style="background-image:url('+E(b.fr.img)+')"':'')+'><div class="in">'+(b.fr.cat?'<span class="art-cat">'+E(b.fr.cat)+'</span>':'')+'<h1>'+E(title)+'</h1><div class="art-meta"><span>'+E(b.fr.author||'Équipe AFA TOURS')+'</span>'+(b.fr.date?'<span>'+E(b.fr.date)+'</span>':'')+'<span>'+mins+' min '+(en?'read':'de lecture')+'</span></div></div></div>'+
 '<article class="art-body">'+(pk(b,'excerpt')&&body.indexOf('>> ')<0?'<p class="lead">'+E(pk(b,'excerpt'))+'</p>':'')+window.__md(body)+'</article>';
 if(lay)h='<div class="art-bar"><i></i></div>'+AFABlog.render({lay:lay,lang:en?'en':'fr',title:title,cat:b.fr.cat,author:b.fr.author,date:b.fr.date,mins:mins,img:b.fr.img,excerpt:pk(b,'excerpt'),body:body,fiche:pk(b,'fiche')});
