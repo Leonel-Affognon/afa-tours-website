@@ -20,8 +20,8 @@ Key facts:
 - [Grand-Popo: the river, the ocean and the water deities — Grand-Popo](https://leonel-affognon.github.io/afa-tours-website/en/tours/fleuve-ocean.html): Mangroves, fishing villages, Bouche du Roy and water shrines: Grand-Popo, where the Mono meets the Atlantic. From 15,000 XOF per person. Duration: About 5 h.
 - [The Aguégués: life at the rhythm of the Ouémè — Les Aguégués](https://leonel-affognon.github.io/afa-tours-website/en/tours/aguegues.html): On the Ouémè River, meet a community that lives to the rhythm of the floods. From 15,000 XOF per person.
 - [Dangbo: pottery and hot springs — Dangbo](https://leonel-affognon.github.io/afa-tours-website/en/tours/dangbo.html): Dangbo, land of pottery: try the clay, then discover the hot springs of Hêtin Sota. From 15,000 XOF per group.
-- [Veneration of the ancestors — Egungun](https://leonel-affognon.github.io/afa-tours-website/en/tours/egungun.html): The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition. Price: 50,000 XOF per person. Duration: About 3 h.
 - [The guardian of the night — Zangbeto](https://leonel-affognon.github.io/afa-tours-website/en/tours/vodun-gardiens.html): Zangbeto, the guardian of the night: attend its outing and understand its place in the city. Price: 60,000 XOF per person. Duration: About 3 h.
+- [Veneration of the ancestors — Egungun](https://leonel-affognon.github.io/afa-tours-website/en/tours/egungun.html): The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition. Price: 50,000 XOF per person. Duration: About 3 h.
 - [The mask that symbolizes women in tradition — Guèlèdè](https://leonel-affognon.github.io/afa-tours-website/en/tours/guelede.html): Guèlèdè, the mask dance that honors mothers: attend a performance and understand its meaning. Price: 60,000 XOF per person. Duration: About 3 h.
 - [Kétou, the city of the Aláké — Kétou](https://leonel-affognon.github.io/afa-tours-website/en/tours/ketou.html): Kétou, a former Yoruba royal city: history, palace and traditions, at the gateway to Nigeria. From 20,000 XOF per person.
 - [Pobè, in the heart of the plateau — Pobè](https://leonel-affognon.github.io/afa-tours-website/en/tours/pobe.html): Pobè: the town, its surroundings and plateau life, with a guide. From 20,000 XOF per person.
@@ -37,8 +37,8 @@ Key facts:
 - [Grand-Popo : le fleuve, l’océan et les divinités de l’eau — Grand-Popo](https://leonel-affognon.github.io/afa-tours-website/circuits/fleuve-ocean.html): Mangroves, villages de pêcheurs, Bouche du Roy et sanctuaires de l’eau : Grand-Popo, là où le Mono rejoint l’Atlantique.
 - [Les Aguégués : la vie au rythme de l’Ouémè — Les Aguégués](https://leonel-affognon.github.io/afa-tours-website/circuits/aguegues.html): Sur le fleuve Ouémè, partez à la rencontre d’une communauté qui vit au rythme des crues.
 - [Dangbo : poterie et eau chaude — Dangbo](https://leonel-affognon.github.io/afa-tours-website/circuits/dangbo.html): Dangbo, terre de poterie : essayez l’argile, puis découvrez l’eau chaude de Hêtin Sota.
-- [La vénération des ancêtres — Egungun](https://leonel-affognon.github.io/afa-tours-website/circuits/egungun.html): Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition.
 - [Le gardien de la nuit — Zangbeto](https://leonel-affognon.github.io/afa-tours-website/circuits/vodun-gardiens.html): Zangbeto, le gardien de la nuit : assistez à sa sortie et comprenez sa place dans la cité.
+- [La vénération des ancêtres — Egungun](https://leonel-affognon.github.io/afa-tours-website/circuits/egungun.html): Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition.
 - [Le masque qui symbolise la femme dans la tradition — Guèlèdè](https://leonel-affognon.github.io/afa-tours-website/circuits/guelede.html): Guèlèdè, la danse des masques qui honore les mères : assistez à une performance et comprenez son sens.
 - [Kétou, la cité des Aláké — Kétou](https://leonel-affognon.github.io/afa-tours-website/circuits/ketou.html): Kétou, ancienne cité royale yoruba : histoire, palais et traditions, aux portes du Nigeria.
 - [Pobè, au cœur du plateau — Pobè](https://leonel-affognon.github.io/afa-tours-website/circuits/pobe.html): Pobè : la ville, ses environs et la vie du plateau, avec un guide.
@@ -58,3 +58,6 @@ Key facts:
 - [All tours](https://leonel-affognon.github.io/afa-tours-website/en/tours/index.html)
 - [Tous les circuits](https://leonel-affognon.github.io/afa-tours-website/circuits/index.html)
 - [Beninese galettes: a treat that tells the story of a country](https://leonel-affognon.github.io/afa-tours-website/en/blog/galettes-du-benin.html)
+- [Visiting Benin: the complete guide to planning your first trip](https://leonel-affognon.github.io/afa-tours-website/en/blog/visiter-le-benin-guide.html)
+- [Vodun Days 2027 in Ouidah: dates, what to expect and tips to enjoy the festival](https://leonel-affognon.github.io/afa-tours-website/en/blog/vodun-days-2027-ouidah.html)
+- [What to do in Porto-Novo? Discover Benin’s capital in one day](https://leonel-affognon.github.io/afa-tours-website/en/blog/que-faire-a-porto-novo.html)

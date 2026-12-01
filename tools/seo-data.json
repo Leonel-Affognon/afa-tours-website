@@ -1,6 +1,24 @@
 {
  "site_items": [
   {
+   "kind": "sejour",
+   "slug": "s3",
+   "fr": {
+    "days": 3,
+    "name": "Escapade de 3 jours",
+    "route": "Jour 1 · Porto-Novo : musée Honmè, mosquée afro-brésilienne\nJour 2 · Adjarra : pirogue sur la Rivière Noire, artisans\nJour 3 · Cotonou : Monument de l’Amazone, marché",
+    "summary": "Trois jours pour comprendre le Sud : la mémoire de Porto-Novo, l’eau et les mains d’Adjarra, l’énergie de Cotonou.",
+    "priceFrom": false,
+    "priceValue": "350000"
+   },
+   "en": {
+    "name": "3-day getaway",
+    "route": "Day 1 · Porto-Novo: Honmè Museum, Afro-Brazilian mosque\nDay 2 · Adjarra: pirogue on the Black River, artisans\nDay 3 · Cotonou: Amazon Monument, market",
+    "summary": "Three days to understand the South: the memory of Porto-Novo, the water and hands of Adjarra, the energy of Cotonou."
+   },
+   "sort": 0
+  },
+  {
    "kind": "blog",
    "slug": "galettes-du-benin",
    "fr": {
@@ -13,6 +31,25 @@
     "body": "In Benin, you also discover a country through taste. Among the everyday treats, galettes hold a special place: you meet them along the roads, in the markets and at dawn, often prepared right in front of you.\n\nMassa comes first. It is the fermented rice galette, sometimes called the Beninese crêpe. There is also a version made with millet flour, and another that mixes both flours. The batter ferments before cooking, which gives it a slight tang and a soft texture.\n\nThere are also peanut galettes, rolled into small sticks, found mostly in Cotonou and its region. Crunchy and fragrant, they are meant to be eaten on the go.\n\nWhy stop for one during a trip? Because a galette is never just a galette. Behind each one there is a pair of hands, a skill passed down, a market, a family story. This everyday cooking, shared with those who make it, is also part of Benin’s intangible heritage.\n\nWith AFA TOURS, you can add a tasting stop to your tour: tell us what you would like to try and our team will organize the rest. Write to us on WhatsApp to build your program.",
     "title": "Beninese galettes: a treat that tells the story of a country",
     "excerpt": "Fermented rice galette, peanut galettes: in Porto-Novo as in Cotonou, street food is meant to be tasted and told. Here is where to start."
+   },
+   "sort": 0
+  },
+  {
+   "kind": "event",
+   "slug": "vodun-days",
+   "fr": {
+    "end": "2027-01-09",
+    "img": "",
+    "place": "Ouidah",
+    "start": "2027-01-02",
+    "title": "Vodun Days 2027",
+    "packages": "Découverte · 3 jours | 350000 | Guide AFA TOURS, entrées, billets et frais de terrain pour trois journées. Rendez-vous sur place à Ouidah.\nImmersion · 5 jours | 583000 | Guide, entrées, billets et frais de terrain sur cinq journées. Rendez-vous sur place à Ouidah.\nExpérience complète · 7 jours | 817000 | Accompagnement tout au long du festival, selon le programme officiel : guide, entrées, billets et frais de terrain. Rendez-vous sur place à Ouidah.",
+    "description": "Du 2 au 9 janvier 2027, Ouidah accueille le monde pour célébrer le vodun : cérémonies, danses, masques et rencontres. Le programme officiel n’est pas encore publié : nous le mettons à jour dès sa parution, et votre accompagnement s’adapte aux cérémonies annoncées. Nos places d’accompagnement sont limitées : choisissez votre formule et réservez dès maintenant. Chaque formule comprend le guide, les entrées et billets, et les frais de terrain. Le transport (chauffeur et carburant) peut être ajouté sur devis. Prix estimatifs par personne, confirmés dans votre devis. Hébergement non inclus."
+   },
+   "en": {
+    "title": "Vodun Days 2027",
+    "packages": "Discovery · 3 days | 350000 | AFA TOURS guide, entrance fees, tickets and on-site costs for three days. Meet on site in Ouidah.\nImmersion · 5 days | 583000 | Guide, entrance fees, tickets and on-site costs over five days. Meet on site in Ouidah.\nFull experience · 7 days | 817000 | Guidance throughout the festival, following the official program: guide, entrance fees, tickets and on-site costs. Meet on site in Ouidah.",
+    "description": "From January 2 to 9, 2027, Ouidah welcomes the world to celebrate vodun: ceremonies, dances, masks and encounters. The official program has not been published yet: we will update it as soon as it is released, and your guided experience will follow the announced ceremonies. Guided places are limited: choose your package and book now. Every package includes the guide, entrance fees and tickets, and on-site costs. Transportation (driver and fuel) can be added on request. Estimated prices per person, confirmed in your quote. Accommodation not included."
    },
    "sort": 0
   },
@@ -47,43 +84,6 @@
    "sort": 0
   },
   {
-   "kind": "sejour",
-   "slug": "s3",
-   "fr": {
-    "days": 3,
-    "name": "Escapade de 3 jours",
-    "route": "Jour 1 · Porto-Novo : musée Honmè, mosquée afro-brésilienne\nJour 2 · Adjarra : pirogue sur la Rivière Noire, artisans\nJour 3 · Cotonou : Monument de l’Amazone, marché",
-    "summary": "Trois jours pour comprendre le Sud : la mémoire de Porto-Novo, l’eau et les mains d’Adjarra, l’énergie de Cotonou.",
-    "priceFrom": false,
-    "priceValue": "350000"
-   },
-   "en": {
-    "name": "3-day getaway",
-    "route": "Day 1 · Porto-Novo: Honmè Museum, Afro-Brazilian mosque\nDay 2 · Adjarra: pirogue on the Black River, artisans\nDay 3 · Cotonou: Amazon Monument, market",
-    "summary": "Three days to understand the South: the memory of Porto-Novo, the water and hands of Adjarra, the energy of Cotonou."
-   },
-   "sort": 0
-  },
-  {
-   "kind": "event",
-   "slug": "vodun-days",
-   "fr": {
-    "end": "2027-01-09",
-    "img": "",
-    "place": "Ouidah",
-    "start": "2027-01-02",
-    "title": "Vodun Days 2027",
-    "packages": "Découverte · 3 jours | 350000 | Guide AFA TOURS, entrées, billets et frais de terrain pour trois journées. Rendez-vous sur place à Ouidah.\nImmersion · 5 jours | 583000 | Guide, entrées, billets et frais de terrain sur cinq journées. Rendez-vous sur place à Ouidah.\nExpérience complète · 7 jours | 817000 | Accompagnement tout au long du festival, selon le programme officiel : guide, entrées, billets et frais de terrain. Rendez-vous sur place à Ouidah.",
-    "description": "Du 2 au 9 janvier 2027, Ouidah accueille le monde pour célébrer le vodun : cérémonies, danses, masques et rencontres. Le programme officiel n’est pas encore publié : nous le mettons à jour dès sa parution, et votre accompagnement s’adapte aux cérémonies annoncées. Nos places d’accompagnement sont limitées : choisissez votre formule et réservez dès maintenant. Chaque formule comprend le guide, les entrées et billets, et les frais de terrain. Le transport (chauffeur et carburant) peut être ajouté sur devis. Prix estimatifs par personne, confirmés dans votre devis. Hébergement non inclus."
-   },
-   "en": {
-    "title": "Vodun Days 2027",
-    "packages": "Discovery · 3 days | 350000 | AFA TOURS guide, entrance fees, tickets and on-site costs for three days. Meet on site in Ouidah.\nImmersion · 5 days | 583000 | Guide, entrance fees, tickets and on-site costs over five days. Meet on site in Ouidah.\nFull experience · 7 days | 817000 | Guidance throughout the festival, following the official program: guide, entrance fees, tickets and on-site costs. Meet on site in Ouidah.",
-    "description": "From January 2 to 9, 2027, Ouidah welcomes the world to celebrate vodun: ceremonies, dances, masks and encounters. The official program has not been published yet: we will update it as soon as it is released, and your guided experience will follow the announced ceremonies. Guided places are limited: choose your package and book now. Every package includes the guide, entrance fees and tickets, and on-site costs. Transportation (driver and fuel) can be added on request. Estimated prices per person, confirmed in your quote. Accommodation not included."
-   },
-   "sort": 0
-  },
-  {
    "kind": "circuit",
    "slug": "secrets-riviere-noire",
    "fr": {
@@ -114,6 +114,20 @@
    "sort": 1
   },
   {
+   "kind": "partner",
+   "slug": "maison-dolivera",
+   "fr": {
+    "city": "Porto-Novo",
+    "name": "Maison Dolivera",
+    "ptype": "heb",
+    "description": "Résidence et hébergement partenaire à Porto-Novo. Détails et tarifs communiqués sur demande."
+   },
+   "en": {
+    "description": "Partner residence and accommodation in Porto-Novo. Details and rates on request."
+   },
+   "sort": 1
+  },
+  {
    "kind": "sejour",
    "slug": "s7",
    "fr": {
@@ -132,18 +146,56 @@
    "sort": 1
   },
   {
-   "kind": "partner",
-   "slug": "maison-dolivera",
+   "kind": "blog",
+   "slug": "visiter-le-benin-guide",
    "fr": {
-    "city": "Porto-Novo",
-    "name": "Maison Dolivera",
-    "ptype": "heb",
-    "description": "Résidence et hébergement partenaire à Porto-Novo. Détails et tarifs communiqués sur demande."
+    "img": "img/photos/riviere-noire-pirogue.jpg",
+    "body": "Le Bénin est l’un des pays les plus riches d’Afrique de l’Ouest par son histoire et ses traditions. En quelques heures de route, vous passez d’une capitale afro-brésilienne à une cité lacustre, d’une forêt sacrée vodun aux palais des rois du Danxomè, puis aux plages de l’Atlantique. Voici l’essentiel pour préparer un premier voyage, tel que nous le conseillons chaque jour à nos voyageurs.\n\nOù aller ? Les incontournables du Sud\n\nPorto-Novo, la capitale, garde les traces de ses rois, des familles revenues du Brésil et de l’époque coloniale : le musée Honmè, la divinité d’Abessan, la mosquée afro-brésilienne. À quelques minutes, Adjarra vous emmène en pirogue sur la Rivière Noire, chez les artisans du tissage de panier et de la poterie.\n\nGanvié, sur le lac Nokoué, est une ville entière construite sur pilotis, que l’on découvre en pirogue. Ouidah, terre du vodun et de la mémoire, réunit la forêt sacrée de Kpassè, le Temple des Pythons, la Route des Esclaves et la Porte du Non-Retour. Abomey abrite les palais royaux du Danxomè, inscrits au patrimoine mondial de l’UNESCO. Grand-Popo, enfin, offre ses mangroves, ses villages de pêcheurs et la Bouche du Roy, là où le fleuve Mono rejoint l’océan.\n\nVivre une cérémonie\n\nCe qui rend le Bénin unique, ce sont ses traditions vivantes. Assister à une sortie des Egungun, qui incarnent les ancêtres, à celle du Zangbeto, le gardien de la nuit, ou à une danse Guèlèdè, qui honore la femme et la mère, demande d’être accompagné par ceux qui connaissent les règles et les praticiens. C’est le cœur de notre métier.\n\nQuand partir ?\n\nDans le Sud, la grande saison sèche va de novembre à mars, avec une courte saison plus sèche entre mi-juillet et mi-septembre. De décembre à février, l’harmattan, un vent chargé de poussière venu du Sahara, peut voiler le ciel. Début janvier, Ouidah accueille les Vodun Days, le grand rendez-vous de l’année.\n\nCombien de jours prévoir ?\n\nTrois jours suffisent pour comprendre le Sud : Porto-Novo, Adjarra et Cotonou. Une semaine permet d’ajouter Ganvié, Ouidah, Grand-Popo et Abomey. Deux à trois semaines ouvrent la route du Nord et laissent le temps des rencontres.\n\nLes formalités\n\nLa plupart des voyageurs ont besoin d’un passeport valide au moins six mois et d’un e-visa, à demander en ligne avant le départ sur le site officiel evisa.bj. Les ressortissants de la CEDEAO sont dispensés de visa. La vaccination contre la fièvre jaune est recommandée : vérifiez les règles en vigueur avant de partir.\n\nArgent et paiement\n\nLa monnaie est le franc CFA (FCFA), à parité fixe avec l’euro. Le Mobile Money est utilisé partout ; chez AFA Tours, vous pouvez payer par Mobile Money, par carte bancaire ou en espèces à l’agence.\n\nVoyager avec AFA Tours\n\nNotre équipe béninoise gère le patrimoine culturel depuis plus de quinze ans. Nous organisons vos circuits, votre transport, vos hôtels et vos repas, en français ou en anglais, du premier message à votre retour. Dites-nous combien de jours vous avez et ce qui vous attire : nous construisons le programme avec vous.",
+    "date": "30 novembre 2026",
+    "title": "Visiter le Bénin : le guide complet pour préparer votre premier voyage",
+    "excerpt": "Où aller, quand partir, combien de jours prévoir, quelles formalités : tout ce qu’il faut savoir avant de découvrir le Bénin."
    },
    "en": {
-    "description": "Partner residence and accommodation in Porto-Novo. Details and rates on request."
+    "body": "Benin is one of the richest countries in West Africa for its history and traditions. Within a few hours on the road, you move from an Afro-Brazilian capital to a town built on a lake, from a sacred vodun forest to the palaces of the kings of Dahomey, then to the beaches of the Atlantic. Here is the essential information for a first trip, just as we share it with our travelers every day.\n\nWhere to go: the must-sees of the South\n\nPorto-Novo, the capital, keeps the marks of its kings, of the families who returned from Brazil and of the colonial era: the Honmè Museum, the deity of Abessan, the Afro-Brazilian mosque. A few minutes away, Adjarra takes you by pirogue on the Black River and to the craftspeople of basket weaving and pottery.\n\nGanvié, on Lake Nokoué, is an entire town built on stilts, explored by pirogue. Ouidah, land of vodun and memory, brings together the Kpassè sacred forest, the Python Temple, the Slave Route and the Door of No Return. Abomey is home to the royal palaces of Dahomey, a UNESCO World Heritage site. Finally, Grand-Popo offers mangroves, fishing villages and the Bouche du Roy, where the Mono River meets the ocean.\n\nExperience a ceremony\n\nWhat makes Benin unique is its living traditions. Attending an outing of the Egungun, who embody the ancestors, of the Zangbeto, the guardian of the night, or a Guèlèdè dance, which honors women and mothers, requires being accompanied by people who know the rules and the practitioners. That is the heart of what we do.\n\nWhen to go\n\nIn the South, the main dry season runs from November to March, with a shorter drier period from mid-July to mid-September. From December to February, the harmattan, a dusty wind from the Sahara, can haze the sky. In early January, Ouidah hosts the Vodun Days, the highlight of the year.\n\nHow many days?\n\nThree days are enough to understand the South: Porto-Novo, Adjarra and Cotonou. One week lets you add Ganvié, Ouidah, Grand-Popo and Abomey. Two to three weeks open the road to the North and leave time for real encounters.\n\nEntry requirements\n\nMost travelers need a passport valid for at least six months and an e-visa, requested online before departure on the official site evisa.bj. ECOWAS citizens do not need a visa. Yellow fever vaccination is recommended: check the current rules before you leave.\n\nMoney and payment\n\nThe currency is the CFA franc (FCFA), pegged to the euro. Mobile Money is used everywhere; at AFA Tours, you can pay by Mobile Money, bank card or cash at the agency.\n\nTraveling with AFA Tours\n\nOur Beninese team has been managing cultural heritage for more than fifteen years. We organize your tours, transportation, hotels and meals, in English or French, from your first message to your return home. Tell us how many days you have and what draws you: we build the itinerary with you.",
+    "title": "Visiting Benin: the complete guide to planning your first trip",
+    "excerpt": "Where to go, when to travel, how many days to plan and which formalities: everything you need to know before discovering Benin."
    },
    "sort": 1
+  },
+  {
+   "kind": "sejour",
+   "slug": "s14",
+   "fr": {
+    "days": "14",
+    "name": "Deux semaines, du Sud au Nord",
+    "route": "Jours 1-7 · le programme d’une semaine\nJours 8-10 · route vers le Nord\nJours 11-13 · découvertes sur mesure\nJour 14 · retour et détente",
+    "summary": "La semaine du Sud, puis la route du Nord et des découvertes sur mesure.",
+    "priceFrom": true,
+    "priceValue": "1633000"
+   },
+   "en": {
+    "name": "Two weeks, from South to North",
+    "route": "Days 1-7 · the one-week program\nDays 8-10 · road to the North\nDays 11-13 · tailor-made discoveries\nDay 14 · return and relaxation",
+    "summary": "The Southern week, then the road north and tailor-made discoveries."
+   },
+   "sort": 2
+  },
+  {
+   "kind": "blog",
+   "slug": "vodun-days-2027-ouidah",
+   "fr": {
+    "img": "img/photos/portonovo-zangbeto.jpg",
+    "body": "Chaque début d’année, Ouidah devient la capitale mondiale du vodun. En 2027, les Vodun Days changent de dimension : le festival se tiendra du 2 au 9 janvier, soit une semaine entière de célébrations au lieu de deux à trois jours lors des éditions précédentes.\n\nQu’est-ce que les Vodun Days ?\n\nLe 10 janvier, le Bénin célèbre depuis longtemps la Fête du Vodun. Depuis 2024, cette fête se prolonge dans les Vodun Days, un grand rendez-vous autour des arts, de la culture et de la spiritualité vodun, organisé à Ouidah, entre le centre historique et le bord de mer, près de la Porte du Non-Retour.\n\nCe que l’on y voit\n\nLes places et les couvents de la ville s’animent. Les divinités et les masques sortent devant le public : Egungun, Zangbeto, Sakpata, Mami et bien d’autres, chacun avec ses chants, ses rythmes et ses règles. L’Arène de Ouidah, face à l’océan, accueille les grands spectacles, et le village du festival réunit artisans et créateurs.\n\nNos conseils pour bien le vivre\n\nRéservez tôt : pendant le festival, Ouidah accueille des visiteurs du monde entier, et les hébergements comme les véhicules se remplissent vite.\n\nFaites-vous accompagner : le vodun n’est pas un spectacle, c’est une religion vivante. Un guide qui connaît les praticiens vous explique ce que vous voyez, vous place au bon endroit et vous indique quand il est permis de photographier.\n\nRespectez les consignes : certaines cérémonies ne se filment pas, certains lieux ne s’approchent pas. Votre guide vous le dira, et c’est aussi ce qui rend la rencontre authentique.\n\nPrévoyez la chaleur et la foule : chapeau, eau, chaussures confortables, et un point de rendez-vous convenu avec votre groupe.\n\nProfitez-en pour découvrir Ouidah : la forêt sacrée de Kpassè, le Temple des Pythons et la Route des Esclaves se visitent aussi pendant votre séjour.\n\nLes formules AFA Tours\n\nNous accompagnons nos voyageurs pendant tout le festival, avec trois formules par personne : Découverte sur 3 jours (350 000 FCFA), Immersion sur 5 jours (583 000 FCFA) et Expérience complète sur 7 jours (817 000 FCFA). Chaque formule comprend le guide AFA Tours, les entrées et billets, et les frais de terrain. Le transport peut être ajouté sur devis ; l’hébergement n’est pas inclus. Le programme officiel n’est pas encore publié : votre accompagnement s’adapte aux cérémonies annoncées.\n\nNos places sont limitées : écrivez-nous sur WhatsApp ou réservez directement sur le site.",
+    "date": "30 novembre 2026",
+    "title": "Vodun Days 2027 à Ouidah : dates, déroulement et conseils pour bien vivre le festival",
+    "excerpt": "Du 2 au 9 janvier 2027, Ouidah célèbre le vodun pendant une semaine. Dates, ce que l’on y voit et nos conseils pour réserver à temps."
+   },
+   "en": {
+    "body": "At the start of every year, Ouidah becomes the world capital of vodun. In 2027, the Vodun Days grow bigger: the festival will run from January 2 to 9, a full week of celebrations instead of the two to three days of previous editions.\n\nWhat are the Vodun Days?\n\nOn January 10, Benin has long celebrated the Vodun Festival. Since 2024, this celebration extends into the Vodun Days, a major gathering around vodun arts, culture and spirituality, held in Ouidah, between the historic center and the seafront, near the Door of No Return.\n\nWhat you will see\n\nThe squares and convents of the town come alive. Deities and masks come out before the public: Egungun, Zangbeto, Sakpata, Mami and many others, each with its own songs, rhythms and rules. The Ouidah Arena, facing the ocean, hosts the main shows, and the festival village brings together craftspeople and creators.\n\nOur tips to enjoy it\n\nBook early: during the festival, Ouidah welcomes visitors from all over the world, and accommodation and vehicles fill up quickly.\n\nGo with a guide: vodun is not a show, it is a living religion. A guide who knows the practitioners explains what you see, puts you in the right place and tells you when photography is allowed.\n\nFollow the rules: some ceremonies must not be filmed, some places must not be approached. Your guide will tell you, and that is also what makes the encounter authentic.\n\nPrepare for heat and crowds: a hat, water, comfortable shoes, and a meeting point agreed with your group.\n\nTake the chance to discover Ouidah: the Kpassè sacred forest, the Python Temple and the Slave Route can also be visited during your stay.\n\nAFA Tours packages\n\nWe guide our travelers throughout the festival, with three packages per person: Discovery over 3 days (350,000 FCFA), Immersion over 5 days (583,000 FCFA) and Full experience over 7 days (817,000 FCFA). Each package includes the AFA Tours guide, entrance fees and tickets, and on-site costs. Transportation can be added on request; accommodation is not included. The official program has not been published yet: your experience adapts to the announced ceremonies.\n\nOur places are limited: message us on WhatsApp or book directly on the website.",
+    "title": "Vodun Days 2027 in Ouidah: dates, what to expect and tips to enjoy the festival",
+    "excerpt": "From January 2 to 9, 2027, Ouidah celebrates vodun for a full week. Dates, what you will see and our tips to book in time."
+   },
+   "sort": 2
   },
   {
    "kind": "circuit",
@@ -176,24 +228,6 @@
    "sort": 2
   },
   {
-   "kind": "sejour",
-   "slug": "s14",
-   "fr": {
-    "days": "14",
-    "name": "Deux semaines, du Sud au Nord",
-    "route": "Jours 1-7 · le programme d’une semaine\nJours 8-10 · route vers le Nord\nJours 11-13 · découvertes sur mesure\nJour 14 · retour et détente",
-    "summary": "La semaine du Sud, puis la route du Nord et des découvertes sur mesure.",
-    "priceFrom": true,
-    "priceValue": "1633000"
-   },
-   "en": {
-    "name": "Two weeks, from South to North",
-    "route": "Days 1-7 · the one-week program\nDays 8-10 · road to the North\nDays 11-13 · tailor-made discoveries\nDay 14 · return and relaxation",
-    "summary": "The Southern week, then the road north and tailor-made discoveries."
-   },
-   "sort": 2
-  },
-  {
    "kind": "partner",
    "slug": "endroit-restaurant",
    "fr": {
@@ -206,6 +240,41 @@
     "description": "Partner restaurant in Porto-Novo."
    },
    "sort": 2
+  },
+  {
+   "kind": "sejour",
+   "slug": "s21",
+   "fr": {
+    "days": "21",
+    "name": "Trois semaines, le grand Bénin",
+    "route": "Semaine 1 · Sud et mémoire\nSemaine 2 · Centre et Nord\nSemaine 3 · Côte, artisans et temps libre",
+    "summary": "Le pays à un rythme lent : rencontres, repos en bord de mer, festivals.",
+    "priceFrom": true,
+    "priceValue": "2450000"
+   },
+   "en": {
+    "name": "Three weeks: Benin in depth",
+    "route": "Week 1 · South and memory\nWeek 2 · Central and Northern Benin\nWeek 3 · Coast, artisans and free time",
+    "summary": "The country at a slow pace: encounters, seaside rest, festivals."
+   },
+   "sort": 3
+  },
+  {
+   "kind": "blog",
+   "slug": "que-faire-a-porto-novo",
+   "fr": {
+    "img": "img/photos/portonovo-mosquee.jpg",
+    "body": "On traverse souvent Porto-Novo trop vite pour rejoindre Cotonou. C’est dommage : la capitale du Bénin est l’une des villes les plus attachantes du pays. Porto-Novo ne se visite pas, elle se lit. Voici comment en profiter en une journée, avec l’itinéraire que nous proposons à nos voyageurs.\n\nLe matin : sur les traces du pouvoir royal\n\nCommencez par le musée Honmè, l’ancien palais royal : vous y suivez l’histoire de la dynastie et l’organisation de la cour. Poursuivez vers Abessan, pour vous retrouver face à face avec la divinité à neuf têtes, l’une des rencontres les plus marquantes de la ville.\n\nEn fin de matinée : l’héritage afro-brésilien\n\nLa grande mosquée de Porto-Novo surprend tous les visiteurs. Son architecture rappelle les églises baroques du Brésil : elle est l’héritage des familles afro-brésiliennes revenues s’installer au Bénin au XIXe siècle. Autour, les façades colorées des anciennes maisons racontent cette même histoire de retour et de métissage.\n\nL’après-midi : la ville coloniale, puis la nature\n\nLes églises, les places et les bâtiments de l’époque coloniale complètent le parcours dans le centre. Ensuite, quittez la ville : à quelques minutes, Adjarra vous attend. En pirogue sur la Rivière Noire, vous glissez entre les raphias, puis vous rencontrez les artisans du tissage de panier et de la poterie, et vous pouvez essayer vous-même.\n\nLe soir : une rencontre avec la tradition\n\nSelon le calendrier, il est possible d’assister à une sortie du Zangbeto, le gardien de la nuit, ou des Egungun, qui incarnent les ancêtres. Ces cérémonies se vivent uniquement avec l’accord des responsables, et toujours accompagné.\n\nNos conseils pratiques\n\nPartez tôt le matin, avant la chaleur. Prévoyez des tenues correctes pour les lieux de culte, et demandez toujours avant de photographier une personne ou un lieu sacré. Comptez deux heures pour le circuit à pied dans le centre et deux à trois heures pour Adjarra.\n\nAvec AFA Tours\n\nNotre agence est basée à Porto-Novo : nos guides y sont chez eux. Le circuit « L’Axe du pouvoir » et « Les Secrets de la Rivière Noire » se combinent facilement en une journée, avec ou sans transport. Ajoutez-les à votre sélection sur le site ou écrivez-nous sur WhatsApp.",
+    "date": "30 novembre 2026",
+    "title": "Que faire à Porto-Novo ? La capitale du Bénin à découvrir en une journée",
+    "excerpt": "Palais royal, divinité d’Abessan, mosquée afro-brésilienne, Rivière Noire à Adjarra : notre itinéraire pour une journée à Porto-Novo."
+   },
+   "en": {
+    "body": "Travelers often rush through Porto-Novo on their way to Cotonou. That is a shame: Benin’s capital is one of the most endearing towns in the country. Porto-Novo is not simply visited, it is read. Here is how to enjoy it in one day, with the itinerary we offer our travelers.\n\nMorning: in the footsteps of royal power\n\nStart with the Honmè Museum, the former royal palace, where you follow the story of the dynasty and the organization of the court. Continue to Abessan to come face to face with the nine-headed deity, one of the most striking encounters in town.\n\nLate morning: the Afro-Brazilian heritage\n\nThe great mosque of Porto-Novo surprises every visitor. Its architecture recalls the baroque churches of Brazil: it is the legacy of the Afro-Brazilian families who returned to settle in Benin in the 19th century. Around it, the colorful façades of the old houses tell the same story of return and cultural blending.\n\nAfternoon: the colonial town, then nature\n\nThe churches, squares and colonial-era buildings complete the walk through the center. Then leave town: a few minutes away, Adjarra awaits. By pirogue on the Black River, you glide between the raffia palms, then meet the craftspeople of basket weaving and pottery, and you can try it yourself.\n\nEvening: an encounter with tradition\n\nDepending on the calendar, you may attend an outing of the Zangbeto, the guardian of the night, or of the Egungun, who embody the ancestors. These ceremonies take place only with the agreement of those in charge, and always with a guide.\n\nPractical tips\n\nStart early in the morning, before the heat. Wear modest clothing for places of worship, and always ask before photographing a person or a sacred place. Allow two hours for the walking tour in the center and two to three hours for Adjarra.\n\nWith AFA Tours\n\nOur agency is based in Porto-Novo: our guides are at home here. The tours “The Axis of Power” and “Secrets of the Black River” combine easily in one day, with or without transportation. Add them to your selection on the website or message us on WhatsApp.",
+    "title": "What to do in Porto-Novo? Discover Benin’s capital in one day",
+    "excerpt": "Royal palace, the deity of Abessan, Afro-Brazilian mosque, the Black River in Adjarra: our itinerary for a day in Porto-Novo."
+   },
+   "sort": 3
   },
   {
    "kind": "partner",
@@ -252,22 +321,34 @@
    "sort": 3
   },
   {
-   "kind": "sejour",
-   "slug": "s21",
+   "kind": "partner",
+   "slug": "legendaire-restaurant",
    "fr": {
-    "days": "21",
-    "name": "Trois semaines, le grand Bénin",
-    "route": "Semaine 1 · Sud et mémoire\nSemaine 2 · Centre et Nord\nSemaine 3 · Côte, artisans et temps libre",
-    "summary": "Le pays à un rythme lent : rencontres, repos en bord de mer, festivals.",
-    "priceFrom": true,
-    "priceValue": "2450000"
+    "city": "Porto-Novo",
+    "name": "Légendaire",
+    "ptype": "resto",
+    "description": "Restaurant partenaire à Porto-Novo."
    },
    "en": {
-    "name": "Three weeks: Benin in depth",
-    "route": "Week 1 · South and memory\nWeek 2 · Central and Northern Benin\nWeek 3 · Coast, artisans and free time",
-    "summary": "The country at a slow pace: encounters, seaside rest, festivals."
+    "description": "Partner restaurant in Porto-Novo."
    },
-   "sort": 3
+   "sort": 4
+  },
+  {
+   "kind": "sejour",
+   "slug": "sx",
+   "fr": {
+    "days": "",
+    "name": "Séjour sur mesure",
+    "route": "Programme construit avec vous",
+    "summary": "Plus long, plus court, en famille ou en groupe : dites-nous la durée et vos envies."
+   },
+   "en": {
+    "name": "Custom stay",
+    "route": "Itinerary built with you",
+    "summary": "Longer, shorter, with family or a group: tell us the length and your wishes."
+   },
+   "sort": 4
   },
   {
    "kind": "circuit",
@@ -296,36 +377,6 @@
     "duration": "About 3 h",
     "description": "Abomey was the capital of a powerful kingdom. In its royal palaces, a UNESCO World Heritage site, every room, bas-relief and object evokes a king, a battle or a rule of the realm. With your guide, the history of Dahomey stops being a lesson: it comes alive before your eyes.",
     "shortDescription": "The royal palaces of Abomey, a UNESCO World Heritage site: the epic of the kings of Dahomey."
-   },
-   "sort": 4
-  },
-  {
-   "kind": "sejour",
-   "slug": "sx",
-   "fr": {
-    "days": "",
-    "name": "Séjour sur mesure",
-    "route": "Programme construit avec vous",
-    "summary": "Plus long, plus court, en famille ou en groupe : dites-nous la durée et vos envies."
-   },
-   "en": {
-    "name": "Custom stay",
-    "route": "Itinerary built with you",
-    "summary": "Longer, shorter, with family or a group: tell us the length and your wishes."
-   },
-   "sort": 4
-  },
-  {
-   "kind": "partner",
-   "slug": "legendaire-restaurant",
-   "fr": {
-    "city": "Porto-Novo",
-    "name": "Légendaire",
-    "ptype": "resto",
-    "description": "Restaurant partenaire à Porto-Novo."
-   },
-   "en": {
-    "description": "Partner restaurant in Porto-Novo."
    },
    "sort": 4
   },
@@ -466,35 +517,24 @@
    "sort": 8
   },
   {
-   "kind": "circuit",
-   "slug": "egungun",
+   "kind": "social",
+   "slug": "facebook",
    "fr": {
-    "img": "img/photos/egungun-danse.jpg",
-    "excl": "Repas\nTransport\nHébergement",
-    "incl": "Visite guidée\nAccès aux sites",
-    "stops": "Praticiens : échangez avec ceux qui transmettent la tradition\nSortie des Egungun : assistez à la cérémonie, dans le respect des règles",
-    "theme": "vodun",
-    "title": "La vénération des ancêtres",
-    "category": "VODUN · MASQUES · ANCÊTRES",
-    "duration": "Environ 3 h",
-    "priceFrom": false,
-    "priceValue": "50000",
-    "description": "Quand les Egungun paraissent, ce sont les ancêtres qui reviennent parmi les vivants. Leurs sorties obéissent à des règles précises. Accompagné de praticiens de la tradition, vous assistez à la cérémonie dans le respect des usages et vous comprenez ce qu’elle signifie pour la communauté.",
-    "destination": "Egungun",
-    "shortDescription": "Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition."
+    "net": "facebook",
+    "url": "https://www.facebook.com/share/1Fuap1d6mx/?mibextid=wwXIfr"
    },
-   "en": {
-    "excl": "Meals\nTransport\nAccommodation",
-    "incl": "Guided visit\nAccess to the sites",
-    "stops": "Practitioners: talk with those who pass on the tradition\nEgungun outing: attend the ceremony, respecting the rules",
-    "title": "Veneration of the ancestors",
-    "category": "VODUN · MASKS · ANCESTORS",
-    "duration": "About 3 h",
-    "description": "When the Egungun appear, the ancestors return among the living. Their outings follow precise rules. Accompanied by practitioners of the tradition, you attend the ceremony with respect for custom and understand what it means for the community.",
-    "destination": "Egungun",
-    "shortDescription": "The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition."
+   "en": {},
+   "sort": 10
+  },
+  {
+   "kind": "social",
+   "slug": "whatsapp",
+   "fr": {
+    "net": "whatsapp",
+    "url": "https://wa.me/2290197165646"
    },
-   "sort": 21
+   "en": {},
+   "sort": 20
   },
   {
    "kind": "circuit",
@@ -524,6 +564,37 @@
     "description": "When night falls, it belongs to the Zangbeto. Guardian of the community, it comes out according to precise rules. With practitioners of the tradition, you attend its outing and understand the role it plays in the life of the city.",
     "destination": "Zangbeto",
     "shortDescription": "Zangbeto, the guardian of the night: attend its outing and understand its place in the city."
+   },
+   "sort": 21
+  },
+  {
+   "kind": "circuit",
+   "slug": "egungun",
+   "fr": {
+    "img": "img/photos/egungun-danse.jpg",
+    "excl": "Repas\nTransport\nHébergement",
+    "incl": "Visite guidée\nAccès aux sites",
+    "stops": "Praticiens : échangez avec ceux qui transmettent la tradition\nSortie des Egungun : assistez à la cérémonie, dans le respect des règles",
+    "theme": "vodun",
+    "title": "La vénération des ancêtres",
+    "category": "VODUN · MASQUES · ANCÊTRES",
+    "duration": "Environ 3 h",
+    "priceFrom": false,
+    "priceValue": "50000",
+    "description": "Quand les Egungun paraissent, ce sont les ancêtres qui reviennent parmi les vivants. Leurs sorties obéissent à des règles précises. Accompagné de praticiens de la tradition, vous assistez à la cérémonie dans le respect des usages et vous comprenez ce qu’elle signifie pour la communauté.",
+    "destination": "Egungun",
+    "shortDescription": "Les Egungun, masques qui incarnent les ancêtres : assistez à leur sortie avec des praticiens de la tradition."
+   },
+   "en": {
+    "excl": "Meals\nTransport\nAccommodation",
+    "incl": "Guided visit\nAccess to the sites",
+    "stops": "Practitioners: talk with those who pass on the tradition\nEgungun outing: attend the ceremony, respecting the rules",
+    "title": "Veneration of the ancestors",
+    "category": "VODUN · MASKS · ANCESTORS",
+    "duration": "About 3 h",
+    "description": "When the Egungun appear, the ancestors return among the living. Their outings follow precise rules. Accompanied by practitioners of the tradition, you attend the ceremony with respect for custom and understand what it means for the community.",
+    "destination": "Egungun",
+    "shortDescription": "The Egungun, masks that embody the ancestors: attend their outing with practitioners of the tradition."
    },
    "sort": 21
   },
@@ -589,6 +660,16 @@
    "sort": 30
   },
   {
+   "kind": "social",
+   "slug": "tiktok",
+   "fr": {
+    "net": "tiktok",
+    "url": "https://www.tiktok.com/@afatours229?_r=1&_t=ZS-9BqUhqXWI69"
+   },
+   "en": {},
+   "sort": 30
+  },
+  {
    "kind": "circuit",
    "slug": "pobe",
    "fr": {
@@ -649,13 +730,6 @@
   }
  ],
  "reviews": [
-  {
-   "display_name": "Leooo",
-   "country": null,
-   "rating": 5,
-   "body": "C’était excellent",
-   "published_at": "2026-11-22T08:06:16.548+00:00"
-  },
   {
    "display_name": "Jean Dupont",
    "country": null,
