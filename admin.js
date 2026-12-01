@@ -36,6 +36,7 @@ async function completeMfa(){
  const verified=(factors?.totp||[]).find(f=>f.status==="verified");
  let factorId=verified?.id,qrCode="",secret="";
  if(!factorId){
+  for(const stale of (factors?.all||[]).filter(f=>f.factor_type==="totp"&&f.status!=="verified")){await supabase.auth.mfa.unenroll({factorId:stale.id}).catch(()=>{});}
   const {data:enrollment,error:enrollError}=await supabase.auth.mfa.enroll({factorType:"totp",friendlyName:"AFA TOURS Administration"});
   if(enrollError)throw enrollError;
   factorId=enrollment.id;qrCode=enrollment.totp?.qr_code||"";secret=enrollment.totp?.secret||"";
