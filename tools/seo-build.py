@@ -419,13 +419,38 @@ BLOG = ITEMS.get("blog", [])
 def bpath(lang, slug):
     return f"blog/{slug}.html" if lang == "fr" else f"en/blog/{slug}.html"
 
+def md_seo(src, title, pre):
+    """Texte d'article (même syntaxe que l'admin) → HTML simple pour Google : titres, photos, citations, listes."""
+    def inl(t):
+        t = E(t)
+        return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+    out, ul = [], []
+    def fl():
+        if ul: out.append("<ul>" + "".join("<li>" + inl(x) + "</li>" for x in ul) + "</ul>"); ul.clear()
+    for raw in (src or "").replace("\r", "").split("\n"):
+        l = raw.strip()
+        if not l: fl(); continue
+        m = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)", l)
+        if m:
+            fl(); cap = m.group(1); out.append('<figure class="ph">' + img_tag(m.group(2), cap or title, pre, "(max-width: 900px) 100vw, 820px") + (("<figcaption>" + E(cap) + "</figcaption>") if cap else "") + "</figure>"); continue
+        if re.match(r"^[-•] ", l): ul.append(l[2:]); continue
+        fl()
+        if l.startswith("### "): out.append("<h3>" + inl(l[4:]) + "</h3>")
+        elif l.startswith("## "): out.append("<h2>" + inl(l[3:]) + "</h2>")
+        elif l.startswith("> "): out.append("<blockquote>" + inl(l[2:]) + "</blockquote>")
+        elif l.startswith("!! ") or l.startswith(">> "): out.append("<p><b>" + inl(l[3:]) + "</b></p>")
+        elif l == "---": out.append("<hr>")
+        else: out.append("<p>" + inl(l) + "</p>")
+    fl()
+    return "".join(out)
+
 def blog_page(r, lang):
     t = T[lang]; slug = r["slug"]; path = bpath(lang, slug); pre = "../" * path.count("/")
     title = f(r, lang, "title"); body_txt = f(r, lang, "body") or ""; img = (r.get("fr") or {}).get("img") or ""
     date = (r.get("fr") or {}).get("date") or ""
-    paras = "".join(f"<p>{E(p)}</p>" for p in lines(body_txt))
+    paras = md_seo(body_txt, title, pre)
     cr = [(t["home"], "index.html" if lang == "fr" else "index.html?lang=en"), (t["blog"], ("index.html" if lang == "fr" else "index.html?lang=en")), (title, path)]
-    meta = re.sub(r"\s+", " ", body_txt)[:155]
+    meta = re.sub(r"\s+", " ", re.sub(r"!\[[^\]]*\]\([^)]*\)(\s*\{[^}]*\})?|^#+ |\*\*|^[>!-]+ ", "", body_txt, flags=re.M))[:155]
     body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>
 {('<figure class="ph wide">' + img_tag(img, title, pre, '(max-width: 900px) 100vw, 820px', eager=True) + '</figure>') if img else ''}
 <div class="prose">{paras}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>"""

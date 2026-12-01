@@ -33,7 +33,7 @@
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   }
   var POS = { droite: "r", right: "r", gauche: "l", left: "l", large: "w", wide: "w", full: "w", "pleine largeur": "w", "full width": "w" };
-  var IMG = /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)\s*(?:\{\s*([^}]*?)\s*\})?$/i;
+  var IMG = /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+|img\/[^)\s]+)\)\s*(?:\{\s*([^}]*?)\s*\})?$/i;
 
   function md(src) {
     var lines = String(src || "").replace(/\r/g, "").split("\n"), out = [], para = [], list = [], imgs = [], first = true;
