@@ -232,3 +232,12 @@ body:has(.admin-wrap){background:#f8f6f6;color:var(--admin-ink)}
 .rt-prev:has(.lay){padding:0;max-height:78vh}
 .rt-prev blockquote{border-left:4px solid #B51D27;margin:10px 0;padding:8px 14px;background:#FBF6EF;font-style:italic}.rt-prev .tip{background:#FFF1E2;padding:10px 12px;border-radius:10px;margin:8px 0}
 .sx-form .rt-img input[type=file],.rt-img input{display:none!important}.rt-img{cursor:pointer}
+/* Réseaux sociaux : logo officiel dans la liste + aperçu du pied de page */
+.ad-th.ad-soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.ad-th.ad-soc svg{width:24px;height:24px}
+.ad-socprev{background:#2A0C07;color:#FBF6EF;border-radius:14px;padding:14px 16px;margin:0 0 16px;display:grid;gap:10px}
+.ad-socprev b{color:#E8832F}
+.ad-socprev small{opacity:.8}
+.ad-socrow{display:flex;flex-wrap:wrap;gap:10px}
+.ad-socrow span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.28);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.ad-socrow svg{width:22px;height:22px}
