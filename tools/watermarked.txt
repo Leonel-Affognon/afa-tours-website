@@ -32,3 +32,10 @@ img/photos/voyage-bas-relief.jpg
 img/photos/voyage-guide-graines.jpg
 img/photos/voyage-selfie.jpg
 img/photos/voyage-village-enfants.jpg
+img/photos/portonovo-afrobresil-arche.jpg
+img/photos/portonovo-afrobresil-chapiteau.jpg
+img/photos/portonovo-afrobresil-pilastre.jpg
+img/photos/portonovo-afrobresil-portail.jpg
+img/photos/portonovo-afrobresil-ruines.jpg
+img/photos/portonovo-afrobresil-sobrado-angle.jpg
+img/photos/portonovo-afrobresil-sobrado.jpg
