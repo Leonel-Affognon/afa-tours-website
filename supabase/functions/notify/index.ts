@@ -8,7 +8,7 @@ import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 // Sans clés configurées, la fonction ne casse rien : elle journalise "non configuré".
 
 const NUM_FR = "2290197165646", NUM_EN = "2290161956804";
-const ADMIN = "https://leonel-affognon.github.io/afa-tours-website/admin.html";
+const ADMIN = "https://afatoursinnovant.com/admin.html";
 const env = (k: string) => Deno.env.get(k) || "";
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 

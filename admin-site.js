@@ -203,7 +203,7 @@ export function reminderLink(b,kind){
  const T={
   pay:"*Rappel de paiement — AFA TOURS*\n\nBonjour "+n+",\n\nVotre demande _"+ref+"_ est en attente de paiement pour confirmer votre place.\nPaiement possible par *Mobile Money* ou *carte bancaire*.\n\nMerci,\n_AFA TOURS · Découvrez l’Afrique à travers le Bénin_",
   date:"*Votre circuit approche — AFA TOURS*\n\nBonjour "+n+",\n\nNous vous attendons le *"+(b.preferred_date||"")+"* pour _"+(b.tour_name||"votre circuit")+"_ (réf. "+ref+").\nRépondez à ce message pour confirmer le point de rendez-vous.\n\n_AFA TOURS_",
-  review:"*Merci pour votre visite — AFA TOURS*\n\nBonjour "+n+",\n\nComment s’est passé votre séjour ? Votre avis aide d’autres voyageurs :\nhttps://leonel-affognon.github.io/afa-tours-website/#avis\n\n_Merci !_"
+  review:"*Merci pour votre visite — AFA TOURS*\n\nBonjour "+n+",\n\nComment s’est passé votre séjour ? Votre avis aide d’autres voyageurs :\nhttps://afatoursinnovant.com/#avis\n\n_Merci !_"
  };
  const phone=String(b.phone||"").replace(/\D/g,"");
  return (phone?"https://wa.me/"+phone:"https://wa.me/")+"?text="+encodeURIComponent(T[kind]);

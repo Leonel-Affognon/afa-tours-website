@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // Assistant du site AFA Tours (fonction « chat »).
 // Protections : origine du site uniquement, limite par adresse IP stockée en base (30 messages / heure),
 // plafond global de 1 500 messages / 24 h pour protéger la clé Claude payante.
-const origins = ["https://leonel-affognon.github.io", "https://afatours.com", "https://www.afatours.com"];
+const origins = ["https://afatoursinnovant.com", "https://www.afatoursinnovant.com", "https://leonel-affognon.github.io"];
 const corsFor = (origin: string | null) => ({
   "Access-Control-Allow-Origin": origin && origins.includes(origin) ? origin : origins[0],
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

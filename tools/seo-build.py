@@ -16,7 +16,7 @@ et des IA lisent le mieux. Le design reprend les couleurs et polices du site.
 Usage :
   python3 tools/seo-build.py               (lit Supabase, sinon tools/seo-data.json)
   python3 tools/seo-build.py --data X.json (données fournies)
-Quand le domaine afatours.com sera actif : changer "base" dans tools/seo-config.json et relancer.
+Domaine actif : afatoursinnovant.com (pour en changer : modifier "base" dans tools/seo-config.json et relancer).
 """
 import html, json, os, re, sys, urllib.request, urllib.parse, datetime
 

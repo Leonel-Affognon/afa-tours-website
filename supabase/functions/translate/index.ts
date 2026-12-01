@@ -12,9 +12,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
    - site public      : { strings: ["texte", ...], to: "en" } → { translations: { "texte": "text" } } */
 
 const origins = [
+  "https://afatoursinnovant.com",
+  "https://www.afatoursinnovant.com",
   "https://leonel-affognon.github.io",
-  "https://afatours.com",
-  "https://www.afatours.com",
 ];
 const corsFor = (origin: string | null) => ({
   "Access-Control-Allow-Origin": origin && origins.includes(origin) ? origin : origins[0],

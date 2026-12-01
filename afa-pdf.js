@@ -1,7 +1,7 @@
 /* AFA TOURS · générateur de PDF officiel (logo, charte, pied de page). Utilisé par le site et l'admin. */
 (function(){
 var C={brown:[42,12,7],orange:[232,131,47],red:[181,29,39],cream:[251,246,239],ink:[42,12,7],mute:[110,90,84],line:[226,214,200]};
-var CONTACT={fr:'+229 01 97 16 56 46 (Français)',en:'+229 01 61 95 68 04 (English)',mail:'afatours23@gmail.com',web:'leonel-affognon.github.io/afa-tours-website'};
+var CONTACT={fr:'+229 01 97 16 56 46 (Français)',en:'+229 01 61 95 68 04 (English)',mail:'afatours23@gmail.com',web:'afatoursinnovant.com'};
 function loadJs(src){return new Promise(function(ok,ko){if(window.jspdf)return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){ko(new Error('PDF indisponible'))};document.head.appendChild(s)})}
 function logo(){return new Promise(function(ok){var i=new Image();i.onload=function(){try{var c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);ok(c.toDataURL('image/jpeg',.92))}catch(e){ok(null)}};i.onerror=function(){ok(null)};i.src=base+'afa-tours-logo.jpg'})}
 var base=(function(){var s=document.currentScript;return s&&s.src?s.src.replace(/[^\/]*$/,''):location.href.replace(/[^\/]*$/,'')})();

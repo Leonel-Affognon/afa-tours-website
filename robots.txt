@@ -28,4 +28,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://leonel-affognon.github.io/afa-tours-website/sitemap.xml
+Sitemap: https://afatoursinnovant.com/sitemap.xml
