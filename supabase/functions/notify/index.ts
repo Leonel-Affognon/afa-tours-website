@@ -166,6 +166,34 @@ function tripReminderMail(b: any, days: number, lang: string): Mail {
   };
 }
 
+// ---------- Confirmation / annulation de visite (client) ----------
+function statusMail(row: any, lang: string, cancelled: boolean): Mail {
+  const en = lang === "en", n = firstName(row.full_name);
+  const wa = en ? "https://wa.me/" + NUM_EN : "https://wa.me/" + NUM_FR;
+  const details_ = details([["Reference", esc(row.reference)], ["Trip", esc(row.tour_name || "Tailor-made trip")], ["Date", esc(longDate(row.preferred_date, en))]]);
+  if (!cancelled) {
+    return {
+      subject: en ? `Your trip ${row.reference} is confirmed · AFA Tours` : `Votre visite ${row.reference} est confirmée · AFA Tours`,
+      text: en ? `Dear ${n},\n\nYour trip ${row.reference} (${row.tour_name || "tailor-made"}) is confirmed for ${longDate(row.preferred_date, true)}.\nWhatsApp / call: +229 01 61 95 68 04` : `Bonjour ${n},\n\nVotre visite ${row.reference} (${row.tour_name || "sur mesure"}) est confirmée pour le ${longDate(row.preferred_date)}.\nWhatsApp / appel : +229 01 97 16 56 46`,
+      html: layout({ eyebrow: en ? "Booking confirmed" : "Visite confirmée", title: en ? "Your trip is confirmed" : "Votre visite est confirmée", body: paragraph(en ? `Dear ${esc(n)},` : `Bonjour ${esc(n)},`) + paragraph(en ? "Good news: your trip with AFA Tours is confirmed. We look forward to welcoming you." : "Bonne nouvelle : votre voyage avec AFA Tours est confirmé. Toute l’équipe se réjouit de vous accueillir.") + details_ + paragraph(en ? "Any question? Message us on WhatsApp." : "Une question ? Écrivez-nous sur WhatsApp."), cta: [en ? "Chat with us on WhatsApp" : "Nous écrire sur WhatsApp", wa], lang, audience: "client" }),
+    };
+  }
+  return {
+    subject: en ? `Your request ${row.reference} has been cancelled · AFA Tours` : `Votre demande ${row.reference} a été annulée · AFA Tours`,
+    text: en ? `Dear ${n},\n\nYour request ${row.reference} has been cancelled. If this is a mistake or you want to plan another date, reply to this email or write to us on WhatsApp.\nWhatsApp / call: +229 01 61 95 68 04` : `Bonjour ${n},\n\nVotre demande ${row.reference} a été annulée. Si c’est une erreur ou si vous souhaitez une autre date, répondez à cet e-mail ou écrivez-nous sur WhatsApp.\nWhatsApp / appel : +229 01 97 16 56 46`,
+    html: layout({ eyebrow: en ? "Request cancelled" : "Demande annulée", title: en ? "Your request has been cancelled" : "Votre demande a été annulée", body: paragraph(en ? `Dear ${esc(n)},` : `Bonjour ${esc(n)},`) + paragraph(en ? "Your request has been cancelled. If this is a mistake or you would like another date, just reply to this email or write to us on WhatsApp." : "Votre demande a été annulée. Si c’est une erreur ou si vous souhaitez une autre date, répondez simplement à cet e-mail ou écrivez-nous sur WhatsApp.") + details_, cta: [en ? "Chat with us on WhatsApp" : "Nous écrire sur WhatsApp", wa], lang, audience: "client" }),
+  };
+}
+
+async function onStatus(id: string) {
+  const { data: row } = await db.from("bookings").select("*").eq("id", id).maybeSingle();
+  if (!row) return { skipped: "row_not_found" };
+  const lang = langOf(row.message);
+  if (row.status === "confirmed") await clientMail("booking-confirmed", row.id, row.email, statusMail(row, lang, false));
+  else if (row.status === "cancelled") await clientMail("booking-cancelled", row.id, row.email, statusMail(row, lang, true));
+  return { ok: true, status: row.status };
+}
+
 // ---------- Récapitulatif équipe ----------
 async function recapData() {
   const today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10); // heure du Bénin (UTC+1)
@@ -283,6 +311,7 @@ Deno.serve(async (req: Request) => {
     if (p.kind === "event" && ["bookings", "messages", "reviews", "media_submissions"].includes(p.table) && /^[0-9a-f-]{36}$/i.test(String(p.id))) {
       return json(await onEvent(p.table, p.id));
     }
+    if (p.kind === "booking_status" && /^[0-9a-f-]{36}$/i.test(String(p.id))) return json(await onStatus(p.id));
     if (p.kind === "daily") return json(await daily());
     if (p.kind === "test") {
       // Aperçu envoyé à l'équipe : récapitulatif réel + (option) exemples des autres e-mails

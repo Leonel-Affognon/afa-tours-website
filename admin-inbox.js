@@ -1,11 +1,20 @@
 // Messages, avis et réservations : cartes lisibles, suppression, sélection multiple
 import {keep,toast} from "./admin-site.js";
+// Numéro WhatsApp au format international (229 + numéro). Le 01 fait partie du numéro au Bénin : on ne le retire jamais.
+function afaWaDigits(raw) {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("229")) return d;
+  if (d.length === 10 && d.startsWith("01")) return "229" + d;
+  if (d.length === 8) return "22901" + d;
+  return d;
+}
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dt=v=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleString("fr-FR",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
 const CFG={
  messages:{table:"messages",title:"Messages reçus",intro:"Les messages envoyés depuis le formulaire de contact.",status:[["new","Nouveau"],["read","Lu"],["replied","Répondu"],["closed","Clos"]],empty:"Aucun message pour le moment.",
   head:r=>r.subject||"Sans objet",who:r=>[r.full_name,r.email,r.phone].filter(Boolean).join(" · "),body:r=>r.body,
-  reply:r=>r.phone?"https://wa.me/"+String(r.phone).replace(/\D/g,""):(r.email?"mailto:"+r.email:"")},
+  reply:r=>r.phone?"https://wa.me/"+afaWaDigits(r.phone):(r.email?"mailto:"+r.email:"")},
  reviews:{table:"reviews",title:"Avis des voyageurs",intro:"Validez les avis avant qu’ils apparaissent sur le site. Un avis « Approuvé » est visible, « Refusé » reste caché.",status:[["pending","À valider"],["approved","Approuvé"],["rejected","Refusé"]],empty:"Aucun avis pour le moment.",
   head:r=>"★".repeat(Math.max(0,Math.min(5,r.rating|0)))+" "+(r.title||""),who:r=>[r.display_name,r.country].filter(Boolean).join(" · "),body:r=>r.body}
 };

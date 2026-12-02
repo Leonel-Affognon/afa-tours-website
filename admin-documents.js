@@ -1,3 +1,13 @@
+
+// Numéro WhatsApp au format international (229 + numéro). Le 01 fait partie du numéro au Bénin : on ne le retire jamais.
+function afaWaDigits(raw) {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("229")) return d;
+  if (d.length === 10 && d.startsWith("01")) return "229" + d;
+  if (d.length === 8) return "22901" + d;
+  return d;
+}
 // AFA Tours · Facturation (phase 1) : devis, factures proforma, factures, reçus, paiements.
 // Fichier préparé en local. Ne pas publier sans validation de Coach Léonel.
 
@@ -530,7 +540,7 @@ async function shareDoc(id, channel) {
   // Repli (ordinateur) : téléchargement du PDF puis ouverture du message pré-rédigé
   saveBlob(blob, name);
   if (channel === "wa") {
-    const phone = (d.client_phone || "").replace(/\D/g, "");
+    const phone = afaWaDigits(d.client_phone);
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   } else {
     window.location.href = `mailto:${encodeURIComponent(d.client_email || "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text + "\n\n(PDF joint : " + name + ")")}`;
