@@ -35,11 +35,23 @@
   var POS = { droite: "r", right: "r", gauche: "l", left: "l", large: "w", wide: "w", full: "w", "pleine largeur": "w", "full width": "w" };
   var IMG = /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+|img\/[^)\s]+)\)\s*(?:\{\s*([^}]*?)\s*\})?$/i;
 
+  /* Photos du site : le navigateur reçoit directement la version WebP légère adaptée à l'écran
+     (évite de télécharger d'abord le gros JPG puis la version légère). */
+  function SS(u, frac) {
+    try {
+      var A = window.AFA_IMG, k = String(u || "").replace(/^\.\//, "");
+      if (!A || !A.manifest || k.indexOf("img/") !== 0 || !A.manifest[k]) return "";
+      var m = A.manifest[k], n = k.split("/").pop().replace(/\.jpe?g$/i, ""), r = window.devicePixelRatio || 1;
+      var need = Math.ceil(Math.min(window.innerWidth || 390, 760) * (frac || 1) * Math.min(2, r) / r);
+      return ' srcset="' + m.v.map(function (w) { return "img/opt/" + n + "-" + w + ".webp " + Math.min(w, m.w) + "w"; }).join(", ") + '" sizes="' + need + 'px" width="' + m.w + '" height="' + m.h + '"';
+    } catch (e) { return ""; }
+  }
+
   function md(src) {
     var lines = String(src || "").replace(/\r/g, "").split("\n"), out = [], para = [], list = [], imgs = [], first = true;
     function fig(m) {
       var p = POS[String(m[3] || "").toLowerCase()] || "";
-      return '<figure class="im"' + (p ? ' data-pos="' + p + '"' : "") + '><img loading="lazy" alt="' + E(m[1]) + '" src="' + E(m[2]) + '">' + (m[1] ? "<figcaption>" + E(m[1]) + "</figcaption>" : "") + "</figure>";
+      return '<figure class="im"' + (p ? ' data-pos="' + p + '"' : "") + '><img loading="lazy" decoding="async" alt="' + E(m[1]) + '" src="' + E(m[2]) + '"' + SS(m[2], p === "w" || !p ? 1 : 0.5) + '>' + (m[1] ? "<figcaption>" + E(m[1]) + "</figcaption>" : "") + "</figure>";
     }
     function fp() { if (para.length) { out.push("<p" + (first ? ' class="first"' : "") + ">" + inl(para.join(" ")) + "</p>"); first = false; para = []; } }
     function fl() { if (list.length) { out.push("<ul>" + list.map(function (x) { return "<li>" + inl(x) + "</li>"; }).join("") + "</ul>"); list = []; } }
@@ -77,7 +89,7 @@
     var lay = IDS.indexOf(p.lay) >= 0 ? p.lay : "classique", en = p.lang === "en";
     var meta = '<div class="lay-meta"><span>' + E(p.author || (en ? "AFA TOURS team" : "Équipe AFA TOURS")) + "</span>" + (p.date ? "<span>" + E(p.date) + "</span>" : "") + "<span>" + (p.mins || 1) + (en ? " min read" : " min de lecture") + "</span></div>";
     var tl = (p.cat ? '<span class="lay-cat">' + E(p.cat) + "</span>" : "") + "<h1>" + E(p.title) + "</h1>" + meta;
-    var cover = p.img ? '<img src="' + E(p.img) + '" alt="' + E(p.title) + '" fetchpriority="high">' : "";
+    var cover = p.img ? '<img src="' + E(p.img) + '" alt="' + E(p.title) + '" fetchpriority="high"' + SS(p.img, 0.8) + '>' : "";
     var head;
     switch (lay) {
       case "recit": case "magazine":
@@ -111,6 +123,8 @@
     if (!L) return;
     var lay = (L.className.match(/lay-([a-z]+)/) || [])[1], body = L.querySelector(".art-body");
     if (!body) return;
+    /* Les deux premières photos de l'article arrivent tout de suite, les suivantes en douceur pendant la lecture */
+    [].forEach.call(body.querySelectorAll("img"), function (im, k) { if (k < 2) { im.loading = "eager"; im.setAttribute("fetchpriority", "high"); } });
     var figs = kids(body).filter(single), side = 0;
     figs.forEach(function (f) {
       var p = f.getAttribute("data-pos");

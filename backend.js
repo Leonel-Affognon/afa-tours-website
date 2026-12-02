@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
+import { createClient } from "./vendor/supabase.min.js?v=2.57.0";
 export const supabase = createClient("https://lyynaepphjrszkpcytgl.supabase.co", "sb_publishable_2DA0GRjPsS36TcShJuve8A_txGFGO35");
 // Filigrane automatique : toute photo mise en ligne dans « afa-public-media » (admin, galerie,
 // circuits, événements, destinations, photos de visiteurs validées) reçoit le filigrane AFA TOURS.
