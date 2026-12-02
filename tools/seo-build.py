@@ -602,8 +602,8 @@ open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write(llms(True
 idx = os.path.join(ROOT, "index.html")
 s = open(idx, encoding="utf-8").read()
 SEO = {
- "fr": {"title": "AFA Tours – Agence de voyage au Bénin | Circuits guidés, Vodun Days, séjours",
-        "desc": "Agence béninoise de tourisme culturel : circuits guidés à Porto-Novo, Ouidah, Ganvié, Abomey et Grand-Popo, Vodun Days 2027, séjours de 3 jours à 3 semaines, transport et hôtels. Réservez en ligne.",
+ "fr": {"title": "AFA Tours – Agence de voyage au Bénin | Circuits guidés",
+        "desc": "Agence béninoise de tourisme culturel : circuits guidés à Porto-Novo, Ouidah, Abomey et Grand-Popo, séjours et transport. Réservez en ligne.",
         "url": BASE},
  "en": {"title": "AFA Tours – Benin Travel Agency | Guided Tours, Vodun Days, Trips",
         "desc": "Beninese cultural tourism agency: guided tours of Porto-Novo, Ouidah, Ganvié, Abomey and Grand-Popo, Vodun Days 2027, trips from 3 days to 3 weeks, transport and hotels. Book online.",

@@ -9,7 +9,7 @@ dialog#bdlg::backdrop{background:rgba(30,8,4,.66);backdrop-filter:blur(5px)}
 .art-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,12,7,.15) 0%,rgba(42,12,7,.88) 100%)}
 .art-hero .in{position:relative;padding:clamp(22px,5vw,48px);max-width:760px}
 .art-cat{display:inline-block;background:#E8832F;color:#2A0C07;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:.4em .9em;border-radius:99px;margin-bottom:12px}
-.art-hero h1{font:600 clamp(1.8rem,5vw,3rem)/1.08 var(--d);margin:0 0 14px;text-wrap:balance}
+.art-hero h1,.art-hero h2{font:600 clamp(1.8rem,5vw,3rem)/1.08 var(--d);margin:0 0 14px;text-wrap:balance}
 .art-meta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.9rem;opacity:.92}
 .art-body{max-width:690px;margin:0 auto;padding:clamp(24px,5vw,46px) clamp(18px,5vw,28px) 10px;font:400 1.1rem/1.82 Georgia,'Times New Roman',serif;color:#33211b}
 .art-body .lead{font-size:1.28rem;line-height:1.6;color:#5a4038;margin:0 0 1.2em;font-style:italic;border-left:4px solid #E8832F;padding-left:16px}
@@ -62,7 +62,7 @@ window.__openArt=function(i){var B=window.__blog||[],b=B[i];if(!b)return;var en=
 var url=location.href.split('#')[0]+'#blog',title=pk(b,'title');
 var more=(function(){var cat=b.fr.cat||'',a=[];for(var k=B.length-1;k>=0;k--)if(k!==i)a.push([B[k],k]);a.sort(function(x,y){return ((y[0].fr.cat||'')===cat)-((x[0].fr.cat||'')===cat)});return a.slice(0,3)})();
 var lay=b.fr.layout||'';if(lay&&!window.AFABlog){var sc=document.createElement('script');sc.src='afa-blog.js?v=3';sc.onload=function(){window.__openArt(i)};sc.onerror=function(){b.fr.layout='';window.__openArt(i)};document.head.appendChild(sc);return}
-var h='<div class="art-bar"><i></i></div><div class="art-hero"'+(b.fr.img?' style="background-image:url('+E(b.fr.img)+')"':'')+'><div class="in">'+(b.fr.cat?'<span class="art-cat">'+E(b.fr.cat)+'</span>':'')+'<h1>'+E(title)+'</h1><div class="art-meta"><span>'+E(b.fr.author||'Équipe AFA TOURS')+'</span>'+(b.fr.date?'<span>'+E(b.fr.date)+'</span>':'')+'<span>'+mins+' min '+(en?'read':'de lecture')+'</span></div></div></div>'+
+var h='<div class="art-bar"><i></i></div><div class="art-hero"'+(b.fr.img?' style="background-image:url('+E(b.fr.img)+')"':'')+'><div class="in">'+(b.fr.cat?'<span class="art-cat">'+E(b.fr.cat)+'</span>':'')+'<h2>'+E(title)+'</h2><div class="art-meta"><span>'+E(b.fr.author||'Équipe AFA TOURS')+'</span>'+(b.fr.date?'<span>'+E(b.fr.date)+'</span>':'')+'<span>'+mins+' min '+(en?'read':'de lecture')+'</span></div></div></div>'+
 '<article class="art-body">'+(pk(b,'excerpt')&&body.indexOf('>> ')<0?'<p class="lead">'+E(pk(b,'excerpt'))+'</p>':'')+window.__md(body)+'</article>';
 if(lay)h='<div class="art-bar"><i></i></div>'+AFABlog.render({lay:lay,lang:en?'en':'fr',title:title,cat:b.fr.cat,author:b.fr.author,date:b.fr.date,mins:mins,img:b.fr.img,excerpt:pk(b,'excerpt'),body:body,fiche:pk(b,'fiche')});
 h+='<div class="art-end"><div class="art-cta"><div><b>'+(en?'Live this experience':'Vivez cette expérience')+'</b><span>'+(en?'Tell us your dates: we build the program with you.':'Dites-nous vos dates : nous construisons le programme avec vous.')+'</span></div><button type="button" class="btn btn-or" data-book data-kind="circuit" data-art-close>'+(en?'Book a tour':'Réserver un circuit')+'</button></div>'+

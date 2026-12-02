@@ -115,7 +115,7 @@ main .sec .h2,main .xs h2{font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.02;
 .phero.pr{background:#B51D27}
 .phero .wrap{position:relative;z-index:1}
 .phero .eyebrow{color:inherit!important;opacity:.85;margin:0 0 14px}
-.phero h1{font-family:var(--d,Georgia,serif);font-weight:700;font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;max-width:15ch;color:inherit}
+.phero h1,.phero h2{font-family:var(--d,Georgia,serif);font-weight:700;font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;max-width:15ch;color:inherit}
 .phero .lede{color:inherit!important;opacity:.92;max-width:46ch;font-size:clamp(1rem,1.6vw,1.2rem);margin:0 0 28px}
 .phero .chips{display:flex;flex-wrap:wrap;gap:10px}
 .phero .chips a{display:inline-block;padding:11px 20px;border:2px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:700;font-size:.95rem;transition:background .2s,color .2s}
