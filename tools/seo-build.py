@@ -118,6 +118,15 @@ def load_data():
         d = {"site_items": get("site_items?select=kind,slug,fr,en,sort&status=eq.published&order=sort"),
              "reviews": get("reviews?select=display_name,country,rating,body,published_at&status=eq.approved&order=published_at.desc&limit=20")}
         fill_english(d["site_items"])
+        # Ordre stable : à `sort` égal (ex. un article et un circuit), on garde l'ordre
+        # déjà présent dans seo-data.json au lieu de suivre l'ordre renvoyé par Supabase.
+        prev = {}
+        try:
+            for i, it in enumerate(json.load(open(os.path.join(ROOT, "tools", "seo-data.json"), encoding="utf-8"))["site_items"]):
+                prev[(it["kind"], it["slug"])] = i
+        except Exception:
+            pass
+        d["site_items"].sort(key=lambda r: (r.get("sort") or 0, prev.get((r["kind"], r["slug"]), 10**9)))
         json.dump(d, open(os.path.join(ROOT, "tools", "seo-data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return d
     except Exception as e:
