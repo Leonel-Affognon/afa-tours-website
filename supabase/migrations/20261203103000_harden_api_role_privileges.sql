@@ -39,6 +39,28 @@ revoke all privileges on all sequences in schema public from anon;
 alter default privileges in schema public revoke all on tables from anon;
 alter default privileges in schema public revoke all on sequences from anon;
 
+
+-- Bring legacy admin-only tables into the same MFA requirement as the rest
+-- of the administration surface. These restrictive policies are ANDed with
+-- the existing role-based permissive policies; they do not grant access.
+create policy "Require MFA for proposals"
+  on public.proposals as restrictive
+  for all to authenticated
+  using ((select auth.jwt())->>'aal' = 'aal2')
+  with check ((select auth.jwt())->>'aal' = 'aal2');
+
+create policy "Require MFA for site_items"
+  on public.site_items as restrictive
+  for all to authenticated
+  using ((select auth.jwt())->>'aal' = 'aal2')
+  with check ((select auth.jwt())->>'aal' = 'aal2');
+
+create policy "Require MFA for visits"
+  on public.visits as restrictive
+  for all to authenticated
+  using ((select auth.jwt())->>'aal' = 'aal2')
+  with check ((select auth.jwt())->>'aal' = 'aal2');
+
 -- Trigger functions are invoked by PostgreSQL's trigger mechanism, not by
 -- browser clients. Remove direct RPC execution grants; the attached trigger
 -- continues to run on row updates.
