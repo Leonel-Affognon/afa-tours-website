@@ -57,16 +57,29 @@ Deno.serve(async (req: Request) => {
   if (!url || !secret) { console.error("intake: configuration incomplete"); return json(500, { error: "Server configuration incomplete" }); }
 
   const contentType = req.headers.get("Content-Type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) return json(415, { error: "Format de requête non accepté." });
-  let payload: Record<string, unknown>;
+  let payload: Record<string, unknown> = {};
+  let voiceFile: File | null = null;
   try {
-    const raw = await req.text();
-    if (new TextEncoder().encode(raw).length > 80000) return json(413, { error: "Request too large" });
-    payload = JSON.parse(raw);
-  } catch { return json(400, { error: "Invalid JSON" }); }
+    const declaredLength = Number(req.headers.get("Content-Length") || 0);
+    if (declaredLength > 13 * 1024 * 1024) return json(413, { error: "Le message vocal dépasse la limite autorisée." });
+    if (contentType.toLowerCase().includes("multipart/form-data")) {
+      const form = await req.formData();
+      for (const [key, value] of form.entries()) {
+        if (key === "audio" && value instanceof File) voiceFile = value;
+        else if (typeof value === "string") payload[key] = value;
+      }
+    } else if (contentType.toLowerCase().includes("application/json")) {
+      const raw = await req.text();
+      if (new TextEncoder().encode(raw).length > 80000) return json(413, { error: "Request too large" });
+      payload = JSON.parse(raw);
+    } else {
+      return json(415, { error: "Format de requête non accepté." });
+    }
+  } catch { return json(400, { error: "Requête invalide." }); }
 
   const action = clean(payload.action, 20);
-  if (!["booking", "message", "review", "media"].includes(action)) return json(400, { error: "Invalid action" });
+  if (!["booking", "message", "review", "media", "voice-note"].includes(action)) return json(400, { error: "Invalid action" });
+  if (action === "voice-note" && !voiceFile) return json(400, { error: "Aucun message vocal reçu." });
 
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const ipHash = await sha256(ip + (Deno.env.get("RATE_LIMIT_SALT") || url));
@@ -83,10 +96,50 @@ Deno.serve(async (req: Request) => {
 
   const full_name = clean(payload.full_name, 100);
   const email = clean(payload.email, 254).toLowerCase();
-  if (!full_name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: "Nom et adresse email valides requis." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (action !== "voice-note" && !full_name)) {
+    return json(400, { error: action === "voice-note" ? "Adresse email invalide." : "Nom et adresse email valides requis." });
+  }
 
   let result: Record<string, unknown> = {};
-  if (action === "booking") {
+  if (action === "voice-note") {
+    const reference = clean(payload.reference, 80);
+    if (!reference || reference.length < 6 || !voiceFile || voiceFile.size <= 0 || voiceFile.size > 12 * 1024 * 1024) {
+      return json(400, { error: "Référence ou taille du message vocal invalide." });
+    }
+    const { data: booking, error: bookingError } = await admin
+      .from("bookings").select("reference").eq("reference", reference).eq("email", email).maybeSingle();
+    if (bookingError || !booking) return json(404, { error: "Réservation introuvable pour cette référence et cette adresse email." });
+
+    const mime = voiceFile.type.split(";")[0].toLowerCase();
+    if (!["audio/webm", "audio/mp4", "audio/ogg"].includes(mime)) return json(415, { error: "Format audio non accepté." });
+    const bytes = new Uint8Array(await voiceFile.slice(0, 16).arrayBuffer());
+    const starts = (...sig: number[]) => sig.every((v, i) => bytes[i] === v);
+    const webm = starts(0x1a, 0x45, 0xdf, 0xa3);
+    const ogg = starts(0x4f, 0x67, 0x67, 0x53);
+    const mp4 = bytes.length >= 12 && bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
+    if (!webm && !ogg && !mp4) return json(415, { error: "Le contenu du fichier ne correspond pas à un format audio accepté." });
+    if ((mime === "audio/webm" && !webm) || (mime === "audio/ogg" && !ogg) || (mime === "audio/mp4" && !mp4)) {
+      return json(415, { error: "Le type du fichier audio ne correspond pas à son contenu." });
+    }
+    const ext = mime === "audio/mp4" ? "m4a" : mime === "audio/ogg" ? "ogg" : "webm";
+    const path = "incoming/voice-" + crypto.randomUUID() + "." + ext;
+    const { error: uploadError } = await admin.storage.from("afa-submissions").upload(path, voiceFile, {
+      contentType: mime, upsert: false
+    });
+    if (uploadError) {
+      console.error("intake: voice upload error", uploadError.message);
+      return json(500, { error: "Impossible de transmettre le message vocal." });
+    }
+    const { error: noteError } = await admin.from("booking_voice_notes").insert({
+      booking_reference: reference, audio_path: path, audio_mime_type: mime
+    });
+    if (noteError) {
+      await admin.storage.from("afa-submissions").remove([path]);
+      console.error("intake: voice note insert error", noteError.code, noteError.message);
+      return json(500, { error: "Impossible de rattacher le message vocal à la réservation." });
+    }
+    result = { reference };
+  } else if (action === "booking") {
     const party = Number(payload.party_size ?? 1);
     const date = clean(payload.preferred_date, 10);
     if (!Number.isInteger(party) || party < 1 || party > 100) return json(400, { error: "Nombre de voyageurs invalide." });
