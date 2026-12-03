@@ -38,3 +38,8 @@ revoke all privileges on all sequences in schema public from anon;
 -- anonymous access. Existing public-read access is granted explicitly above.
 alter default privileges in schema public revoke all on tables from anon;
 alter default privileges in schema public revoke all on sequences from anon;
+
+-- Trigger functions are invoked by PostgreSQL's trigger mechanism, not by
+-- browser clients. Remove direct RPC execution grants; the attached trigger
+-- continues to run on row updates.
+revoke execute on function public.tg_notify_status() from public, anon, authenticated;
