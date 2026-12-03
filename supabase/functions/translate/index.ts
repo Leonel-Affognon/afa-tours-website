@@ -205,6 +205,12 @@ Deno.serve(async (req: Request) => {
   if (!token) return out(401, { error: "Connexion requise." });
   const { data: u } = await db.auth.getUser(token);
   if (!u?.user) return out(401, { error: "Session invalide." });
+  // L'administration AFA impose une session MFA de niveau AAL2.
+  // Le client service-role contourne les politiques RLS : vérifier explicitement le niveau du JWT ici.
+  const { data: claimsData, error: claimsError } = await db.auth.getClaims(token);
+  if (claimsError || claimsData?.claims?.aal !== "aal2") {
+    return out(403, { error: "Authentification multifacteur requise." });
+  }
   const { data: role } = await db.from("admin_users").select("role").eq("user_id", u.user.id).maybeSingle();
   if (!role) return out(403, { error: "Accès réservé aux administrateurs." });
 
