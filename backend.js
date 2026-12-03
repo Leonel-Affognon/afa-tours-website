@@ -38,3 +38,15 @@ export async function submitIntake(payload) {
   if (!data?.success) throw new Error(data?.error || "La demande n'a pas été enregistrée.");
   return data;
 }
+export async function submitVoiceNote(reference, email, blob, mimeType) {
+  const form = new FormData();
+  form.append("action", "voice-note");
+  form.append("reference", String(reference || ""));
+  form.append("email", String(email || ""));
+  const ext = String(mimeType || "").includes("mp4") ? "m4a" : String(mimeType || "").includes("ogg") ? "ogg" : "webm";
+  form.append("audio", blob, "message-vocal." + ext);
+  const { data, error } = await supabase.functions.invoke("public-intake", { body: form });
+  if (error) throw new Error(error.message || "Erreur de transmission du message vocal.");
+  if (!data?.success) throw new Error(data?.error || "Le message vocal n'a pas été transmis.");
+  return data;
+}
