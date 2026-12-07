@@ -322,7 +322,10 @@ def circuit_page(r, lang):
     dur = f(r, lang, "duration") or ""; dur = "" if dur.lower().startswith(("à définir", "to be")) else dur
     stops = lines(f(r, lang, "stops")); incl = lines(f(r, lang, "incl")); excl = lines(f(r, lang, "excl"))
     price, pfrom = circuit_price(r)
-    seo_t = f"{title} – {dest}, Bénin | AFA Tours" if lang == "fr" else f"{title} – {dest}, Benin | AFA Tours"
+    # Titre Google : le lieu d'abord (c'est ce que les voyageurs cherchent : « Ganvié », « Abomey »), puis le nom du circuit.
+    country = "Bénin" if lang == "fr" else "Benin"
+    seo_t = (f"{title} | AFA Tours {country}" if (not dest or title.lower().startswith(dest.lower()))
+             else f"{dest} : {title} | AFA Tours {country}" if lang == "fr" else f"{dest}: {title} | AFA Tours {country}")
     meta = (short or desc)[:155]
     home = pre + ("index.html" if lang == "fr" else "index.html?lang=en")
     book = pre + "index.html?" + ("" if lang == "fr" else "lang=en&") + "circuit=" + slug + "#circuits"
@@ -611,10 +614,10 @@ open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write(llms(True
 idx = os.path.join(ROOT, "index.html")
 s = open(idx, encoding="utf-8").read()
 SEO = {
- "fr": {"title": "AFA Tours – Agence de voyage au Bénin | Circuits guidés",
-        "desc": "Agence béninoise de tourisme culturel : circuits guidés à Porto-Novo, Ouidah, Abomey et Grand-Popo, séjours et transport. Réservez en ligne.",
+ "fr": {"title": "Visiter le Bénin avec AFA Tours | Agence de voyage, circuits guidés",
+        "desc": "Visiter le Bénin avec une agence béninoise : circuits guidés à Ganvié, Ouidah, Porto-Novo, Abomey et Grand-Popo, Vodun Days, séjours et transport. Réservez en ligne.",
         "url": BASE},
- "en": {"title": "AFA Tours – Benin Travel Agency | Guided Tours, Vodun Days, Trips",
+ "en": {"title": "Visit Benin with AFA Tours | Travel Agency, Guided Tours, Vodun Days",
         "desc": "Beninese cultural tourism agency: guided tours of Porto-Novo, Ouidah, Ganvié, Abomey and Grand-Popo, Vodun Days 2027, trips from 3 days to 3 weeks, transport and hotels. Book online.",
         "url": BASE + "index.html?lang=en"}}
 ev0 = res["fr"]["e"][0] if res["fr"]["e"] else None
