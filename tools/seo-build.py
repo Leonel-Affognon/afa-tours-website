@@ -649,7 +649,7 @@ if faq_fr:
 
 fr = SEO["fr"]
 head = f"""<!--SEO:start--><title>{E(fr['title'])}</title><meta name="description" content="{E(fr['desc'])}"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="{BASE}"><link rel="alternate" hreflang="fr" href="{BASE}"><link rel="alternate" hreflang="en" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="x-default" href="{BASE}">
+<script>(function(){{var l=document.createElement("link");l.rel="canonical";l.href=/[?&]lang=en(&|$)/.test(location.search)?"{BASE}index.html?lang=en":"{BASE}";document.head.appendChild(l)}})()</script><link rel="alternate" hreflang="fr" href="{BASE}"><link rel="alternate" hreflang="en" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="x-default" href="{BASE}">
 <meta name="theme-color" content="#2A0C07"><link rel="icon" href="img/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/icons/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(fr['title'])}"><meta property="og:description" content="{E(fr['desc'])}">
 <meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}img/og-afa-tours.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AFA Tours — Découvrez l’Afrique à travers le Bénin">
