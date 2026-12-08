@@ -267,3 +267,9 @@ body:has(.admin-wrap){background:#f8f6f6;color:var(--admin-ink)}
 .vs-stats span{font-size:12px}
 .vs-stats strong{font-size:20px;font-weight:500}
 .vs-m{font-size:17px!important}
+/* Visites : formulaire et bouton PDF des statistiques (design seul ; champs inchangés, texte des saisies gardé à 16 px pour éviter le zoom iPhone) */
+#vs-wrap{border-radius:16px;padding:clamp(12px,2vw,20px)}
+#vs-wrap .ad-grid{gap:2px 14px}
+#vs-wrap label{font-size:13px;margin:9px 0 0}
+#vs-wrap .sx-bar .sx-btn.big{min-height:44px;font-size:14px;padding:10px 18px}
+#st-pdf{min-height:40px;font-size:13px;padding:8px 14px}
