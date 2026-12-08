@@ -249,3 +249,12 @@ body:has(.admin-wrap){background:#f8f6f6;color:var(--admin-ink)}
 .vs-mgrid button,.vs-ygrid button{padding:8px 4px;border-radius:8px;border:1px solid #d9cfc4;background:#fff;cursor:pointer}
 .vs-mgrid button.on,.vs-ygrid button.on{background:#7a4a2b;color:#fff;border-color:#7a4a2b}
 .vs-ygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+/* Visites : liste plus sobre (design seul, contenu inchangé) */
+.vs-list{gap:8px}
+.vs-list .ad-item{padding:12px 14px;gap:10px;border-radius:14px;align-items:flex-start}
+.vs-list .ad-it{flex:1 1 200px;gap:2px}
+.vs-list .ad-it b{font-size:16px;font-weight:750}
+.vs-list .ad-it small{font-size:13px;line-height:1.4}
+.vs-list .ad-item .sx-act{width:auto;flex:0 0 auto;gap:6px;justify-content:flex-end}
+.vs-list .ad-item .sx-act .sx-btn{flex:0 0 auto;min-height:0;padding:6px 12px;font-size:12px;border-radius:999px}
+.vs-list .ad-item .sx-act .sx-btn.dg{border-color:transparent;background:transparent;padding-left:6px;padding-right:6px}
