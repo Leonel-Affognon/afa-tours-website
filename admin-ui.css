@@ -258,3 +258,12 @@ body:has(.admin-wrap){background:#f8f6f6;color:var(--admin-ink)}
 .vs-list .ad-item .sx-act{width:auto;flex:0 0 auto;gap:6px;justify-content:flex-end}
 .vs-list .ad-item .sx-act .sx-btn{flex:0 0 auto;min-height:0;padding:6px 12px;font-size:12px;border-radius:999px}
 .vs-list .ad-item .sx-act .sx-btn.dg{border-color:transparent;background:transparent;padding-left:6px;padding-right:6px}
+/* Visites : sélection de période et indicateurs (design seul) */
+.vs-per{gap:6px;margin:4px 0 10px}
+.vs-per button{font-size:13px;padding:7px 13px;font-weight:500;border:0.5px solid var(--admin-line);background:#fff;color:#2a1f23;min-height:36px}
+.vs-per button.on{background:#8f2438;border-color:#8f2438;color:#fff}
+.vs-stats{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs-stats>div{padding:12px}
+.vs-stats span{font-size:12px}
+.vs-stats strong{font-size:20px;font-weight:500}
+.vs-m{font-size:17px!important}
