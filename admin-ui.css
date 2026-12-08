@@ -241,3 +241,11 @@ body:has(.admin-wrap){background:#f8f6f6;color:var(--admin-ink)}
 .ad-socrow{display:flex;flex-wrap:wrap;gap:10px}
 .ad-socrow span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.28);box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .ad-socrow svg{width:22px;height:22px}
+
+/* Visites : sélecteurs de mois et d'année */
+.vs-pk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.vs-pk select{padding:6px 10px;border-radius:8px;border:1px solid #d9cfc4}
+.vs-mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1;min-width:240px}
+.vs-mgrid button,.vs-ygrid button{padding:8px 4px;border-radius:8px;border:1px solid #d9cfc4;background:#fff;cursor:pointer}
+.vs-mgrid button.on,.vs-ygrid button.on{background:#7a4a2b;color:#fff;border-color:#7a4a2b}
+.vs-ygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}

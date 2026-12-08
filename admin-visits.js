@@ -3,30 +3,37 @@ import {keep,toast} from "./admin-site.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const money=n=>Math.round(n||0).toLocaleString("fr-FR").replace(/ /g," ")+" FCFA";
-function range(p,from,to){
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function range(p,from,to,st={}){
  const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ const Y=st.y||n.getFullYear(),M=st.m??n.getMonth();
  if(p==="week"){const d=(t.getDay()+6)%7,s=new Date(t);s.setDate(t.getDate()-d);const e=new Date(s);e.setDate(s.getDate()+6);return [iso(s),iso(e),"Cette semaine"]}
- if(p==="month")return [iso(new Date(n.getFullYear(),n.getMonth(),1)),iso(new Date(n.getFullYear(),n.getMonth()+1,0)),"Ce mois-ci"];
- if(p==="year")return [n.getFullYear()+"-01-01",n.getFullYear()+"-12-31","Cette année"];
+ if(p==="month")return [iso(new Date(Y,M,1)),iso(new Date(Y,M+1,0)),MOIS[M].charAt(0).toUpperCase()+MOIS[M].slice(1)+" "+Y];
+ if(p==="year")return [Y+"-01-01",Y+"-12-31","Année "+Y];
  if(p==="all")return ["0000-01-01","9999-12-31","Depuis le début"];
  return [from||"0000-01-01",to||"9999-12-31","Période choisie"];
 }
 export const renderVisits=(content,supabase,st={})=>keep(content,()=>visits(content,supabase,st));
 async function visits(content,supabase,st){
  st.p=st.p||"month";
+ const nowD=new Date();st.y=st.y||nowD.getFullYear();st.m=st.m??nowD.getMonth();
  content.innerHTML="<h2>Visites</h2><p>Chargement…</p>";
  const {data:all,error}=await supabase.from("visits").select("*").order("visit_date",{ascending:false}).limit(2000);
  if(error){content.innerHTML="<h2>Visites</h2><p>"+esc(error.message)+"</p>";return}
- const [a,b,label]=range(st.p,st.from,st.to);
+ const [a,b,label]=range(st.p,st.from,st.to,st);
+ const anneesDispo=[...new Set([...all.map(r=>+String(r.visit_date).slice(0,4)),nowD.getFullYear()])].filter(Boolean).sort((x,y)=>x-y);
+ const pickers=st.p==="month"?'<div class="vs-pk"><button type="button" class="sx-btn" id="vs-mprev" aria-label="Mois précédent">‹</button><select id="vs-my" aria-label="Année">'+anneesDispo.map(y=>'<option value="'+y+'"'+(y===st.y?" selected":"")+">"+y+"</option>").join("")+'</select><div class="vs-mgrid">'+MOIS.map((m,i)=>'<button type="button" data-mm="'+i+'" class="'+(i===st.m?"on":"")+'">'+m.charAt(0).toUpperCase()+m.slice(1,4)+"</button>").join("")+'</div><button type="button" class="sx-btn" id="vs-mnext" aria-label="Mois suivant">›</button></div>'
+ :st.p==="year"?'<div class="vs-pk vs-ygrid">'+anneesDispo.map(y=>'<button type="button" data-yy="'+y+'" class="'+(y===st.y?"on":"")+'">'+y+"</button>").join("")+"</div>":"";
  const rows=all.filter(r=>r.visit_date>=a&&r.visit_date<=b);
  const sum=(f)=>rows.reduce((s,r)=>s+Number(f(r)||0),0);
  const inc=sum(r=>r.income_xof),exp=sum(r=>r.expenses_xof),pax=sum(r=>r.pax);
  const group=(fn)=>{const m={};rows.forEach(r=>{const k=fn(r)||"Non précisé";m[k]=m[k]||{n:0,pax:0,inc:0};m[k].n++;m[k].pax+=r.pax||0;m[k].inc+=Number(r.income_xof||0)-Number(r.expenses_xof||0)});return Object.entries(m).sort((x,y)=>y[1].n-x[1].n)};
  const tbl=(title,g)=>g.length?'<div class="vs-box"><h4>'+title+'</h4>'+g.slice(0,10).map(([k,v])=>'<div class="vs-r"><span>'+esc(k)+'</span><b>'+v.n+' visite'+(v.n>1?"s":"")+' · '+v.pax+' pers.</b></div>').join("")+"</div>":"";
- const P=[["week","Semaine"],["month","Mois"],["year","Année"],["all","Tout"],["custom","Période…"]];
+ const P=[["week","Semaine"],["month","Mois"],["year","Année"],["all","Tout"],["custom","Période du…"]];
  const dow=d=>new Date(d+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
  content.innerHTML='<div class="ad-head"><div><h2>Visites de l’agence</h2><p class="ad-intro">Notez chaque visite faite avec des clients. Choisissez ensuite une période pour faire le point : semaine, mois, année ou dates libres.</p></div><button class="sx-btn pri big" type="button" id="vs-new">+ Noter une visite</button></div>'+
  '<div class="vs-per">'+P.map(x=>'<button type="button" data-p="'+x[0]+'" class="'+(st.p===x[0]?"on":"")+'">'+x[1]+"</button>").join("")+'</div>'+
+ pickers+
  (st.p==="custom"?'<div class="vs-cu"><label>Du<input type="date" id="vs-f" value="'+esc(st.from||"")+'"></label><label>Au<input type="date" id="vs-t" value="'+esc(st.to||"")+'"></label><button class="sx-btn pri" type="button" id="vs-go">Afficher</button></div>':"")+
  '<p class="vs-lab"><b>'+label+"</b>"+(st.p!=="all"?" · du "+dow(a)+" au "+dow(b):"")+'</p>'+
  '<div class="booking-stats"><div><span>Visites</span><strong>'+rows.length+'</strong></div><div><span>Personnes accueillies</span><strong>'+pax+'</strong></div><div><span>Recettes</span><strong class="vs-m">'+money(inc)+'</strong></div><div><span>Résultat (recettes − dépenses)</span><strong class="vs-m">'+money(inc-exp)+'</strong></div></div>'+
@@ -39,6 +46,12 @@ async function visits(content,supabase,st){
  content.querySelector("#vs-new").onclick=()=>{form.reset();form.elements.id.value="";form.elements.visit_date.value=iso(new Date());msg.textContent="";open("Noter une visite")};
  content.querySelector("#vs-close").onclick=()=>{wrap.hidden=true};
  content.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>visits(content,supabase,{...st,p:x.dataset.p}));
+ const moisAdj=d=>{let m=st.m+d,y=st.y;if(m<0){m=11;y--}if(m>11){m=0;y++}visits(content,supabase,{...st,m,y})};
+ content.querySelector("#vs-mprev")?.addEventListener("click",()=>moisAdj(-1));
+ content.querySelector("#vs-mnext")?.addEventListener("click",()=>moisAdj(1));
+ content.querySelector("#vs-my")?.addEventListener("change",e=>visits(content,supabase,{...st,y:+e.target.value}));
+ content.querySelectorAll("[data-mm]").forEach(x=>x.onclick=()=>visits(content,supabase,{...st,m:+x.dataset.mm}));
+ content.querySelectorAll("[data-yy]").forEach(x=>x.onclick=()=>visits(content,supabase,{...st,y:+x.dataset.yy}));
  const go=content.querySelector("#vs-go");if(go)go.onclick=()=>visits(content,supabase,{p:"custom",from:content.querySelector("#vs-f").value,to:content.querySelector("#vs-t").value});
  content.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>{const r=all.find(y=>y.id===x.dataset.e);form.reset();form.elements.id.value=r.id;["visit_date","tour","client","pax","guide","source","income_xof","expenses_xof","notes"].forEach(k=>form.elements[k].value=r[k]??"");open("Modifier la visite")});
  content.querySelectorAll("[data-d]").forEach(x=>x.onclick=async()=>{if(!confirm("Supprimer cette visite ?"))return;const {error}=await supabase.from("visits").delete().eq("id",x.dataset.d);if(error){toast(error.message,1);return}toast("Visite supprimée");visits(content,supabase,st)});
