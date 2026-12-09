@@ -29,7 +29,6 @@
 
   function build() {
     if (dlg) return dlg;
-    style();
     dlg = document.createElement('dialog');
     dlg.className = 'prog-dlg';
     dlg.setAttribute('aria-label', 'Programme officiel Vodun Days 2027');
@@ -95,6 +94,7 @@
     });
   }
 
+  style();
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-prog-open],[data-prog]');
     if (!b) return;
