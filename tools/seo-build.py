@@ -400,6 +400,15 @@ def prog_dialog(lang, pre):
             'd.addEventListener("click",function(e){if(e.target===d)d.close();});'
             'd.addEventListener("close",function(){f.src="about:blank";});})();</script>')
 
+def prog_inline(html, lang, pre):
+    """Rend la phrase « Voir le programme officiel » cliquable (ouvre le PDF dans la fenêtre)."""
+    t = T[lang]
+    phrase = "Voir le programme officiel" if lang == "fr" else "See the official program"
+    if phrase not in html:
+        return html
+    btn = f'<button type="button" class="prog-link" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{phrase}</button>'
+    return html.replace(phrase, btn)
+
 def event_page(r, lang):
     t = T[lang]; slug = r["slug"]; path = epath(lang, slug); pre = "../" * path.count("/")
     fr = r.get("fr") or {}
@@ -433,7 +442,7 @@ def event_page(r, lang):
 <div class="facts"><div><small>{t['dates']}</small><b>{E(dates)}</b></div><div><small>{t['place']}</small><b>{E(place)}, {'Bénin' if lang == 'fr' else 'Benin'}</b></div></div>
 {cta(lang, pre, book, t['book_ev'])} {prog_button(lang, pre)}</div>
 <figure class="ph">{img_tag('img/photos/ouidah-legba.jpg', title + ' — ' + place, pre, '(max-width: 900px) 100vw, 540px', eager=True)}</figure></header>
-<section class="txtsec"><p class="big">{E(desc)}</p><p>{prog_button(lang, pre)}</p></section>
+<section class="txtsec"><p class="big">{prog_inline(E(desc), lang, pre)}</p><p>{prog_button(lang, pre)}</p></section>
 {f'<section><h2>{t["pkgs"]}</h2><div class="pks">{cards}</div></section>' if cards else ''}
 <section class="why"><h2>{t['why']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in t['why_t'])}</ul>{cta(lang, pre, book, t['book_ev'])}</section>
 </article>{prog_dialog(lang, pre)}"""
@@ -484,9 +493,9 @@ def blog_page(r, lang):
     paras = md_seo(body_txt, title, pre)
     cr = [(t["home"], "index.html" if lang == "fr" else "index.html?lang=en"), (t["blog"], ("index.html" if lang == "fr" else "index.html?lang=en")), (title, path)]
     meta = re.sub(r"\s+", " ", re.sub(r"!\[[^\]]*\]\([^)]*\)(\s*\{[^}]*\})?|^#+ |\*\*|^[>!-]+ ", "", body_txt, flags=re.M))[:155]
-    body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>{prog_button(lang, pre) if slug == "vodun-days-2027-ouidah" else ""}
+    body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>
 {('<figure class="ph wide">' + img_tag(img, title, pre, '(max-width: 900px) 100vw, 820px', eager=True) + '</figure>') if img else ''}
-<div class="prose">{paras}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>{prog_dialog(lang, pre) if slug == "vodun-days-2027-ouidah" else ""}"""
+<div class="prose">{prog_inline(paras, lang, pre)}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>{prog_dialog(lang, pre) if "data-prog=" in paras else ""}"""
     art = {"@type": "BlogPosting", "headline": title, "inLanguage": lang, "url": BASE + path, "image": abs_img(img),
            "author": ORG, "publisher": {"@type": "Organization", "name": "AFA Tours", "logo": {"@type": "ImageObject", "url": BASE + "img/icons/icon-512.png"}},
            "mainEntityOfPage": BASE + path}
