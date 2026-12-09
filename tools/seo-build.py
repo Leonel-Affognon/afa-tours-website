@@ -401,13 +401,12 @@ def prog_dialog(lang, pre):
             'd.addEventListener("close",function(){f.src="about:blank";});})();</script>')
 
 def prog_inline(html, lang, pre):
-    """Rend la phrase « Voir le programme officiel » cliquable (ouvre le PDF dans la fenêtre)."""
-    t = T[lang]
+    """Phrase du programme cliquable directement dans le texte, entre parenthèses."""
     phrase = "Voir le programme officiel" if lang == "fr" else "See the official program"
     if phrase not in html:
         return html
-    btn = f'<button type="button" class="prog-link" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{phrase}</button>'
-    return html.replace(phrase, btn)
+    btn = f'(<button type="button" class="prog-link" data-prog="{pre}{PROG_PDF}" data-title="{E(T[lang]["prog_title"])}">{phrase}</button>)'
+    return html.replace(phrase, btn, 1)
 
 def event_page(r, lang):
     t = T[lang]; slug = r["slug"]; path = epath(lang, slug); pre = "../" * path.count("/")
@@ -495,7 +494,7 @@ def blog_page(r, lang):
     meta = re.sub(r"\s+", " ", re.sub(r"!\[[^\]]*\]\([^)]*\)(\s*\{[^}]*\})?|^#+ |\*\*|^[>!-]+ ", "", body_txt, flags=re.M))[:155]
     body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>
 {('<figure class="ph wide">' + img_tag(img, title, pre, '(max-width: 900px) 100vw, 820px', eager=True) + '</figure>') if img else ''}
-<div class="prose">{prog_inline(paras, lang, pre)}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>{prog_dialog(lang, pre) if "data-prog=" in paras else ""}"""
+<div class="prose">{prog_inline(paras, lang, pre)}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>{prog_dialog(lang, pre) if "Voir le programme officiel" in body_txt or "See the official program" in body_txt else ""}"""
     art = {"@type": "BlogPosting", "headline": title, "inLanguage": lang, "url": BASE + path, "image": abs_img(img),
            "author": ORG, "publisher": {"@type": "Organization", "name": "AFA Tours", "logo": {"@type": "ImageObject", "url": BASE + "img/icons/icon-512.png"}},
            "mainEntityOfPage": BASE + path}
