@@ -7,15 +7,14 @@ const fallbackVodun={
  summary:"Du 2 au 9 janvier 2027, vivez les Vodun Days à Ouidah avec AFA TOURS : accompagnement, découverte du patrimoine et formules adaptées à votre séjour.",
  description:"Les Vodun Days reviennent à Ouidah du 2 au 9 janvier 2027.",
  location:"Ouidah, Bénin",country:"Bénin",city:"Ouidah",duration:"Du 2 au 9 janvier 2027",
- price_from:25000,ticket_price:null,currency:"XOF",
+ price_from:350000,ticket_price:null,currency:"XOF",
  cover_image:"https://www.gouv.bj/upload/images/albums/802360682082001736762573.jpg",
  gallery:["https://www.gouv.bj/upload/images/albums/037610193924001736715700.jpg","https://vodundays.bj/wp-content/uploads/2024/11/Ceremonie.jpg"],
  video_url:null,
  pricing_options:[
- {name:"Découverte – 1 journée",duration:"1 jour",price:25000,currency:"XOF",description:"Accompagnement AFA TOURS sur une journée, selon programme et disponibilité."},
- {name:"Immersion – 2 jours",duration:"2 jours",price:45000,currency:"XOF",description:"Accompagnement AFA TOURS sur deux journées."},
- {name:"Expérience complète – 7 jours",duration:"7 jours",price:120000,currency:"XOF",description:"Formule d’accompagnement sur sept jours pendant le festival."},
- {name:"VIP – 7 jours",duration:"7 jours",price:200000,currency:"XOF",description:"Formule premium sur sept jours, prestations exactes à confirmer dans le devis."}
+ {name:"Découverte – 3 jours",duration:"3 jours",price:350000,currency:"XOF",description:"Guide AFA TOURS, entrées, billets, places VIP de l’Arène et frais de terrain pour trois journées."},
+ {name:"Immersion – 5 jours",duration:"5 jours",price:583000,currency:"XOF",description:"Guide, entrées, billets, places VIP de l’Arène et frais de terrain sur cinq journées."},
+ {name:"Expérience complète – 7 jours",duration:"7 jours",price:817000,currency:"XOF",description:"Accompagnement tout au long du festival, selon le programme officiel : guide, entrées, billets, places VIP de l’Arène et frais de terrain."}
  ],
  event_start_date:"2027-01-02",event_end_date:"2027-01-09",organizer:"Organisateurs officiels des Vodun Days",
  booking_mode:"request",registration_url:null,
