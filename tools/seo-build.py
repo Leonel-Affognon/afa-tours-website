@@ -384,7 +384,7 @@ def epath(lang, slug):
 PROG_PDF = "docs/programme-vodun-days-2027.pdf"
 def prog_button(lang, pre):
     t = T[lang]
-    return f'<button type="button" class="btn out prog-btn" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{E(t["prog_btn"])}</button>'
+    return f'<button type="button" class="prog-link" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{E(t["prog_btn"])}</button>'
 
 def prog_dialog(lang, pre):
     t = T[lang]
