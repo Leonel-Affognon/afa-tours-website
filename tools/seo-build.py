@@ -175,7 +175,8 @@ T = {
             agency="Agence de voyage et de tourisme culturel au Bénin", pkgs="Nos formules",
             dates="Dates", place="Lieu", read="Lire l’article", reviews="Avis des voyageurs",
             tel_fr="+229 01 97 16 56 46", foot="AFA Tours · Afrique Authentique Innovant · Porto-Novo, Bénin",
-            crumb_ev="Vodun Days", unit_day="jours", ask="sur devis"),
+            crumb_ev="Vodun Days", unit_day="jours", ask="sur devis",
+            prog_btn="Voir le programme", prog_title="Programme officiel Vodun Days 2027", prog_new="Ouvrir le PDF", prog_close="Fermer"),
  "en": dict(home="Home", tours="Tours", all_tours="All our tours", events="Events", blog="Blog",
             book="Book this tour", book_ev="Book my place", wa="Message us on WhatsApp", call="Call",
             prog="Itinerary", incl="Included", excl="Not included", dur="Duration", price="Price",
@@ -190,7 +191,8 @@ T = {
             agency="Travel agency and cultural tourism in Benin", pkgs="Our packages",
             dates="Dates", place="Place", read="Read the article", reviews="Traveler reviews",
             tel_fr="+229 01 61 95 68 04", foot="AFA Tours · Afrique Authentique Innovant · Porto-Novo, Benin",
-            crumb_ev="Vodun Days", unit_day="days", ask="on request"),
+            crumb_ev="Vodun Days", unit_day="days", ask="on request",
+            prog_btn="View the program", prog_title="Official Vodun Days 2027 program", prog_new="Open the PDF", prog_close="Close"),
 }
 WA = {"fr": "2290197165646", "en": "2290161956804"}
 TEL = {"fr": "+2290197165646", "en": "+2290161956804"}
@@ -379,6 +381,25 @@ EVS = ITEMS.get("event", [])
 def epath(lang, slug):
     return f"evenements/{slug}.html" if lang == "fr" else f"en/events/{slug}.html"
 
+PROG_PDF = "docs/programme-vodun-days-2027.pdf"
+def prog_button(lang, pre):
+    t = T[lang]
+    return f'<button type="button" class="btn out prog-btn" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{E(t["prog_btn"])}</button>'
+
+def prog_dialog(lang, pre):
+    t = T[lang]
+    return (f'<dialog class="prog-dlg" id="prog-dlg" aria-label="{E(t["prog_title"])}">'
+            f'<div class="prog-bar"><b class="prog-t"></b><div><a class="prog-new" href="{pre}{PROG_PDF}" target="_blank" rel="noopener">{E(t["prog_new"])}</a>'
+            f'<button type="button" class="prog-x" aria-label="{E(t["prog_close"])}">&times;</button></div></div>'
+            f'<iframe title="{E(t["prog_title"])}" src="about:blank"></iframe></dialog>'
+            '<script>(function(){var d=document.getElementById("prog-dlg");if(!d)return;var f=d.querySelector("iframe"),a=d.querySelector(".prog-new"),t=d.querySelector(".prog-t");'
+            'document.querySelectorAll("[data-prog]").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-prog");'
+            'if(!d.showModal){window.open(s,"_blank","noopener");return;}'
+            'f.src=s;a.href=s;t.textContent=b.getAttribute("data-title")||"";d.showModal();});});'
+            'd.querySelector(".prog-x").addEventListener("click",function(){d.close();});'
+            'd.addEventListener("click",function(e){if(e.target===d)d.close();});'
+            'd.addEventListener("close",function(){f.src="about:blank";});})();</script>')
+
 def event_page(r, lang):
     t = T[lang]; slug = r["slug"]; path = epath(lang, slug); pre = "../" * path.count("/")
     fr = r.get("fr") or {}
@@ -410,12 +431,12 @@ def event_page(r, lang):
 {crumb_html(cr, pre)}
 <header class="hero"><div class="txt"><p class="eyebrow">{E(place)} · {E(dates)}</p><h1>{E(title)}</h1>
 <div class="facts"><div><small>{t['dates']}</small><b>{E(dates)}</b></div><div><small>{t['place']}</small><b>{E(place)}, {'Bénin' if lang == 'fr' else 'Benin'}</b></div></div>
-{cta(lang, pre, book, t['book_ev'])}</div>
+{cta(lang, pre, book, t['book_ev'])} {prog_button(lang, pre)}</div>
 <figure class="ph">{img_tag('img/photos/ouidah-legba.jpg', title + ' — ' + place, pre, '(max-width: 900px) 100vw, 540px', eager=True)}</figure></header>
-<section class="txtsec"><p class="big">{E(desc)}</p></section>
+<section class="txtsec"><p class="big">{E(desc)}</p><p>{prog_button(lang, pre)}</p></section>
 {f'<section><h2>{t["pkgs"]}</h2><div class="pks">{cards}</div></section>' if cards else ''}
 <section class="why"><h2>{t['why']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in t['why_t'])}</ul>{cta(lang, pre, book, t['book_ev'])}</section>
-</article>"""
+</article>{prog_dialog(lang, pre)}"""
     ev = {"@type": "Event", "@id": BASE + path + "#event", "name": title, "description": desc, "startDate": start, "endDate": end,
           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "location": {"@type": "Place", "name": place, "address": {"@type": "PostalAddress", "addressLocality": place, "addressCountry": "BJ"}},
@@ -463,9 +484,9 @@ def blog_page(r, lang):
     paras = md_seo(body_txt, title, pre)
     cr = [(t["home"], "index.html" if lang == "fr" else "index.html?lang=en"), (t["blog"], ("index.html" if lang == "fr" else "index.html?lang=en")), (title, path)]
     meta = re.sub(r"\s+", " ", re.sub(r"!\[[^\]]*\]\([^)]*\)(\s*\{[^}]*\})?|^#+ |\*\*|^[>!-]+ ", "", body_txt, flags=re.M))[:155]
-    body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>
+    body = f"""<article class="wrap page post">{crumb_html(cr, pre)}<p class="eyebrow">{t['blog']}{(' · ' + E(date)) if date and lang == 'fr' else ''}</p><h1>{E(title)}</h1>{prog_button(lang, pre) if slug == "vodun-days-2027-ouidah" else ""}
 {('<figure class="ph wide">' + img_tag(img, title, pre, '(max-width: 900px) 100vw, 820px', eager=True) + '</figure>') if img else ''}
-<div class="prose">{paras}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>"""
+<div class="prose">{paras}</div>{cta(lang, pre, pre + ('index.html#devis' if lang == 'fr' else 'index.html?lang=en#devis'), t['contact'])}</article>{prog_dialog(lang, pre) if slug == "vodun-days-2027-ouidah" else ""}"""
     art = {"@type": "BlogPosting", "headline": title, "inLanguage": lang, "url": BASE + path, "image": abs_img(img),
            "author": ORG, "publisher": {"@type": "Organization", "name": "AFA Tours", "logo": {"@type": "ImageObject", "url": BASE + "img/icons/icon-512.png"}},
            "mainEntityOfPage": BASE + path}
