@@ -26,6 +26,25 @@ const fallbackVodun={
  meeting_point:"Ouidah – point de rendez-vous communiqué après confirmation"
 };
 const currencyButton=(amount,currency="XOF")=>'<span class="afa-price-currency" data-price-currency data-amount="'+Number(amount)+'" data-base="'+esc(currency)+'"><button type="button" class="afa-price-currency-button" data-price-currency-toggle aria-expanded="false">Voir dans ma monnaie</button><span class="afa-price-currency-panel" data-currency-panel hidden><span class="afa-price-currency-value" data-currency-output="EUR">EUR : chargement…</span><span class="afa-price-currency-value" data-currency-output="USD">USD : chargement…</span><select aria-label="Choisir une autre devise" data-currency-select><option value="">Autre monnaie…</option></select><span class="afa-price-currency-value" data-currency-custom hidden></span><small data-currency-date>Taux indicatifs</small></span></span>';
+const PROG_URL="docs/programme-vodun-days-2027.pdf";
+const PROG_CSS=".prog-link{display:inline-block;background:none;border:0;padding:4px 0;margin:6px 0 0;font:inherit;font-weight:700;font-size:1.08rem;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;min-height:44px}.prog-dlg{border:0;padding:0;width:min(960px,96vw);height:min(90vh,920px);max-height:92vh;border-radius:14px;overflow:hidden;background:#2A0C07;color:#fff}.prog-dlg::backdrop{background:rgba(20,6,3,.72)}.prog-dlg[open]{display:flex;flex-direction:column}.prog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;flex:0 0 auto}.prog-bar>div{display:flex;align-items:center;gap:14px}.prog-new{color:#f3c79c;font-size:.9rem;text-decoration:none;white-space:nowrap}.prog-x{background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 6px;min-width:44px;min-height:44px}.prog-dlg iframe{flex:1 1 auto;width:100%;border:0;background:#fff}";
+function progDialog(){
+ let d=document.getElementById("prog-dlg-js");if(d)return d;
+ const st=document.createElement("style");st.textContent=PROG_CSS;document.head.appendChild(st);
+ d=document.createElement("dialog");d.id="prog-dlg-js";d.className="prog-dlg";d.setAttribute("aria-label","Programme officiel Vodun Days 2027");
+ d.innerHTML='<div class="prog-bar"><b>Programme officiel Vodun Days 2027</b><div><a class="prog-new" href="'+PROG_URL+'" target="_blank" rel="noopener">Ouvrir le PDF</a><button type="button" class="prog-x" aria-label="Fermer">&times;</button></div></div><iframe title="Programme officiel Vodun Days 2027" src="about:blank"></iframe>';
+ document.body.appendChild(d);
+ d.querySelector(".prog-x").addEventListener("click",()=>d.close());
+ d.addEventListener("click",e=>{if(e.target===d)d.close();});
+ d.addEventListener("close",()=>{d.querySelector("iframe").src="about:blank";});
+ return d;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest&&e.target.closest("[data-prog-open]");if(!b)return;e.preventDefault();
+ const d=progDialog();
+ if(!d.showModal){window.open(PROG_URL,"_blank","noopener");return;}
+ d.querySelector("iframe").src=PROG_URL;d.showModal();
+});
 async function loadAgenda(){
  if(!root)return;
  let data=[];
@@ -53,7 +72,7 @@ async function loadAgenda(){
   const itinerary=esc(tr.itinerary||tr.description||"");
   const inclusions=esc(tr.inclusions||"");
   const exclusions=esc(tr.exclusions||"");
-  return '<article class="festival-feature"><div class="festival-cover" style="'+(cover?'background-image:url(&quot;'+esc(cover)+'&quot;)':"")+'"><div class="festival-cover-shade"></div><div class="festival-cover-copy"><span class="festival-tag">FESTIVAL · OUIDAH</span><h2>'+title+'</h2><p>'+esc(tr.summary||"")+'</p><div class="festival-dates">'+esc(date)+(end?" — "+esc(end):"")+'</div><a class="button" href="contact.html?event='+slug+'#booking">Organiser mon séjour avec AFA TOURS</a></div></div><div class="festival-body"><section class="festival-intro"><p class="section-kicker">VOTRE RENDEZ-VOUS CULTUREL</p><h3>Vivez Ouidah au rythme du Vodun</h3><p>'+esc(tr.description||tr.summary||"")+'</p><div class="festival-facts"><span><b>Lieu</b> Ouidah, Bénin</span><span><b>Dates</b> '+esc(date)+(end?" – "+esc(end):"")+'</span><span><b>Organisation</b> AFA TOURS</span></div></section>'+videoBlock+packages+'<section class="festival-practical"><div><p class="section-kicker">INFORMATIONS PRATIQUES</p><h3>Préparez votre visite</h3><p>'+itinerary+'</p></div><div><h4>Inclus</h4><p>'+inclusions+'</p><h4>Non inclus</h4><p>'+exclusions+'</p><p><b>Rendez-vous :</b> '+esc(item.meeting_point||"Ouidah, point communiqué après confirmation")+'</p></div></section>'+gallery+'<section class="festival-final-cta"><h3>Vous souhaitez participer ?</h3><p>Contactez directement AFA TOURS pour choisir votre formule et organiser votre réservation.</p><a class="button" href="contact.html?event='+slug+'#booking">Faire ma réservation</a></section></div></article>';
+  return '<article class="festival-feature"><div class="festival-cover" style="'+(cover?'background-image:url(&quot;'+esc(cover)+'&quot;)':"")+'"><div class="festival-cover-shade"></div><div class="festival-cover-copy"><span class="festival-tag">FESTIVAL · OUIDAH</span><h2>'+title+'</h2><p>'+esc(tr.summary||"")+'</p><div class="festival-dates">'+esc(date)+(end?" — "+esc(end):"")+'</div>'+(item.slug==="vodun-days-2027"?'<button type="button" class="prog-link" data-prog-open>Voir le programme</button>':"")+'<a class="button" href="contact.html?event='+slug+'#booking">Organiser mon séjour avec AFA TOURS</a></div></div><div class="festival-body"><section class="festival-intro"><p class="section-kicker">VOTRE RENDEZ-VOUS CULTUREL</p><h3>Vivez Ouidah au rythme du Vodun</h3><p>'+esc(tr.description||tr.summary||"")+'</p><div class="festival-facts"><span><b>Lieu</b> Ouidah, Bénin</span><span><b>Dates</b> '+esc(date)+(end?" – "+esc(end):"")+'</span><span><b>Organisation</b> AFA TOURS</span></div></section>'+videoBlock+packages+'<section class="festival-practical"><div><p class="section-kicker">INFORMATIONS PRATIQUES</p><h3>Préparez votre visite</h3><p>'+itinerary+'</p></div><div><h4>Inclus</h4><p>'+inclusions+'</p><h4>Non inclus</h4><p>'+exclusions+'</p><p><b>Rendez-vous :</b> '+esc(item.meeting_point||"Ouidah, point communiqué après confirmation")+'</p></div></section>'+gallery+'<section class="festival-final-cta"><h3>Vous souhaitez participer ?</h3><p>Contactez directement AFA TOURS pour choisir votre formule et organiser votre réservation.</p><a class="button" href="contact.html?event='+slug+'#booking">Faire ma réservation</a></section></div></article>';
  }).join("");
 }
 loadAgenda();
