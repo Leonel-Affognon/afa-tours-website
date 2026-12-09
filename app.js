@@ -1,4 +1,4 @@
-import { supabase, submitIntake } from "./backend.js";
+import { supabase, submitIntake, submitVoiceNote } from "./backend.js";
 
 const bookingForm = document.getElementById("bookingForm");
 const bookingType = document.getElementById("bookingType");
@@ -24,18 +24,9 @@ if (bookingForm) {
     const button = form.querySelector('[type="submit"]');
     const original = button.textContent;
     const data = new FormData(form);
-    let uploadedAudioPath = null;
-    let bookingSaved = false;
     let voiceNoteWarning = "";
     button.disabled = true; button.textContent = "Envoi en cours…";
     try {
-      if (voiceBlob) {
-        if (voiceBlob.size > 50 * 1024 * 1024) throw new Error("Le fichier audio dépasse la limite de 50 Mo.");
-        const ext = voiceMime.includes("mp4") ? "m4a" : voiceMime.includes("ogg") ? "ogg" : "webm";
-        uploadedAudioPath = "incoming/voice-" + crypto.randomUUID() + "." + ext;
-        const { error: uploadError } = await supabase.storage.from("afa-submissions").upload(uploadedAudioPath, voiceBlob, { contentType: voiceMime, upsert: false });
-        if (uploadError) throw new Error("Impossible de téléverser le message vocal : " + uploadError.message);
-      }
       const result = await submitIntake({
         action: "booking",
         request_type: data.get("bookingType") === "Demander un circuit personnalisé" ? "custom_trip" : "existing_tour",
@@ -43,10 +34,13 @@ if (bookingForm) {
         preferred_date: data.get("date"), party_size: Number(data.get("people") || 1),
         tour_name: [...data.getAll("tours"), data.get("tour")].filter(Boolean).join(" | "), message: data.get("message")
       });
-      bookingSaved = true;
-      if (uploadedAudioPath) {
-        const { error: noteError } = await supabase.from("booking_voice_notes").insert({ booking_reference: result.reference, audio_path: uploadedAudioPath, audio_mime_type: voiceMime });
-        if (noteError) voiceNoteWarning = " La demande est bien enregistrée, mais le message vocal n'a pas pu être rattaché. Communiquez ce fichier à AFA en indiquant la référence " + result.reference + ".";
+      if (voiceBlob) {
+        try {
+          await submitVoiceNote(result.reference, data.get("email"), voiceBlob, voiceMime);
+        } catch (noteError) {
+          voiceNoteWarning = " La demande est enregistrée, mais le message vocal n’a pas pu être transmis. Vous pouvez nous l’envoyer sur WhatsApp en indiquant la référence " + result.reference + ".";
+          console.warn("AFA voice note upload failed:", noteError);
+        }
       }
       form.reset();
       try { localStorage.removeItem("afa-selected-circuits"); } catch (_) {}
@@ -59,7 +53,6 @@ if (bookingForm) {
       const downloadLink=document.getElementById("downloadVoiceAudio");
       if(shareArea&&shareButton){shareArea.hidden=false;const shareText="Bonjour AFA TOURS, ma demande vient d’être envoyée sur votre site. Référence : "+result.reference+".\nNom : "+(data.get("name")||"")+"\nTéléphone : "+(data.get("phone")||"")+"\nMessage : "+(data.get("message")||"Aucun message écrit.");shareButton.onclick=async()=>{const waUrl="https://wa.me/2290197165646?text="+encodeURIComponent(shareText);if(voiceBlob&&navigator.share&&navigator.canShare){const ext=voiceMime.includes("mp4")?"m4a":voiceMime.includes("ogg")?"ogg":"webm";const file=new File([voiceBlob],"message-vocal-afa."+ext,{type:voiceMime});if(navigator.canShare({files:[file]})){try{await navigator.share({title:"Message vocal AFA TOURS",text:shareText,files:[file]});return;}catch(err){if(err.name==="AbortError")return;}}}if(voiceBlob&&downloadLink){downloadLink.href=voiceUrl;downloadLink.hidden=false;}window.open(waUrl,"_blank","noopener");};}
     } catch (error) {
-      if (uploadedAudioPath && !bookingSaved) { try { await supabase.storage.from("afa-submissions").remove([uploadedAudioPath]); } catch (_) {} }
       const note = document.getElementById("bookingFeedback");
       note.textContent = error.message + " Vous pouvez aussi nous joindre sur WhatsApp.";
       note.hidden = false;

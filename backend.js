@@ -38,3 +38,23 @@ export async function submitIntake(payload) {
   if (!data?.success) throw new Error(data?.error || "La demande n'a pas été enregistrée.");
   return data;
 }
+
+/**
+ * Send a booking voice note through the trusted Edge Function.
+ * Browser visitors do not receive direct write access to the private bucket or table.
+ */
+export async function submitVoiceNote(reference, email, blob, mimeType) {
+  if (!blob || !blob.size) throw new Error("Message vocal vide.");
+  if (blob.size > 12 * 1024 * 1024) throw new Error("Le message vocal dépasse la limite de 12 Mo.");
+  const form = new FormData();
+  form.append("action", "voice-note");
+  form.append("reference", String(reference || ""));
+  form.append("email", String(email || ""));
+  const mime = String(mimeType || blob.type || "").split(";")[0].toLowerCase();
+  const ext = mime === "audio/mp4" ? "m4a" : mime === "audio/ogg" ? "ogg" : "webm";
+  form.append("audio", blob, "message-vocal." + ext);
+  const { data, error } = await supabase.functions.invoke("public-intake", { body: form });
+  if (error) throw new Error(error.message || "Erreur de transmission du message vocal.");
+  if (!data?.success) throw new Error(data?.error || "Le message vocal n'a pas été transmis.");
+  return data;
+}
