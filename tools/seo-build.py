@@ -387,18 +387,8 @@ def prog_button(lang, pre):
     return f'<button type="button" class="prog-link" data-prog="{pre}{PROG_PDF}" data-title="{E(t["prog_title"])}">{E(t["prog_btn"])}</button>'
 
 def prog_dialog(lang, pre):
-    t = T[lang]
-    return (f'<dialog class="prog-dlg" id="prog-dlg" aria-label="{E(t["prog_title"])}">'
-            f'<div class="prog-bar"><b class="prog-t"></b>'
-            f'<button type="button" class="prog-x" aria-label="{E(t["prog_close"])}">&times;</button></div>'
-            f'<iframe title="{E(t["prog_title"])}" src="about:blank"></iframe></dialog>'
-            '<script>(function(){var d=document.getElementById("prog-dlg");if(!d)return;var f=d.querySelector("iframe"),t=d.querySelector(".prog-t");'
-            'document.querySelectorAll("[data-prog]").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-prog");'
-            'if(!d.showModal){window.open(s,"_blank","noopener");return;}'
-            'f.src=s;t.textContent=b.getAttribute("data-title")||"";d.showModal();});});'
-            'd.querySelector(".prog-x").addEventListener("click",function(){d.close();});'
-            'd.addEventListener("click",function(e){if(e.target===d)d.close();});'
-            'd.addEventListener("close",function(){f.src="about:blank";});})();</script>')
+    """Visionneuse commune (prog-viewer.js) : ouvre le PDF dans une fenêtre sur la même page."""
+    return f'<script src="{pre}prog-viewer.js" defer></script>'
 
 def prog_inline(html, lang, pre):
     """Phrase du programme cliquable directement dans le texte, entre parenthèses."""
@@ -427,7 +417,7 @@ def event_page(r, lang):
         except Exception:
             return d
     dates = (("du " if lang == "fr" else "") + dfmt(start) + (" au " if lang == "fr" else " – ") + dfmt(end)) if start and end else dfmt(start)
-    cards = "".join(f'<div class="pk"><b>{E(n)}</b><p class="pr">{money(v)} FCFA <span>{t["pp"]}</span></p><p>{E(d)}</p></div>' for n, v, d in pk)
+    cards = "".join(f'<div class="pk"><b>{E(n)}</b><p class="pr">{money(v)} FCFA <span>{t["pp"]}</span></p><p>{E(d)}</p><p>{prog_button(lang, pre)}</p></div>' for n, v, d in pk)
     hub = "circuits/index.html" if lang == "fr" else "en/tours/index.html"
     cr = [(t["home"], "index.html" if lang == "fr" else "index.html?lang=en"), (t["events"], hub), (title, path)]
     seo_t = (f"{title} à {place} : formules et réservation | AFA Tours" if lang == "fr" else f"{title} in {place}: packages and booking | AFA Tours")
