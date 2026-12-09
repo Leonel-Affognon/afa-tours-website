@@ -6,7 +6,7 @@ function loadJs(src){return new Promise(function(ok,ko){if(window.jspdf)return o
 function logo(){return new Promise(function(ok){var i=new Image();i.onload=function(){try{var c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);ok(c.toDataURL('image/jpeg',.92))}catch(e){ok(null)}};i.onerror=function(){ok(null)};i.src=base+'afa-tours-logo.jpg'})}
 var base=(function(){var s=document.currentScript;return s&&s.src?s.src.replace(/[^\/]*$/,''):location.href.replace(/[^\/]*$/,'')})();
 function clean(t){return String(t==null?'':t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/→/g,'->').replace(/[–—]/g,'-').replace(/ | /g,' ').replace(/[^\x09\x0A\x0D\x20-\x7E -ÿ€]/g,'')}
-async function make(o){
+async function build(o){
  await loadJs(base+'vendor/jspdf.umd.min.js');var lg=await logo();
  var J=window.jspdf.jsPDF,d=new J({unit:'mm',format:'a4'}),W=210,H=297,M=16,y=0,pg=1,en=o.lang==='en';
  function head(first){d.setFillColor.apply(d,C.brown);d.rect(0,0,W,first?40:18,'F');d.setFillColor.apply(d,C.orange);d.rect(0,first?40:18,W,1.6,'F');
@@ -36,7 +36,31 @@ async function make(o){
     ls.forEach(function(l,i){d.text(l,xs[i]+2,y)});y+=h;if(!hd){d.setDrawColor.apply(d,C.line);d.setLineWidth(.2);d.line(M,y-4,W-M,y-4)}}
    row(b.head,true);b.rows.forEach(function(r,i){row(r.map(clean),false,i%2)});y+=6}
  });
- foot();d.save((o.file||'afa-tours')+'.pdf');
+ foot();return d;
 }
-window.AFAPDF={make:make};
+async function make(o){var d=await build(o);d.save((o.file||'afa-tours')+'.pdf')}
+/* Aperçu avant téléchargement : affiche le PDF dans une fenêtre, puis « Télécharger » ou « Fermer ». */
+async function preview(o){
+ var d=await build(o),name=(o.file||'afa-tours')+'.pdf',url=d.output('bloburl');
+ var ov=document.createElement('div');
+ ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ ov.style.cssText='position:fixed;inset:0;background:#2a0c07cc;z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box';
+ ov.innerHTML='<div style="background:#fff;border-radius:14px;width:min(900px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0006">'+
+  '<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #eadfe2;font-family:inherit">'+
+  '<b style="flex:1;font-size:15px;color:#2a0c07;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>'+
+  '<a data-open href="'+url+'" target="_blank" rel="noopener" style="font-size:13px;color:#8f2438;text-decoration:none;font-weight:700">Ouvrir</a>'+
+  '<button type="button" data-close style="border:1px solid #ead9de;background:#fff;color:#8f2438;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer">Fermer</button>'+
+  '<button type="button" data-dl style="border:1px solid #8f2438;background:#8f2438;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer">Télécharger</button>'+
+  '</div><iframe title="Aperçu du PDF" src="'+url+'" style="flex:1;border:0;width:100%;background:#f3ecee"></iframe></div>';
+ ov.querySelector('b').textContent=name;
+ function close(){ov.remove();URL.revokeObjectURL&&setTimeout(function(){URL.revokeObjectURL(url)},0);document.removeEventListener('keydown',onKey)}
+ function onKey(e){if(e.key==='Escape')close()}
+ ov.querySelector('[data-close]').onclick=close;
+ ov.querySelector('[data-dl]').onclick=function(){d.save(name)};
+ ov.addEventListener('click',function(e){if(e.target===ov)close()});
+ document.addEventListener('keydown',onKey);
+ document.body.appendChild(ov);
+ ov.querySelector('[data-dl]').focus();
+}
+window.AFAPDF={make:make,preview:preview};
 })();
