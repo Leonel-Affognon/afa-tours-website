@@ -389,13 +389,13 @@ def prog_button(lang, pre):
 def prog_dialog(lang, pre):
     t = T[lang]
     return (f'<dialog class="prog-dlg" id="prog-dlg" aria-label="{E(t["prog_title"])}">'
-            f'<div class="prog-bar"><b class="prog-t"></b><div><a class="prog-new" href="{pre}{PROG_PDF}" target="_blank" rel="noopener">{E(t["prog_new"])}</a>'
-            f'<button type="button" class="prog-x" aria-label="{E(t["prog_close"])}">&times;</button></div></div>'
+            f'<div class="prog-bar"><b class="prog-t"></b>'
+            f'<button type="button" class="prog-x" aria-label="{E(t["prog_close"])}">&times;</button></div>'
             f'<iframe title="{E(t["prog_title"])}" src="about:blank"></iframe></dialog>'
-            '<script>(function(){var d=document.getElementById("prog-dlg");if(!d)return;var f=d.querySelector("iframe"),a=d.querySelector(".prog-new"),t=d.querySelector(".prog-t");'
+            '<script>(function(){var d=document.getElementById("prog-dlg");if(!d)return;var f=d.querySelector("iframe"),t=d.querySelector(".prog-t");'
             'document.querySelectorAll("[data-prog]").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-prog");'
             'if(!d.showModal){window.open(s,"_blank","noopener");return;}'
-            'f.src=s;a.href=s;t.textContent=b.getAttribute("data-title")||"";d.showModal();});});'
+            'f.src=s;t.textContent=b.getAttribute("data-title")||"";d.showModal();});});'
             'd.querySelector(".prog-x").addEventListener("click",function(){d.close();});'
             'd.addEventListener("click",function(e){if(e.target===d)d.close();});'
             'd.addEventListener("close",function(){f.src="about:blank";});})();</script>')
