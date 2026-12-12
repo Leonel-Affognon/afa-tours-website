@@ -78,7 +78,7 @@ async function loadPublishedTours() {
       <div class="tour-image" style="${safeImageStyle(t.cover_image)}"><span class="image-label">${escapeHtml(t.location || "BÉNIN")}</span></div>
       <div class="tour-info"><div class="tour-meta">${escapeHtml(t.duration || "CIRCUIT AFA")}</div>
       <h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.summary)}</p>
-      ${t.price_from ? `<p class="tour-price">À partir de ${Number(t.price_from).toLocaleString("fr-FR")} ${escapeHtml(t.currency)} ${currencyButton(t.price_from,t.currency||"XOF")}</p>` : ""}
+      ${t.price_from && /porto.?novo|adjarra/i.test(String(t.location||"")) ? `<p class="tour-price">À partir de ${Number(t.price_from).toLocaleString("fr-FR")} ${escapeHtml(t.currency)} ${currencyButton(t.price_from,t.currency||"XOF")}</p>` : ""}
       <a href="#booking" class="text-link dynamic-tour" data-tour="${escapeHtml(t.title)}">Demander les détails <span>↗</span></a></div></article>`).join("");
   grid.querySelectorAll(".dynamic-tour").forEach(a => a.addEventListener("click", () => {
     const select = document.getElementById("tourSelect");

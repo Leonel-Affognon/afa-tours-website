@@ -290,7 +290,15 @@ CIRC = [r for r in ITEMS.get("circuit", [])]
 def cpath(lang, slug):
     return f"circuits/{slug}.html" if lang == "fr" else f"en/tours/{slug}.html"
 
+# Prix affichés uniquement pour ces destinations ; ailleurs « Tarif sur demande » (décision du 12 déc. 2026).
+PRIX_VILLES = ("porto-novo", "adjarra")
+def prix_ok(lieu):
+    l = str(lieu or "").lower().replace(" ", "-")
+    return any(v in l for v in PRIX_VILLES)
+
 def circuit_price(r):
+    if not prix_ok((r.get("fr") or {}).get("destination")):
+        return ("", False)
     v = (r.get("fr") or {}).get("priceValue")
     pf = str((r.get("fr") or {}).get("priceFrom")).lower() == "true"
     return (money(v), pf) if v not in (None, "", 0, "0") else ("", False)
@@ -339,6 +347,7 @@ def circuit_page(r, lang):
     if dest: facts += f'<div><small>{"Destination"}</small><b>{E(dest)}</b></div>'
     if dur: facts += f'<div><small>{t["dur"]}</small><b>{E(dur)}</b></div>'
     if price: facts += f'<div><small>{t["price"]}</small><b>{(t["from_"] + " ") if pfrom else ""}{price} FCFA</b><span>{unit(r, lang)}</span></div>'
+    else: facts += f'<div><small>{t["price"]}</small><b>{"Sur demande" if lang == "fr" else "On request"}</b><span>{"devis sous 24 / 72 h" if lang == "fr" else "quote within 24 to 72 hours"}</span></div>'
     others = [o for o in CIRC if o["slug"] != slug][:6]
     more = "".join(
         f'<a class="mini" href="{pre}{cpath(lang, o["slug"])}"><span>{E((o.get("fr") or {}).get("destination"))}</span><b>{E(f(o, lang, "title"))}</b></a>' for o in others)
@@ -406,7 +415,7 @@ def event_page(r, lang):
     pk = []
     for ln in lines(f(r, lang, "packages")):
         p = [x.strip() for x in ln.split("|")]
-        if len(p) >= 2: pk.append((p[0], p[1], p[2] if len(p) > 2 else ""))
+        if len(p) >= 2: pk.append((p[0], p[1] if prix_ok(place) else "", p[2] if len(p) > 2 else ""))
     book = pre + ("index.html" if lang == "fr" else "index.html?lang=en") + "#agenda"
     def dfmt(d):
         try:
@@ -417,7 +426,7 @@ def event_page(r, lang):
         except Exception:
             return d
     dates = (("du " if lang == "fr" else "") + dfmt(start) + (" au " if lang == "fr" else " – ") + dfmt(end)) if start and end else dfmt(start)
-    cards = "".join(f'<div class="pk"><b>{E(n)}</b><p class="pr">{money(v)} FCFA <span>{t["pp"]}</span></p><p>{E(d)}</p><p>{prog_button(lang, pre)}</p></div>' for n, v, d in pk)
+    cards = "".join(f'<div class="pk"><b>{E(n)}</b><p class="pr">{(money(v) + ' FCFA <span>' + t["pp"] + '</span>') if v else ("Tarif sur demande" if lang == "fr" else "Price on request")}</p><p>{E(d)}</p><p>{prog_button(lang, pre)}</p></div>' for n, v, d in pk)
     hub = "circuits/index.html" if lang == "fr" else "en/tours/index.html"
     cr = [(t["home"], "index.html" if lang == "fr" else "index.html?lang=en"), (t["events"], hub), (title, path)]
     seo_t = (f"{title} à {place} : formules et réservation | AFA Tours" if lang == "fr" else f"{title} in {place}: packages and booking | AFA Tours")
@@ -439,8 +448,8 @@ def event_page(r, lang):
           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "location": {"@type": "Place", "name": place, "address": {"@type": "PostalAddress", "addressLocality": place, "addressCountry": "BJ"}},
           "image": [ex_img], "organizer": {"@type": "Organization", "name": "Vodun Days (Bénin)"},
-          "offers": [{"@type": "Offer", "name": n, "price": str(int(float(v))) if v.replace(".", "").isdigit() else v, "priceCurrency": "XOF",
-                      "availability": "https://schema.org/LimitedAvailability", "url": BASE + path, "seller": ORG} for n, v, d in pk]}
+          "offers": [dict({"@type": "Offer", "name": n, "availability": "https://schema.org/LimitedAvailability", "url": BASE + path, "seller": ORG},
+                          **({"price": str(int(float(v))) if v.replace(".", "").isdigit() else v, "priceCurrency": "XOF"} if v else {})) for n, v, d in pk]}
     write(path, page(lang, path, seo_t, meta, body, {"@context": "https://schema.org", "@graph": [ev, crumbs(lang, cr)]},
                      epath("en" if lang == "fr" else "fr", slug), image=ex_img, ptype="website"))
     return dict(slug=slug, title=title, dates=dates, place=place, path=path, pk=pk)
@@ -612,11 +621,11 @@ def llms(full=False):
     out += ["", "## Events"]
     for e in res["en"]["e"]:
         out.append(f"- [{e['title']}]({BASE + e['path']}): {e['place']}, {e['dates']}. Packages: " +
-                   "; ".join(f"{n} — {money(v).replace(chr(8239), ',')} XOF per person" for n, v, d in e["pk"]))
+                   "; ".join(f"{n} — " + (f"{money(v).replace(chr(8239), ',')} XOF per person" if v else "price on request") for n, v, d in e["pk"]))
     out += ["", "## Multi-day trips"]
     for s in SEJ:
         out.append(f"- {f(s, 'en', 'name')}: {f(s, 'en', 'summary')}"
-                   + (f" From {money((s.get('fr') or {}).get('priceValue')).replace(chr(8239), ',')} XOF." if (s.get('fr') or {}).get('priceValue') else ""))
+                   + (f" From {money((s.get('fr') or {}).get('priceValue')).replace(chr(8239), ',')} XOF." if False else ""))
     out += ["", "## Optional", f"- [All tours]({BASE}en/tours/index.html)", f"- [Tous les circuits]({BASE}circuits/index.html)"]
     for b in res["en"]["b"]:
         out.append(f"- [{b['title']}]({BASE + b['path']})")
@@ -649,7 +658,7 @@ agency = {"@type": "TravelAgency", "@id": BASE + "#agence", "name": "AFA Tours",
           "address": {"@type": "PostalAddress", "addressLocality": "Porto-Novo", "addressRegion": "Ouémé", "addressCountry": "BJ"},
           "areaServed": [{"@type": "Country", "name": n} for n in ("Bénin", "Togo", "Ghana", "Côte d’Ivoire")],
           "knowsLanguage": ["fr", "en"], "currenciesAccepted": "XOF, EUR, USD", "paymentAccepted": "Mobile Money, carte bancaire, espèces",
-          "priceRange": "15 000 – 817 000 FCFA",
+          "priceRange": "15 000 FCFA – sur demande",
           "founder": {"@type": "Person", "name": "Alladé Ferdinand AFFOGNON", "jobTitle": "Fondateur et promoteur, gestionnaire du patrimoine culturel"},
           "employee": [{"@type": "Person", "name": "Adékambi Léonel AFFOGNON", "jobTitle": "Manager"}],
           "contactPoint": [{"@type": "ContactPoint", "telephone": "+2290197165646", "contactType": "reservations", "availableLanguage": ["French"]},
@@ -665,7 +674,7 @@ if ev0:
                   "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                   "location": {"@type": "Place", "name": ev0["place"], "address": {"@type": "PostalAddress", "addressLocality": ev0["place"], "addressCountry": "BJ"}},
                   "url": BASE + ev0["path"], "image": [BASE + "img/photos/ouidah-legba.jpg"], "description": f(EVS[0], "fr", "description"),
-                  "offers": [{"@type": "Offer", "name": n, "price": v, "priceCurrency": "XOF", "url": BASE + ev0["path"], "availability": "https://schema.org/LimitedAvailability"} for n, v, d in ev0["pk"]]})
+                  "offers": [dict({"@type": "Offer", "name": n, "url": BASE + ev0["path"], "availability": "https://schema.org/LimitedAvailability"}, **({"price": v, "priceCurrency": "XOF"} if v else {})) for n, v, d in ev0["pk"]]})
 if faq_fr:
     graph.append({"@type": "FAQPage", "inLanguage": "fr", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_fr]})
 
