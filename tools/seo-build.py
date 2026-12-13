@@ -223,7 +223,7 @@ def img_tag(src, alt, prefix, sizes, eager=False, cls=""):
 
 def abs_img(src):
     if not src:
-        return BASE + "img/og-afa-tours.jpg"
+        return BASE + "img/og-afa-tours-v2.jpg"
     return src if src.startswith("http") else BASE + src
 
 # ------------------------------------------------------------------ gabarit
@@ -237,7 +237,7 @@ def page(lang, path, title, desc, body, ld, alt_path, image=None, ptype="article
     links = (f'<link rel="canonical" href="{url}">'
              + (f'<link rel="alternate" hreflang="{lang}" href="{url}"><link rel="alternate" hreflang="{t["other"]}" href="{alt_url}">'
                 f'<link rel="alternate" hreflang="x-default" href="{url if lang == "fr" else alt_url}">' if alt_url else ""))
-    og_img = image or (BASE + "img/og-afa-tours.jpg")
+    og_img = image or (BASE + "img/og-afa-tours-v2.jpg")
     switch = (f'<a class="sw" href="{pre}{alt_path}" hreflang="{t["other"]}" lang="{t["other"]}" '
               f'onclick="try{{localStorage.setItem(\'afa_lang\',\'{t["other"]}\')}}catch(e){{}}">{t["lang_other"]}</a>') if alt_path else ""
     # visiteur qui lit en anglais (choix mémorisé, ou navigateur dans une autre langue que le français) :
@@ -367,7 +367,7 @@ def circuit_page(r, lang):
 <section><h2>{t['more']}</h2><div class="minis">{more}</div><p><a class="link" href="{pre}{hub}">{t['all_tours']} →</a></p></section>
 </article>"""
     trip = {"@type": "TouristTrip", "@id": BASE + path + "#circuit", "name": title, "description": desc,
-            "url": BASE + path, "inLanguage": lang, "image": abs_img(img) if img else BASE + "img/og-afa-tours.jpg",
+            "url": BASE + path, "inLanguage": lang, "image": abs_img(img) if img else BASE + "img/og-afa-tours-v2.jpg",
             "touristType": "Cultural tourism", "provider": ORG,
             "itinerary": {"@type": "ItemList", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "item": {"@type": "TouristAttraction", "name": s.split(":", 1)[0].strip(),
@@ -644,9 +644,12 @@ s = open(idx, encoding="utf-8").read()
 SEO = {
  "fr": {"title": "Visiter le Bénin avec AFA Tours | Agence de voyage, circuits guidés",
         "desc": "Visiter le Bénin avec une agence béninoise : circuits guidés à Ganvié, Ouidah, Porto-Novo, Abomey et Grand-Popo, Vodun Days, séjours et transport. Réservez en ligne.",
+        "og_title": "AFA Tours | Voyages et circuits guidés au Bénin",
         "og_desc": "Vivez des voyages inoubliables au cœur des traditions béninoises, avec des experts à chaque étape.",
         "url": BASE},
  "en": {"title": "Visit Benin with AFA Tours | Travel Agency, Guided Tours, Vodun Days",
+        "og_title": "AFA Tours | Guided Tours and Travel in Benin",
+        "og_desc": "Unforgettable journeys into Benin's living traditions, with expert guides at every step.",
         "desc": "Beninese cultural tourism agency: guided tours of Porto-Novo, Ouidah, Ganvié, Abomey and Grand-Popo, Vodun Days 2027, trips from 3 days to 3 weeks, transport and hotels. Book online.",
         "url": BASE + "index.html?lang=en"}}
 ev0 = res["fr"]["e"][0] if res["fr"]["e"] else None
@@ -654,7 +657,7 @@ faq_fr = json.load(open(os.path.join(ROOT, "tools", "faq.json"), encoding="utf-8
 rv = [x for x in REVIEWS if x.get("rating")]
 agency = {"@type": "TravelAgency", "@id": BASE + "#agence", "name": "AFA Tours", "alternateName": ["AFA Tours Innovant", "Afrique Authentique Innovant"],
           "slogan": "Découvrez l’Afrique à travers le Bénin", "url": BASE, "logo": BASE + "img/icons/icon-512.png",
-          "image": [BASE + "img/og-afa-tours.jpg"], "description": SEO["fr"]["desc"],
+          "image": [BASE + "img/og-afa-tours-v2.jpg"], "description": SEO["fr"]["desc"],
           "telephone": "+2290197165646", "email": "afatours23@gmail.com",
           "address": {"@type": "PostalAddress", "addressLocality": "Porto-Novo", "addressRegion": "Ouémé", "addressCountry": "BJ"},
           "areaServed": [{"@type": "Country", "name": n} for n in ("Bénin", "Togo", "Ghana", "Côte d’Ivoire")],
@@ -683,9 +686,9 @@ fr = SEO["fr"]
 head = f"""<!--SEO:start--><title>{E(fr['title'])}</title><meta name="description" content="{E(fr['desc'])}"><meta name="robots" content="index,follow,max-image-preview:large">
 <script>(function(){{var l=document.createElement("link");l.rel="canonical";l.href=/[?&]lang=en(&|$)/.test(location.search)?"{BASE}index.html?lang=en":"{BASE}";document.head.appendChild(l)}})()</script><link rel="alternate" hreflang="fr" href="{BASE}"><link rel="alternate" hreflang="en" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="x-default" href="{BASE}">
 <meta name="theme-color" content="#2A0C07"><link rel="icon" href="img/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/icons/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(fr['title'])}"><meta property="og:description" content="{E(fr['og_desc'])}">
-<meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}img/og-afa-tours.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AFA Tours — Découvrez l’Afrique à travers le Bénin">
-<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(fr['title'])}"><meta name="twitter:description" content="{E(fr['og_desc'])}"><meta name="twitter:image" content="{BASE}img/og-afa-tours.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(fr['og_title'])}"><meta property="og:description" content="{E(fr['og_desc'])}">
+<meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}img/og-afa-tours-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AFA Tours — Découvrez l’Afrique à travers le Bénin">
+<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(fr['og_title'])}"><meta name="twitter:description" content="{E(fr['og_desc'])}"><meta name="twitter:image" content="{BASE}img/og-afa-tours-v2.jpg">
 <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
 <script>window.AFA_SEO={json.dumps(SEO, ensure_ascii=False)};</script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))}</script><!--SEO:end-->"""
@@ -717,3 +720,26 @@ else:
 open(idx, "w", encoding="utf-8").write(s)
 
 print(f"{len(written)} pages générées · sitemap {len(pairs) * 2 + 1} adresses · llms.txt · robots.txt · en-tête index.html")
+
+# ------------------------------------------------------------------ page anglaise de partage (en/index.html)
+en = SEO["en"]
+en_stub = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(en['title'])}</title><meta name="description" content="{E(en['desc'])}"><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="en" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="fr" href="{BASE}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(en['og_title'])}"><meta property="og:description" content="{E(en['og_desc'])}">
+<meta property="og:url" content="{BASE}index.html?lang=en"><meta property="og:image" content="{BASE}img/og-afa-tours-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AFA Tours — Discover Africa through Benin">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(en['og_title'])}"><meta name="twitter:description" content="{E(en['og_desc'])}"><meta name="twitter:image" content="{BASE}img/og-afa-tours-v2.jpg">
+<meta http-equiv="refresh" content="0; url=../index.html?lang=en"><script>location.replace("../index.html?lang=en"+location.hash)</script></head>
+<body><p><a href="../index.html?lang=en">AFA Tours — Discover Africa through Benin</a></p></body></html>
+"""
+open(os.path.join(ROOT, "en", "index.html"), "w", encoding="utf-8").write(en_stub)
+
+# ------------------------------------------------------------------ titre anglais de l'accueil (traduction du titre français)
+idx2 = os.path.join(ROOT, "index.html")
+t = open(idx2, encoding="utf-8").read()
+fr_title = SEO["fr"]["title"]; en_title = SEO["en"]["title"]
+if f'"{fr_title}":' not in t and "window.__EN={" in t:
+    t = t.replace("window.__EN={", "window.__EN={" + json.dumps(fr_title, ensure_ascii=False) + ":" + json.dumps(en_title, ensure_ascii=False) + ",", 1)
+    open(idx2, "w", encoding="utf-8").write(t)
+print("page anglaise de partage et titre EN à jour")
+
