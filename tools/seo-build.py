@@ -644,6 +644,7 @@ s = open(idx, encoding="utf-8").read()
 SEO = {
  "fr": {"title": "Visiter le Bénin avec AFA Tours | Agence de voyage, circuits guidés",
         "desc": "Visiter le Bénin avec une agence béninoise : circuits guidés à Ganvié, Ouidah, Porto-Novo, Abomey et Grand-Popo, Vodun Days, séjours et transport. Réservez en ligne.",
+        "og_desc": "Vivez des voyages inoubliables au cœur des traditions béninoises, avec des experts à chaque étape.",
         "url": BASE},
  "en": {"title": "Visit Benin with AFA Tours | Travel Agency, Guided Tours, Vodun Days",
         "desc": "Beninese cultural tourism agency: guided tours of Porto-Novo, Ouidah, Ganvié, Abomey and Grand-Popo, Vodun Days 2027, trips from 3 days to 3 weeks, transport and hotels. Book online.",
@@ -682,9 +683,9 @@ fr = SEO["fr"]
 head = f"""<!--SEO:start--><title>{E(fr['title'])}</title><meta name="description" content="{E(fr['desc'])}"><meta name="robots" content="index,follow,max-image-preview:large">
 <script>(function(){{var l=document.createElement("link");l.rel="canonical";l.href=/[?&]lang=en(&|$)/.test(location.search)?"{BASE}index.html?lang=en":"{BASE}";document.head.appendChild(l)}})()</script><link rel="alternate" hreflang="fr" href="{BASE}"><link rel="alternate" hreflang="en" href="{BASE}index.html?lang=en"><link rel="alternate" hreflang="x-default" href="{BASE}">
 <meta name="theme-color" content="#2A0C07"><link rel="icon" href="img/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/icons/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(fr['title'])}"><meta property="og:description" content="{E(fr['desc'])}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AFA Tours"><meta property="og:title" content="{E(fr['title'])}"><meta property="og:description" content="{E(fr['og_desc'])}">
 <meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}img/og-afa-tours.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AFA Tours — Découvrez l’Afrique à travers le Bénin">
-<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(fr['title'])}"><meta name="twitter:description" content="{E(fr['desc'])}"><meta name="twitter:image" content="{BASE}img/og-afa-tours.jpg">
+<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(fr['title'])}"><meta name="twitter:description" content="{E(fr['og_desc'])}"><meta name="twitter:image" content="{BASE}img/og-afa-tours.jpg">
 <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
 <script>window.AFA_SEO={json.dumps(SEO, ensure_ascii=False)};</script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))}</script><!--SEO:end-->"""
