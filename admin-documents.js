@@ -754,7 +754,7 @@ async function buildPdf(d, lines, pays) {
   };
   const header = (titre, sous, accent) => {
     doc.setFillColor(...accent); doc.rect(0, 0, W, 4, "F");
-    if (logo) doc.addImage(logo, "JPEG", M, 22, 32, 32 * 718 / 694);
+    if (logo) doc.addImage(logo, "JPEG", M, 22, 32, 32 * 805 / 894); // proportions réelles du logo (894×805)
     font("bold", 13, DARK); text("AFA TOURS INNOVANT", 60, 26);
     font("bold", 8.5, ORANGE); text("AFRIQUE AUTHENTIQUE INNOVANT", 60, 31);
     font("normal", 8.5, TEXT2);
