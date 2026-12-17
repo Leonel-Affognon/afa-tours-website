@@ -295,7 +295,8 @@ async function editView(c, id, type) {
         <fieldset><legend>Téléphones sur le document</legend>
           ${phoneOptions(S, d).map(p => `<label><input type="checkbox" name="phone" value="${esc(p.value)}" ${p.checked ? "checked" : ""}> ${esc(p.value)} (${esc(p.label)})</label>`).join("")}
         </fieldset>
-        <fieldset><legend>Signataires</legend>
+        <fieldset><legend>Signatures</legend>
+          <label><input type="checkbox" name="client_signature" ${d?.client_signature === false ? "" : "checked"}> Case de signature du client</label>
           ${Object.keys(SIGNERS).map(k => `<label><input type="checkbox" name="signer" value="${k}" ${signers.includes(k) ? "checked" : ""}> ${esc(SIGNERS[k].name)} (${esc(SIGNERS[k].title)})</label>`).join("")}
         </fieldset>
       </fieldset>
@@ -496,6 +497,7 @@ async function saveDraft(f, fb) {
     lang: fd.get("lang") === "en" ? "en" : "fr",
     currencies: ["FCFA", ...fd.getAll("cur")].filter((v, i, a) => a.indexOf(v) === i),
     signers: fd.getAll("signer"),
+    client_signature: fd.has("client_signature"),
     contact_phones: fd.getAll("phone"),
     valid_until: fd.get("valid_until") || null,
     notes: fd.get("notes") || null,
@@ -751,8 +753,10 @@ async function buildPdf(d, lines, pays) {
   const signersRows = (d.signers || []).filter(k => SIGNER_FULL[k]);
   const sigBlock = (sy, label, rightLabelX = 105) => {
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, sy - 3, R, sy - 3);
-    font("bold", 9, DARK); text(label.left, M + 2, sy + 2);
-    font("normal", 8.5, DARK); text(label.leftSub, M + 2, sy + 20);
+    if (d.client_signature !== false) {
+      font("bold", 9, DARK); text(label.left, M + 2, sy + 2);
+      font("normal", 8.5, DARK); text(label.leftSub, M + 2, sy + 20);
+    }
     if (signersRows.length) {
       font("bold", 9, DARK); text(L.pour, rightLabelX, sy + 2);
       signersRows.forEach((k, i) => {
@@ -923,9 +927,11 @@ async function buildPdf(d, lines, pays) {
     // Bon pour accord (client) + signature AFA
     ensure(40);
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, y, R, y);
-    font("bold", 9, DARK); text(L.le_client, M + 2, y + 6);
-    doc.setDrawColor(...DARK); doc.line(M + 2, y + 26, M + 80, y + 26);
-    font("normal", 8, GREY); text(L.devis_accord, M + 2, y + 30);
+    if (d.client_signature !== false) {
+      font("bold", 9, DARK); text(L.le_client, M + 2, y + 6);
+      doc.setDrawColor(...DARK); doc.line(M + 2, y + 26, M + 80, y + 26);
+      font("normal", 8, GREY); text(L.devis_accord, M + 2, y + 30);
+    }
     font("bold", 9, DARK); text(L.pour, 109, y + 6);
     signersRows.forEach((k, i) => {
       const x0 = signersRows.length === 1 ? 109 : 109 + i * 42;
