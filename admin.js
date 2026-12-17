@@ -8,7 +8,7 @@ import { renderHome } from "./admin-home.js";
 import { renderInbox, bulkBar } from "./admin-inbox.js";
 import { renderMedia } from "./admin-media.js";
 import { renderVault } from "./admin-vault.js";
-import { renderDocuments } from "./admin-documents.js?v=20261217-docs5";
+import { renderDocuments } from "./admin-documents.js?v=20261217-docs6";
 const loginPanel=document.getElementById("loginPanel"), dashboard=document.getElementById("dashboard"), content=document.getElementById("adminContent"), msg=document.getElementById("loginMessage");
 const AUTHT={login:["Connexion de l'équipe","Accès réservé aux comptes ajoutés par le propriétaire."],forgot:["Mot de passe oublié","Saisissez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe."],newpw:["Choisir votre mot de passe","12 caractères minimum. Utilisez une phrase que vous seul connaissez."],mfa:["Double vérification","Cette étape protège l'accès à l'administration."]};
 function authView(v){const q=id=>document.getElementById(id);const show=(id,on)=>q(id)&&q(id).classList.toggle("hidden",!on);show("loginForm",v==="login");show("forgotRow",v==="login");show("forgotPasswordForm",v==="forgot");show("newPasswordForm",v==="newpw");show("firstSetup",v==="login");const t=AUTHT[v]||AUTHT.login;q("authTitle").textContent=t[0];q("authSub").textContent=t[1];const mp=q("mfaPanel");if(mp)mp.classList.toggle("hidden",v!=="mfa");}

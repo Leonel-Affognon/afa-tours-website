@@ -225,7 +225,7 @@ async function detailView(c, id) {
 }
 
 // ---------- Création / modification (brouillon) ----------
-async // Nom de fichier lisible : numéro + client (ex. « AFT-FAC-2026-000001 - University of Vienna.pdf »)
+// Nom de fichier lisible : numéro + client (ex. « AFT-FAC-2026-000001 - University of Vienna.pdf »)
 function pdfName(d) {
   const who = String(d.client_name || "").replace(/[\\/:*?"<>|#&']/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
   return `${d.number}${who ? " - " + who : ""}.pdf`;
@@ -240,7 +240,7 @@ function phoneOptions(S, d) {
   return opts;
 }
 
-function editView(c, id, type) {
+async function editView(c, id, type) {
   let d = null, lines = [];
   if (id) {
     try { const f = await loadFull(id); d = f.d; lines = f.lines; } catch (e) { return err(c, e); }
