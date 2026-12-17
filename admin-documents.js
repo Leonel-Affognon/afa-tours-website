@@ -251,7 +251,7 @@ async function editView(c, id, type) {
       <fieldset class="catalog-wide"><legend>1. Client</legend>
         <label>Nom du client<input name="client_name" list="doc-client-names" required value="${esc(d?.client_name || "")}"></label>
         <datalist id="doc-client-names">${(clients || []).map(x => `<option value="${esc(x.name)}">`).join("")}</datalist>
-        <label class="catalog-wide">Destinataire du paiement (bloc affiché en bas de la facture)<textarea name="billing_block" rows="6" placeholder="Une ligne par élément (1re ligne : nom du client)">${esc(d?.billing_block || "")}</textarea></label>
+        <label class="catalog-wide">Destinataire (bloc affiché sous « Client » sur le document)<textarea name="billing_block" rows="6" placeholder="Une ligne par élément (1re ligne : nom du client)">${esc(d?.billing_block || "")}</textarea></label>
       </fieldset>
       <fieldset class="catalog-wide"><legend>2. Prestation</legend>
         <label class="catalog-wide">Prestation (titre et trajet, 2 lignes maximum)<textarea name="prestation" rows="2" placeholder="Circuit touristique combiné&#10;Porto-Novo • Adjarra – Rivière Noire">${esc(d?.prestation || "")}</textarea></label>
