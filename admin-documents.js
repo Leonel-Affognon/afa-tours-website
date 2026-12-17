@@ -251,7 +251,7 @@ async function editView(c, id, type) {
       <fieldset class="catalog-wide"><legend>1. Client</legend>
         <label>Nom du client<input name="client_name" list="doc-client-names" required value="${esc(d?.client_name || "")}"></label>
         <datalist id="doc-client-names">${(clients || []).map(x => `<option value="${esc(x.name)}">`).join("")}</datalist>
-        <label class="catalog-wide">Destinataire du paiement (bloc affiché en bas de la facture)<textarea name="billing_block" rows="6" placeholder="Une ligne par élément">${esc(d?.billing_block || "")}</textarea></label>
+        <label class="catalog-wide">Destinataire du paiement (bloc affiché en bas de la facture)<textarea name="billing_block" rows="6" placeholder="Une ligne par élément (1re ligne : nom du client)">${esc(d?.billing_block || "")}</textarea></label>
       </fieldset>
       <fieldset class="catalog-wide"><legend>2. Prestation</legend>
         <label class="catalog-wide">Prestation (titre et trajet, 2 lignes maximum)<textarea name="prestation" rows="2" placeholder="Circuit touristique combiné&#10;Porto-Novo • Adjarra – Rivière Noire">${esc(d?.prestation || "")}</textarea></label>
@@ -261,7 +261,7 @@ async function editView(c, id, type) {
         <label class="catalog-wide">Un nom par ligne<textarea name="participants" rows="8">${esc(d?.participants || "")}</textarea></label>
       </fieldset>
       <fieldset class="catalog-wide"><legend>4. Programme (facultatif)</legend>
-        <label class="catalog-wide">Une étape par ligne, sous la forme « Titre — description »<textarea name="programme" rows="4">${esc(d?.programme || "")}</textarea></label>
+        <label class="catalog-wide">Une étape par ligne, sous la forme « Titre | description »<textarea name="programme" rows="4">${esc(d?.programme || "")}</textarea></label>
       </fieldset>
       <fieldset class="catalog-wide"><legend>5. Détail de facturation</legend>
         <table class="admin-table"><thead><tr><th>Désignation / détail</th><th>Qté</th><th>Prix unitaire (FCFA)</th><th></th></tr></thead>
@@ -664,7 +664,7 @@ async function buildPdf(d, lines, pays) {
   const doc = new J({ unit: "mm", format: "a4" });
   const ORANGE = [217, 130, 43], DARK = [59, 20, 16], RED = [160, 32, 44], CREAM = [255, 247, 236], GREY = [107, 107, 107], LINE = [221, 221, 221];
   const WHITE = [255, 255, 255];
-  const M = 18, R = 192, W = 210, BOTTOM = 262;
+  const M = 18, R = 192, W = 210;
   const clean = t => String(t ?? "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/ | /g, " ").replace(/•/g, "·").replace(/[^\x09\x0A\x0D\x20-\x7E -ÿ€]/g, "");
   const f = v => sep(v) + " FCFA";
   const total = d.total_fcfa != null ? num(d.total_fcfa) : Math.ceil(subtotalOf(lines) / 500) * 500;
@@ -676,153 +676,137 @@ async function buildPdf(d, lines, pays) {
   const parts = String(d.participants || "").split("\n").map(s => s.trim()).filter(Boolean);
   const effectif = parts.length || lines.reduce((s, l) => s + num(l.quantity), 0);
   const prog = String(d.programme || "").split("\n").map(s => s.trim()).filter(Boolean);
+  const billing = String(d.billing_block || "").split("\n").map(s => s.trim()).filter(Boolean);
+  const BOTTOM = 280;
   let y = 0;
 
   const text = (t, x, yy, opt = {}) => doc.text(clean(t), x, yy, opt);
   const font = (style, size, color) => { doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...color); };
   const ensure = h => { if (y + h > BOTTOM) { doc.addPage(); y = 20; } };
 
-  // Bandeau orange et logo
+  // En-tête
   doc.setFillColor(...ORANGE); doc.rect(0, 0, W, 4, "F");
-  if (logo) doc.addImage(logo, "JPEG", M, 14, 33, 33 * 718 / 694);
-  font("bold", 13, DARK); text("AFA TOURS INNOVANT", 60, 22);
-  font("bold", 8.5, ORANGE); text("AFRIQUE AUTHENTIQUE INNOVANT", 60, 28.5);
+  if (logo) doc.addImage(logo, "JPEG", M, 22, 32, 32 * 718 / 694);
+  font("bold", 13, DARK); text("AFA TOURS INNOVANT", 60, 26);
+  font("bold", 8.5, ORANGE); text("AFRIQUE AUTHENTIQUE INNOVANT", 60, 31);
   font("normal", 8.5, [70, 60, 55]);
-  text("Porto-Novo, Bénin", 60, 37);
-  text("Tél. : +229 01 97 16 56 46", 60, 42);
-  text("RCCM : RB/PN/25/A 112583  |  IFU : 0301910727532", 60, 47);
+  text("Porto-Novo, Bénin", 60, 36);
+  text("Tél. : +229 01 97 16 56 46", 60, 40.5);
+  text("RCCM : RB/PN/25/A 112583  |  IFU : 0301910727532", 60, 45.5);
 
-  // Titre et références à droite
-  font("bold", 22, RED); text(titre, R, 23, { align: "right" });
-  if (sousTitre) { font("bold", 13, DARK); text(sousTitre, R, 31, { align: "right" }); }
-  font("normal", 8, GREY);
-  text("Numéro : " + (d.number || "à l'émission"), R, 38.5, { align: "right" });
-  text("Date d'émission : " + fmtDate(d.issued_at || d.created_at), R, 43.5, { align: "right" });
-  if (d.date_prestation) { font("bold", 8.5, DARK); text("Date de prestation : " + d.date_prestation, R, 49, { align: "right" }); }
+  font("bold", 22, RED); text(titre, R, 29, { align: "right" });
+  if (sousTitre) { font("bold", 12, DARK); text(sousTitre, R, 35, { align: "right" }); }
+  font("normal", 8.5, DARK);
+  text("Numéro : " + (d.number || "à l'émission"), R, 38, { align: "right" });
+  text("Date d'émission : " + fmtDate(d.issued_at || d.created_at), R, 42, { align: "right" });
+  if (d.date_prestation) text("Date de prestation : " + d.date_prestation, R, 46, { align: "right" });
 
-  doc.setDrawColor(...ORANGE); doc.setLineWidth(0.9); doc.line(M, 58, R, 58);
+  doc.setDrawColor(...ORANGE); doc.setLineWidth(0.9); doc.line(M, 57, R, 57);
 
   // Client et prestation
-  doc.setFillColor(...CREAM); doc.roundedRect(M, 64, R - M, 28, 3, 3, "F");
-  doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(95, 69, 95, 88);
-  font("bold", 7.5, ORANGE); text("CLIENT", 22, 70.5);
-  font("bold", 10, DARK); text(d.client_name || "", 22, 76.5);
-  font("normal", 8.5, GREY);
-  const contact = [d.client_country, d.client_phone, d.client_email].filter(Boolean).join("  ·  ");
-  if (contact) text(contact, 22, 82);
-  font("bold", 7.5, ORANGE); text("PRESTATION", 100, 70.5);
+  doc.setFillColor(...CREAM); doc.roundedRect(M, 60, R - M, 37, 3, 3, "F");
+  doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(105, 64, 105, 93);
+  font("bold", 7.5, ORANGE); text("CLIENT", 23, 65);
+  const clientLignes = billing.length ? billing : [d.client_name || ""].concat([d.client_country, d.client_phone, d.client_email].filter(Boolean));
+  clientLignes.forEach((t, i) => { font(i === 0 ? "bold" : "normal", i === 0 ? 10 : 8.5, i === 0 ? DARK : [70, 60, 55]); text(t, 23, 70 + i * 4.2); });
+  font("bold", 7.5, ORANGE); text("PRESTATION", 109, 65);
   const presLines = String(d.prestation || (lines[0] ? lines[0].label : "")).split("\n").map(s => s.trim()).filter(Boolean);
-  font("bold", 10, DARK);
-  presLines.slice(0, 2).forEach((t, i) => text(t, 100, 76.5 + i * 5));
-  font("normal", 8.5, GREY);
-  if (effectif) text("Effectif prévu : " + effectif + " participants", 100, 86.5);
-  y = 100;
+  presLines.slice(0, 2).forEach((t, i) => { font(i === 0 ? "bold" : "normal", i === 0 ? 10 : 8.5, i === 0 ? DARK : [70, 60, 55]); text(t, 109, 70 + i * 4.4); });
+  if (effectif) { font("normal", 8.5, [70, 60, 55]); text("Effectif prévu : " + effectif + " participants", 109, 70 + presLines.slice(0, 2).length * 4.4); }
+  y = 103;
 
-  // Programme (facultatif)
+  // Participants
+  if (parts.length) {
+    ensure(10 + Math.ceil(parts.length / 2) * 6.2);
+    font("bold", 9, DARK); text("PARTICIPANTS À L'EXCURSION", M + 2, y); y += 6.5;
+    const half = Math.ceil(parts.length / 2);
+    font("normal", 9.5, DARK);
+    parts.forEach((n, i) => {
+      const col = i < half ? 0 : 1, row = i < half ? i : i - half;
+      text(`${i + 1}. ${n}`, M + col * 87 + (col ? 0 : 0), y + row * 6.2);
+    });
+    y += half * 6.2 + 4;
+  }
+
+  // Programme
   if (prog.length) {
-    font("bold", 9, DARK); text("PROGRAMME DU CIRCUIT", M, y); y += 4;
+    ensure(10 + prog.length * 13);
+    font("bold", 9, DARK); text("PROGRAMME DU CIRCUIT", M + 2, y); y += 4.5;
     prog.forEach((ligne, i) => {
-      ensure(20);
-      const [titreEtape, ...reste] = ligne.split(" — ");
-      doc.setFillColor(...CREAM); doc.roundedRect(M, y, R - M, 17, 2.5, 2.5, "F");
-      font("bold", 13, ORANGE); text(String(i + 1).padStart(2, "0"), 24, y + 10.5);
-      font("bold", 9.5, DARK); text(titreEtape.toUpperCase(), 36, y + 7);
-      if (reste.length) { font("normal", 8.5, GREY); doc.splitTextToSize(clean(reste.join(" — ")), R - 40).slice(0, 2).forEach((t, k) => text(t, 36, y + 12 + k * 4)); }
-      y += 20;
+      const [titreEtape, ...reste] = ligne.split("|");
+      doc.setFillColor(...CREAM); doc.roundedRect(M, y, R - M, 11.5, 2, 2, "F");
+      font("bold", 13, ORANGE); text(String(i + 1).padStart(2, "0"), 23, y + 7.2);
+      font("bold", 9.5, DARK); text(titreEtape.trim().toUpperCase(), 33, y + 5);
+      if (reste.length) { font("normal", 8.5, GREY); text(reste.join("|").trim(), 33, y + 9.2); }
+      y += 13;
     });
     y += 2;
   }
 
-  // Participants (colonne gauche) et destinataire du paiement (colonne droite), côte à côte
-  const billing = String(d.billing_block || "").split("\n").map(s => s.trim()).filter(Boolean);
-  const hauteurBloc = Math.max(
-    parts.length ? 5 + Math.ceil(parts.length / 2) * 4.8 : 0,
-    billing.length ? 5 + billing.length * 4.2 : 0
-  );
-  if (hauteurBloc) {
-    ensure(hauteurBloc + 4);
-    const yBloc = y;
-    if (parts.length) {
-      font("bold", 9, DARK); text("PARTICIPANTS", M, yBloc);
-      const half = Math.ceil(parts.length / 2);
-      font("normal", 9, DARK);
-      parts.forEach((n, i) => {
-        const col = i < half ? 0 : 1, row = i < half ? i : i - half;
-        text(`${i + 1}. ${n}`, M + col * 46, yBloc + 5 + row * 4.8);
-      });
-    }
-    if (billing.length) {
-      font("bold", 8, GREY); text("DESTINATAIRE DU PAIEMENT", 110, yBloc);
-      font("normal", 9, DARK);
-      billing.forEach((t, i) => text(t, 110, yBloc + 5 + i * 4.2));
-    }
-    y += hauteurBloc + 4;
-  }
-
   // Détail de facturation
-  ensure(40);
-  font("bold", 9, DARK); text("DÉTAIL DE FACTURATION", M, y); y += 4;
-  doc.setFillColor(...DARK); doc.rect(M, y, R - M, 9, "F");
+  ensure(30);
+  font("bold", 9, DARK); text("DÉTAIL DE FACTURATION", M + 2, y); y += 4;
+  doc.setFillColor(...DARK); doc.rect(M, y, R - M, 8.5, "F");
   font("bold", 8, WHITE);
-  text("DÉSIGNATION", 21, y + 5.8); text("QTÉ", 96, y + 5.8); text("PRIX UNITAIRE", 116, y + 5.8); text("MONTANT", R - 4, y + 5.8, { align: "right" });
-  y += 9;
+  text("DÉSIGNATION", 21, y + 5.5); text("QTÉ", 100, y + 5.5); text("PRIX UNITAIRE", 125, y + 5.5); text("MONTANT", R - 3, y + 5.5, { align: "right" });
+  y += 8.5;
   lines.forEach(l => {
-    const detail = l.details ? doc.splitTextToSize(clean(l.details), 70) : [];
-    const h = 10 + detail.length * 4;
+    const detail = l.details ? doc.splitTextToSize(clean(l.details), 75) : [];
+    const h = 9 + detail.length * 4;
     ensure(h + 2);
-    doc.setDrawColor(...LINE); doc.setLineWidth(0.25); doc.rect(M, y, R - M, h);
-    font("bold", 9.5, DARK); text(l.label, 21, y + 6.5);
-    if (detail.length) { font("normal", 8, GREY); detail.forEach((t, k) => text(t, 21, y + 11 + k * 4)); }
+    doc.setDrawColor(...LINE); doc.setLineWidth(0.25); doc.line(M, y + h, R, y + h);
+    font("bold", 9.5, DARK); text(l.label, 21, y + 6);
+    if (detail.length) { font("normal", 8, GREY); detail.forEach((t, k) => text(t, 21, y + 10.5 + k * 4)); }
     font("normal", 9.5, DARK);
-    text(`${num(l.quantity)} ${d.type === "FAC" || d.type === "FP" ? "pers." : ""}`.trim(), 96, y + 6.5);
-    text(f(l.unit_price_fcfa), 116, y + 6.5);
-    font("bold", 9.5, DARK); text(f(Math.round(num(l.quantity) * num(l.unit_price_fcfa))), R - 4, y + 6.5, { align: "right" });
+    text(`${num(l.quantity)} ${d.type === "FAC" || d.type === "FP" ? "pers." : ""}`.trim(), 100, y + 6);
+    text(f(l.unit_price_fcfa), 125, y + 6);
+    font("bold", 9.5, DARK); text(f(Math.round(num(l.quantity) * num(l.unit_price_fcfa))), R - 3, y + 6, { align: "right" });
     y += h;
   });
-  y += 7;
+  y += 5;
 
   // Total
-  ensure(40);
+  ensure(30);
   const unit = lines.length === 1 ? num(lines[0].unit_price_fcfa) : 0;
   const soustitre = [
     effectif && unit ? `${effectif} participants × ${sep(unit)} FCFA par personne` : "",
     paid > 0 ? `Total ${f(total)} · Acomptes reçus ${f(paid)}` : ""
   ].filter(Boolean).join("   ");
   doc.setFillColor(...RED); doc.roundedRect(M, y, R - M, 17, 2.5, 2.5, "F");
-  font("bold", 11, WHITE); text(paid > 0 ? "SOLDE À PAYER" : "MONTANT TOTAL À PAYER", 23, y + 7.5);
-  font("normal", 8, WHITE); if (soustitre) text(soustitre, 23, y + 12.8);
-  font("bold", 16, WHITE); text(f(paid > 0 ? solde : total), R - 6, y + 11, { align: "right" });
-  y += 20;
+  font("bold", 12, WHITE); text(paid > 0 ? "SOLDE À PAYER" : "MONTANT TOTAL À PAYER", 22, y + 7.5);
+  font("normal", 8, WHITE); if (soustitre) text(soustitre, 22, y + 12.8);
+  font("bold", 16, WHITE); text(f(paid > 0 ? solde : total), R - 5, y + 10.5, { align: "right" });
+  y += 21;
 
-  // Arrêté de la somme en lettres
-  const etiquette = `Arrêté ${nomDoc} à la somme de : `;
-  font("bold", 9, DARK); text(etiquette, M, y);
+  // Somme en lettres
+  const etiquette = `Arrêtée ${nomDoc} à la somme de : `;
+  font("bold", 9, DARK); text(etiquette, M + 2, y);
   const wEt = doc.getTextWidth(clean(etiquette));
   font("normal", 9, DARK);
-  const lettres = clean(`${nombreEnLettres(paid > 0 ? solde : total)} francs CFA (${sep(paid > 0 ? solde : total)} FCFA).`);
-  const coupe = doc.splitTextToSize(lettres, R - M - wEt);
-  text(coupe[0], M + wEt, y);
-  coupe.slice(1).forEach((t, i) => text(t, M, y + 5 + i * 5));
-  y += 5 + (coupe.length - 1) * 5 + 5;
-  font("italic", 8, GREY); text("Aucune TVA n'est ajoutée à ce document.", M, y);
-  y += 4;
+  const montant = paid > 0 ? solde : total;
+  const lettres = clean(`${nombreEnLettres(montant)} francs CFA (${sep(montant)} FCFA).`);
+  const coupe = doc.splitTextToSize(lettres, R - M - 2 - wEt);
+  text(coupe[0], M + 2 + wEt, y);
+  coupe.slice(1).forEach((t, i) => text(t, M + 2, y + 5 + i * 5));
+  y += 5 + (coupe.length - 1) * 5 + 4;
+  font("italic", 8, GREY); text("Aucune TVA n'est ajoutée à ce document.", M + 2, y);
+  y += 6;
 
   // Signatures (sans cachet)
-  const sy = Math.max(y + 4, 240);
+  const sy = Math.max(y, 232);
+  doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, sy - 3, R, sy - 3);
+  font("bold", 9, DARK); text("LE CLIENT", M + 2, sy + 2);
+  font("normal", 8.5, DARK); text("Nom, signature et cachet", M + 2, sy + 20);
   const signataires = (d.signers || []).filter(k => SIGNER_FULL[k]);
-  let sg = sy;
-  if (sy + 30 > 284) { doc.addPage(); sg = 30; }
-  doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, sg - 3, R, sg - 3);
-  font("bold", 9, DARK); text("LE CLIENT", M, sg + 1);
-  font("normal", 8, GREY); text("Nom et signature", M, sg + 22);
   if (signataires.length) {
-    font("bold", 9, DARK); text("POUR AFA TOURS INNOVANT", 109, sg + 1);
+    font("bold", 9, DARK); text("POUR AFA TOURS INNOVANT", 105, sy + 2);
     signataires.forEach((k, i) => {
-      const x0 = signataires.length === 1 ? 128 : 110 + i * 42;
-      if (k === "ferdinand" && sigImg) doc.addImage(sigImg, "PNG", x0, sg + 3, 38, 38 * 144 / 256);
-      else { doc.setDrawColor(...DARK); doc.setLineWidth(0.3); doc.line(x0, sg + 21, x0 + 38, sg + 21); }
-      font("bold", 8, DARK); text(SIGNER_FULL[k].name, x0, sg + 25.5);
-      font("normal", 8, GREY); text(SIGNER_FULL[k].title, x0, sg + 29.5);
+      const x0 = signataires.length === 1 ? 105 : 105 + i * 46;
+      const w = signataires.length === 1 ? 44 : 40;
+      if (k === "ferdinand" && sigImg) doc.addImage(sigImg, "PNG", x0, sy + 4, w, w * 144 / 256);
+      else { doc.setDrawColor(...DARK); doc.setLineWidth(0.3); doc.line(x0, sy + 27, x0 + w, sy + 27); }
+      font("bold", 8.5, DARK); text(SIGNER_FULL[k].name, x0, sy + 31.5);
+      font("normal", 8, GREY); text(SIGNER_FULL[k].title, x0, sy + 35.5);
     });
   }
 
@@ -831,8 +815,8 @@ async function buildPdf(d, lines, pays) {
   for (let p = 1; p <= pages; p++) {
     doc.setPage(p);
     font("normal", 7.5, GREY);
-    text("AFA TOURS INNOVANT  ·  AFRIQUE AUTHENTIQUE INNOVANT  ·  Porto-Novo, Bénin", W / 2, 291, { align: "center" });
-    if (pages > 1) text(`${p} / ${pages}`, R, 295, { align: "right" });
+    text("AFA TOURS INNOVANT  ·  AFRIQUE AUTHENTIQUE INNOVANT  ·  Porto-Novo, Bénin  ·  Tél. : +229 01 97 16 56 46", W / 2, 284, { align: "center" });
+    if (pages > 1) text(`${p} / ${pages}`, R, 288, { align: "right" });
   }
   return doc.output("blob");
 }
