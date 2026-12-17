@@ -265,6 +265,8 @@ async function editView(c, id, type) {
         <tbody data-lines>${rows.map(lineInputs).join("")}</tbody></table>
         <button type="button" class="sx-btn" data-doc-act="addline">+ Ajouter une ligne</button>
       </fieldset>
+      <label class="catalog-wide">Participants (un par ligne, facultatif)<textarea name="participants" rows="4">${esc(d?.participants || "")}</textarea></label>
+      <label class="catalog-wide">Destinataire du paiement (bloc affiché sur la facture, facultatif)<textarea name="billing_block" rows="5">${esc(d?.billing_block || "")}</textarea></label>
       <label class="catalog-wide">Note (facultative)<input name="notes" value="${esc(d?.notes || "")}"></label>
       <button class="sx-btn pri" type="submit">Enregistrer le brouillon</button>
       <p data-feedback></p>
@@ -446,7 +448,9 @@ async function saveDraft(f, fb) {
     currencies: ["FCFA", ...fd.getAll("cur")].filter((v, i, a) => a.indexOf(v) === i),
     signers: fd.getAll("signer"),
     valid_until: fd.get("valid_until") || null,
-    notes: fd.get("notes") || null
+    notes: fd.get("notes") || null,
+    participants: String(fd.get("participants") || "").trim() || null,
+    billing_block: String(fd.get("billing_block") || "").trim() || null
   };
 
   let docId = id;
@@ -623,6 +627,23 @@ async function buildPdf(d, lines, pays) {
   }
   y += 20;
 
+  // Participants (deux colonnes)
+  const parts = String(d.participants || "").split("\n").map(s => s.trim()).filter(Boolean);
+  if (parts.length) {
+    const half = Math.ceil(parts.length / 2);
+    if (y + 8 + half * 4.6 > 262) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...C.mute);
+    doc.text(clean(lang === "en" ? "PARTICIPANTS" : "PARTICIPANTS"), M, y);
+    y += 5;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...C.brown);
+    parts.forEach((n, i) => {
+      const col = i < half ? 0 : 1;
+      const row = i < half ? i : i - half;
+      doc.text(clean(`${i + 1}. ${n}`), M + col * ((W - 2 * M) / 2), y + row * 4.6);
+    });
+    y += half * 4.6 + 6;
+  }
+
   // Tableau des lignes
   const cols = [M, W - M - 70, W - M - 40, W - M];
   const PAGE_BOTTOM = 262; // au-delà, on passe à une page suivante
@@ -687,6 +708,18 @@ async function buildPdf(d, lines, pays) {
   doc.text(clean(lang === "en" ? "Balance due" : "Solde à payer"), tx, y + 1);
   doc.text(clean(money(solde, "FCFA")), W - M - 2, y + 1, { align: "right" });
   y += 12;
+
+  // Destinataire du paiement (si renseigné)
+  const billing = String(d.billing_block || "").split("\n").map(s => s.trim()).filter(Boolean);
+  if (billing.length) {
+    if (y + 8 + billing.length * 4.2 > 262) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...C.mute);
+    doc.text(clean(lang === "en" ? "PAYMENT RECIPIENT" : "DESTINATAIRE DU PAIEMENT"), M, y);
+    y += 5;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...C.brown);
+    billing.forEach(t => { doc.text(clean(t), M, y); y += 4.2; });
+    y += 6;
+  }
 
   // Conditions
   doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...C.mute);
