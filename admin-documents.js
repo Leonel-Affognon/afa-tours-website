@@ -225,7 +225,13 @@ async function detailView(c, id) {
 }
 
 // ---------- Création / modification (brouillon) ----------
-async // Téléphones proposés : ceux de AFA Tours (réglages) et le numéro du client s'il est saisi
+async // Nom de fichier lisible : numéro + client (ex. « AFT-FAC-2026-000001 - University of Vienna.pdf »)
+function pdfName(d) {
+  const who = String(d.client_name || "").replace(/[\\/:*?"<>|#&']/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  return `${d.number}${who ? " - " + who : ""}.pdf`;
+}
+
+// Téléphones proposés : ceux de AFA Tours (réglages) et le numéro du client s'il est saisi
 function phoneOptions(S, d) {
   const afa = String(S?.phones || "").split("·").map(x => x.trim()).filter(Boolean);
   const saved = d?.contact_phones || [];
@@ -579,7 +585,7 @@ async function shareDoc(id, channel) {
   const solde = soldeOf(d, lines, pays);
   const text = LABELS[lang].wa(t, d.number, d.client_name, fmtF(solde));
   const subject = LABELS[lang].subj(t, d.number);
-  const name = `${d.number}.pdf`;
+  const name = pdfName(d);
   const blob = await buildPdf(d, lines, pays);
 
   if (channel === "pdf") return saveBlob(blob, name);
@@ -721,6 +727,7 @@ async function buildPdf(d, lines, pays) {
   try { sigImg = await loadDataUrl("img/signature-ferdinand.png"); } catch (e) { sigImg = null; }
   const J = window.jspdf.jsPDF;
   const doc = new J({ unit: "mm", format: "a4" });
+  doc.setProperties({ title: `${d.number || ""}${d.client_name ? " - " + d.client_name : ""}`, author: "AFA Tours Innovant" });
   const lang = d.lang === "en" ? "en" : "fr";
   const L = PDF_LABELS[lang];
   const ORANGE = [217, 130, 43], DARK = [59, 20, 16], RED = [160, 32, 44], CREAM = [255, 247, 236], GREY = [107, 107, 107], LINE = [221, 221, 221], TEXT2 = [70, 60, 55], WHITE = [255, 255, 255], GREEN = [46, 94, 70];
