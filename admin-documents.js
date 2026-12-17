@@ -17,6 +17,7 @@ const TYPES = {
   FAC: { fr: "Facture", en: "Invoice" },
   REC: { fr: "Reçu", en: "Receipt" }
 };
+const NEW_LABEL = { DEV: "Nouveau devis", FP: "Nouvelle facture proforma", FAC: "Nouvelle facture", REC: "Nouveau reçu" };
 const SIGNERS = {
   leonel: { name: "Léonel", title: "Manager" },
   ferdinand: { name: "Alladé Ferdinand", title: "Promoteur" }
@@ -243,7 +244,7 @@ async function editView(c, id, type) {
       <td><button type="button" class="sx-btn" data-doc-act="rmline">✕</button></td></tr>`;
 
   c.innerHTML = `
-    <div class="ad-head"><div><h2>${d ? "Modifier le brouillon" : "Nouveau " + esc(TYPES[t].fr.toLowerCase())}</h2>
+    <div class="ad-head"><div><h2>${d ? "Modifier le brouillon" : esc(NEW_LABEL[t])}</h2>
       <p class="ad-intro">Renseignez le client et les lignes. Vous pourrez modifier le brouillon tant qu'il n'est pas émis.</p></div>
       <button class="sx-btn" type="button" data-doc-act="back">← Retour</button></div>
     <form data-doc-form="save" data-id="${esc(id || "")}" data-type="${t}" class="admin-grid">
