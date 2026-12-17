@@ -257,8 +257,9 @@ async function editView(c, id, type) {
         <label class="catalog-wide">Prestation (titre et trajet, 2 lignes maximum)<textarea name="prestation" rows="2" placeholder="Circuit touristique combiné&#10;Porto-Novo • Adjarra – Rivière Noire">${esc(d?.prestation || "")}</textarea></label>
         <label>Date de prestation (texte libre)<input name="date_prestation" value="${esc(d?.date_prestation || "")}" placeholder="Ex. 11 et 13 janvier 2027"></label>
       </fieldset>
-      <fieldset class="catalog-wide"><legend>3. Participants</legend>
-        <label class="catalog-wide">Un nom par ligne<textarea name="participants" rows="8">${esc(d?.participants || "")}</textarea></label>
+      <fieldset class="catalog-wide"><legend>3. Personnes</legend>
+        <label>Nombre de personnes<input name="nb_personnes" type="number" min="0" step="1" value="${esc(d?.nb_personnes ?? "")}" placeholder="Ex. 8"></label>
+        <label class="catalog-wide">Noms des participants (facultatif, un par ligne)<textarea name="participants" rows="8">${esc(d?.participants || "")}</textarea></label>
       </fieldset>
       <fieldset class="catalog-wide"><legend>4. Programme (facultatif)</legend>
         <label class="catalog-wide">Une étape par ligne, sous la forme « Titre | description »<textarea name="programme" rows="4">${esc(d?.programme || "")}</textarea></label>
@@ -481,6 +482,7 @@ async function saveDraft(f, fb) {
     notes: fd.get("notes") || null,
     participants: String(fd.get("participants") || "").trim() || null,
     billing_block: String(fd.get("billing_block") || "").trim() || null,
+    nb_personnes: Math.round(num(fd.get("nb_personnes"))) || null,
     prestation: String(fd.get("prestation") || "").trim() || null,
     date_prestation: String(fd.get("date_prestation") || "").trim() || null,
     programme: String(fd.get("programme") || "").trim() || null
@@ -674,7 +676,7 @@ async function buildPdf(d, lines, pays) {
   const sousTitre = d.type === "FP" ? "PRO FORMA" : "";
   const nomDoc = { DEV: "le présent devis", FP: "la présente facture pro forma", FAC: "la présente facture", REC: "le présent reçu" }[d.type];
   const parts = String(d.participants || "").split("\n").map(s => s.trim()).filter(Boolean);
-  const effectif = parts.length || lines.reduce((s, l) => s + num(l.quantity), 0);
+  const effectif = num(d.nb_personnes) || parts.length || lines.reduce((s, l) => s + num(l.quantity), 0);
   const prog = String(d.programme || "").split("\n").map(s => s.trim()).filter(Boolean);
   const billing = String(d.billing_block || "").split("\n").map(s => s.trim()).filter(Boolean);
   const BOTTOM = 280;
