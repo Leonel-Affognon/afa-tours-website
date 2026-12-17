@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
-PAGES = ["index.html", "reserver-circuit.html", "composer-sejour.html", "demande-sejour.html",
+PAGES = ["index.html?lang=en", "reserver-circuit.html", "composer-sejour.html", "demande-sejour.html",
          "confidentialite.html", "droits-photos.html", "en/tours/index.html", "en/events/vodun-days.html", "en/blog/galettes-du-benin.html"]
 PAGES += ["en/tours/" + f for f in sorted(os.listdir(os.path.join(ROOT, "en", "tours"))) if f != "index.html"]
 
@@ -51,7 +51,7 @@ def main():
                     pg.goto(f"http://localhost:{PORT}/{page}", wait_until="load")
                     pg.wait_for_timeout(2500)
                     S.update(pg.evaluate(GRAB))
-                    if page == "index.html":
+                    if page.startswith("index.html"):
                         for js in INDEX_ACTIONS:
                             try:
                                 pg.evaluate(js)
