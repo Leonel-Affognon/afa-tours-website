@@ -197,6 +197,7 @@ async function detailView(c, id) {
   const actions = `
     ${draft ? `<button class="sx-btn" type="button" data-doc-act="edit" data-id="${esc(id)}">Modifier</button>
                <button class="sx-btn pri" type="button" data-doc-act="issue" data-id="${esc(id)}">Émettre le document</button>` : ""}
+    <button class="sx-btn" type="button" data-doc-act="preview" data-id="${esc(id)}">Aperçu du PDF</button>
     <button class="sx-btn" type="button" data-doc-act="pdf" data-id="${esc(id)}">Télécharger le PDF</button>
     <button class="sx-btn" type="button" data-doc-act="wa" data-id="${esc(id)}">Envoyer sur WhatsApp</button>
     <button class="sx-btn" type="button" data-doc-act="mail" data-id="${esc(id)}">Envoyer par e-mail</button>
@@ -207,6 +208,7 @@ async function detailView(c, id) {
       <p class="ad-intro">${esc(d.client_name)} · ${esc(STATUS[d.status])}${d.issued_at ? " · émis le " + fmtDate(d.issued_at) : ""}</p></div></div>
     <div class="doc-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${actions}</div>
     <p data-feedback></p>
+    <div data-preview style="margin-bottom:16px"></div>
     <h3>Lignes</h3>
     <div style="overflow:auto"><table class="admin-table"><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Montant</th></tr></thead>
       <tbody>${lineRows || "<tr><td colspan=4>Aucune ligne</td></tr>"}</tbody></table></div>
@@ -377,6 +379,18 @@ function bind(c, ctx = {}) {
         if (error) return alert(error.message);
         TOAST("Document émis");
         return nav("detail", { id });
+      }
+      if (a === "preview") {
+        const box = c.querySelector("[data-preview]");
+        const { d, lines, pays } = await loadFull(id);
+        const blob = await buildPdf(d, lines, pays);
+        if (box.dataset.url) URL.revokeObjectURL(box.dataset.url);
+        const url = URL.createObjectURL(blob);
+        box.dataset.url = url;
+        box.innerHTML = `<h3>Aperçu avant émission ou envoi</h3>
+          <iframe src="${url}" title="Aperçu du document" style="width:100%;height:80vh;border:1px solid #e5d9cc;border-radius:6px"></iframe>
+          <p style="font-size:12px;color:#6b5444">Vérifiez le contenu, puis téléchargez le PDF ou envoyez-le par WhatsApp ou e-mail ci-dessous.</p>`;
+        return;
       }
       if (a === "pdf") return shareDoc(id, "pdf");
       if (a === "wa") return shareDoc(id, "wa");
