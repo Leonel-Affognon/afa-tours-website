@@ -225,7 +225,16 @@ async function detailView(c, id) {
 }
 
 // ---------- Création / modification (brouillon) ----------
-async function editView(c, id, type) {
+async // Téléphones proposés : ceux de AFA Tours (réglages) et le numéro du client s'il est saisi
+function phoneOptions(S, d) {
+  const afa = String(S?.phones || "").split("·").map(x => x.trim()).filter(Boolean);
+  const saved = d?.contact_phones || [];
+  const opts = afa.map((p, i) => ({ value: p, label: "AFA Tours", checked: saved.length ? saved.includes(p) : i === 0 }));
+  if (d?.client_phone && !afa.includes(d.client_phone)) opts.push({ value: d.client_phone, label: "client", checked: saved.includes(d.client_phone) });
+  return opts;
+}
+
+function editView(c, id, type) {
   let d = null, lines = [];
   if (id) {
     try { const f = await loadFull(id); d = f.d; lines = f.lines; } catch (e) { return err(c, e); }
@@ -276,6 +285,9 @@ async function editView(c, id, type) {
           <label><input type="checkbox" checked disabled> FCFA</label>
           <label><input type="checkbox" name="cur" value="USD" ${curs.includes("USD") ? "checked" : ""}> USD</label>
           <label><input type="checkbox" name="cur" value="EUR" ${curs.includes("EUR") ? "checked" : ""}> EUR</label>
+        </fieldset>
+        <fieldset><legend>Téléphones sur le document</legend>
+          ${phoneOptions(S, d).map(p => `<label><input type="checkbox" name="phone" value="${esc(p.value)}" ${p.checked ? "checked" : ""}> ${esc(p.value)} (${esc(p.label)})</label>`).join("")}
         </fieldset>
         <fieldset><legend>Signataires</legend>
           ${Object.keys(SIGNERS).map(k => `<label><input type="checkbox" name="signer" value="${k}" ${signers.includes(k) ? "checked" : ""}> ${esc(SIGNERS[k].name)} (${esc(SIGNERS[k].title)})</label>`).join("")}
@@ -478,6 +490,7 @@ async function saveDraft(f, fb) {
     lang: fd.get("lang") === "en" ? "en" : "fr",
     currencies: ["FCFA", ...fd.getAll("cur")].filter((v, i, a) => a.indexOf(v) === i),
     signers: fd.getAll("signer"),
+    contact_phones: fd.getAll("phone"),
     valid_until: fd.get("valid_until") || null,
     notes: fd.get("notes") || null,
     participants: String(fd.get("participants") || "").trim() || null,
@@ -722,6 +735,7 @@ async function buildPdf(d, lines, pays) {
   const prog = String(d.programme || "").split("\n").map(s => s.trim()).filter(Boolean);
   const billing = String(d.billing_block || "").split("\n").map(s => s.trim()).filter(Boolean);
   const presLines = String(d.prestation || (lines[0] ? lines[0].label : "")).split("\n").map(s => s.trim()).filter(Boolean);
+  const phonesTxt = (d.contact_phones && d.contact_phones.length ? d.contact_phones : ["+229 01 97 16 56 46"]).join(" · ");
   const dateStr = v => v ? new Date(v).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR") : "—";
   const text = (t, x, yy, opt = {}) => doc.text(clean(t), x, yy, opt);
   const font = (style, size, color) => { doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...color); };
@@ -748,7 +762,7 @@ async function buildPdf(d, lines, pays) {
     const pages = doc.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       doc.setPage(p); font("normal", 7.5, GREY);
-      text("AFA TOURS INNOVANT  ·  AFRIQUE AUTHENTIQUE INNOVANT  ·  Porto-Novo, Bénin  ·  Tél. : +229 01 97 16 56 46", W / 2, 284, { align: "center" });
+      text(clean("AFA TOURS INNOVANT  ·  AFRIQUE AUTHENTIQUE INNOVANT  ·  Porto-Novo, Bénin  ·  Tél. : " + phonesTxt), W / 2, 284, { align: "center" });
       if (pages > 1) text(`${p} / ${pages}`, R, 288, { align: "right" });
     }
   };
@@ -758,7 +772,7 @@ async function buildPdf(d, lines, pays) {
     font("bold", 13, DARK); text("AFA TOURS INNOVANT", 60, 26);
     font("bold", 8.5, ORANGE); text("AFRIQUE AUTHENTIQUE INNOVANT", 60, 31);
     font("normal", 8.5, TEXT2);
-    text("Porto-Novo, Bénin", 60, 36); text("Tél. : +229 01 97 16 56 46", 60, 40.5);
+    text("Porto-Novo, Bénin", 60, 36); text(clean("Tél. : " + phonesTxt), 60, 40.5);
     text("RCCM : RB/PN/25/A 112583  |  IFU : 0301910727532", 60, 45.5);
     font("bold", 22, accent === ORANGE ? RED : accent); text(titre, R, 29, { align: "right" });
     if (sous) { font("bold", 12, DARK); text(sous, R, 35, { align: "right" }); }
