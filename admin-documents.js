@@ -809,7 +809,8 @@ async function buildPdf(d, lines, pays) {
 
   // Signatures (sans cachet)
   const sy = Math.max(y + 4, 240);
-  const signataires = (d.signers || []).filter(k => SIGNER_FULL[k]);
+  // Seule la signature de M. Ferdinand figure sur les documents (comme la facture de référence)
+  const signataires = (d.signers || []).filter(k => k === "ferdinand" && SIGNER_FULL[k] && sigImg);
   let sg = sy;
   if (sy + 30 > 284) { doc.addPage(); sg = 30; }
   doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, sg - 3, R, sg - 3);
